@@ -1,0 +1,47 @@
+{
+  "tiles": [
+    [
+      "landpilot204.png",
+      43601
+    ],
+    [
+      "landpilot205.png",
+      119009
+    ],
+    [
+      "landpilot228.png",
+      32229
+    ],
+    [
+      "landpilot229.png",
+      79869
+    ]
+  ],
+  "sprites": [
+    "forestSedge0.png",
+    "forestSedge1.png",
+    "forestSedge2.png",
+    "forestSedge3.png",
+    "forestSedge4.png",
+    "forestFern0.png",
+    "forestFern1.png",
+    "forestFern2.png",
+    "forestFern3.png",
+    "forestFern4.png",
+    "forestFlower0.png",
+    "forestFlower1.png",
+    "forestFlower2.png",
+    "forestFlower3.png",
+    "forestFlower4.png",
+    "forestRush0.png",
+    "forestRush1.png",
+    "forestRush2.png",
+    "forestRush3.png",
+    "forestRush4.png",
+    "forestFungi0.png",
+    "forestFungi1.png",
+    "forestFungi2.png",
+    "forestFungi3.png",
+    "forestFungi4.png"
+  ]
+}

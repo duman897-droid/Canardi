@@ -1,0 +1,10 @@
+# Çanardı V22 B — daha akıcı sektör akışı
+A aşaması bütün karakter, savaş, HUD ve öykü değişiklikleriyle aynen korunur. B yalnız Frontier.gd üretim/streaming yolu ve paket versiyon metadata değişikliği; 2460 art/import dosyası byte-identical A/B. Hiçbir harita veya görsel varlık değişmedi. Önceki V21.2 ve A kaynakları saklandı. APK oluşturulmadı (kaynak export metadata 25/0.22.1).
+- Gerçek normal game() hareketi 120 A ve 120 B eş koşullu 16:9 senaryoda: ortanca crossing CPU 22,335 ms → 3,392 ms (~%85 düşüş), warm tick median .949→1.230 ms (hazırlık bütçesi maliyeti); Linux headless, çizim/telefon FPS değil. 20:9 B ortanca 2,638 ms, maksimum12,168 ms. 12 ardışık eş benchmark median15,613→3,408ms; max59,705→18,598ms. Soft prewarm max3,305ms, 2/258 slice >2ms; kesin 2ms garantisi değil.
+- B her iki oran birlikte 240/240 normal geçiş, 7200 hareket adımı; hepsi hazır, pending max5, normal geçiş fallback yok. 1092/1092 collision/teleport/dash/fallback, 21 landmark ve29 camp valid.
+- 1426 sektör canonical SHA cb4cb4a... aynen, 3323 den ve2545 loot; aktif state SHA a16c0ce... V21.2/A/B aynı. Guide CPU image SHA aynı. İki mantıksal guide render cache referansı kaldırıldı: 17.28 MB nominal RGBA / 16.48MiB; gerçek GPU allocation değil.
+- 16:9 ve20:9, köy ve orman, gün/gece gerçek Godot software karşılaştırma 8/8 RGBA byte identical; görüntü değişmedi.
+- Test fiziksel Honor 200 Pro FPS, ısınma, bellek, gerçek GPU veya kullanıcı visual acceptance yerine geçmez. Soğuk başlangıç ve tam ekran çizim maliyeti sonraki profil; kapsamlı renderer rewrite yapılmadı.
+## ENV13 sırası
+1 procedural PASS exact world generation; 2 hydraulic actual N/A, same water/bridge; 3 foliage PASS exact positions and 8 paired frames, phone GPU deferred; 4 PBR N/A 2D; 5 surface unchanged, 6 golden hour scoped day/night actual pairs identical; 7 GI N/A native3D; 8 AO/9 SSS same authored shading/N/A real SSS; 10 Fresnel 2D water unchanged device open; 11 volumetric unchanged; 12 wind variant image parity in fixtures, performance mobile open; 13 aerial contrast unchanged. No 3D/renderer upgrade.
+See QA/V22B_Perf/REPORT.md, Merged/REPORT.md and frame_compare.log.

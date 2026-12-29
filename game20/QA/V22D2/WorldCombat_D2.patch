@@ -1,0 +1,19 @@
+--- a/WorldCombat.gd
++++ b/WorldCombat.gd
+@@ -21,6 +21,7 @@
+  if world.has_path(6):d=ceili(d*0.75)
+  if world.has_path(20):d=ceili(d*1.15)
+  d=maxi(1,d-mini(int(d*0.55),world.bonus(1)+3*world.pts(2)+2*world.pts(16)))
++ if world.active_specialization()==2:d=maxi(1,ceili(d*0.92))
+  world.hp-=d
+  world.inv=0.58
+  world.sound(130)
+@@ -366,7 +367,7 @@
+  world.moving=v.length()>0.1
+  if world.aim_id<0 and world.moving and world.swing<=0 and world.dash<=0:world.facing=v.normalized()
+  var direction=world.facing if world.dash>0 else v.normalized()
+- var speed=570 if world.dash>0 else (107 if world.swing>0 else 188)
++ var speed=(570*1.06 if world.active_specialization()==1 else 570.0) if world.dash>0 else (107 if world.swing>0 else 188)
+  var running=world.sprint and world.swing<=0 and world.dash<=0 and world.aim_id<0
+  if running:speed=292
+  if world.aim_id>=0:speed=136

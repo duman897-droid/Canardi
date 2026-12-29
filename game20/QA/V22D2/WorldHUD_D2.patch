@@ -1,0 +1,52 @@
+--- a/WorldHUD.gd
++++ b/WorldHUD.gd
+@@ -153,6 +153,10 @@
+  if world.menu in ["pause","save_warning"]:
+   world.lifecycle_panel()
+   return
++ if world.menu=="specialization":
++  world.veil()
++  draw_specialization()
++  return
+  if world.menu=="oath":
+   world.veil()
+   world.draw_oath()
+@@ -1113,7 +1117,37 @@
+  if world.can_bind():label="Şimdilik ayrıl"
+  world.box(576,514,440,58,1)
+  world.ink(label,576,514,0)
+- world.ink("Bir yemine dokunarak etkinleştir." if world.can_bind() else (world.TASK_TEXT[world.role][0] if locked else "İki yeminden yalnızca biri etkin olabilir."),576,562,1,822)
++ if world.specialization_eligible():
++  world.box(576,562,420,46,1)
++  world.ink("Kalıcı uzmanlık   •   Sv. 10",576,562,1,408)
++ else:world.ink("Bir yemine dokunarak etkinleştir." if world.can_bind() else (world.TASK_TEXT[world.role][0] if locked else "İki yeminden yalnızca biri etkin olabilir."),576,562,1,822)
++
++func draw_specialization():
++ var choice=int(world.s.get("specialization",0))
++ var can_choose=world.can_choose_specialization()
++ world.box(576,324,914,540)
++ world.ink("USTALIK    /    KALICI UZMANLIK",536,99,1,658)
++ world.box(990,98,58,48,3)
++ world.ink("×",990,98)
++ world.bar(world.origin+Vector2(172,132),808,2,"ab8052")
++ world.ink("Sv. 10   •   "+world.MASTERS[world.role],576,172,1,770)
++ world.ink("Yeminini değiştirmez; tek bir karakter uzmanlığı kazanırsın.",576,209,0,800)
++ world.ink("Yol puanı sıfırlaması bu seçimi değiştirmez.",576,239,0,800)
++ for j in 2:
++  var x=387+j*378
++  var selected=choice==j+1 or world.specialization_pending==j+1
++  world.box(x,340,350,148,1 if selected else (0 if can_choose else 3))
++  world.put("path"+str(8 if j==0 else 6),world.origin+Vector2(x-128,325),48)
++  world.ink(world.SPECIALIZATION_NAMES[j]+("  •  Kalıcı" if choice==j+1 else ""),x+24,304,1,238)
++  world.ink(world.SPECIALIZATION_TEXT[j][0],x,345,0,320)
++  world.ink(world.SPECIALIZATION_TEXT[j][1],x,378,0,320)
++ var hint="Seçim tamamlandı." if choice else ("Birini seç ve onayla. Geri alınamaz." if can_choose else "Ustanın şehir meydanındaki sınav alanına git.")
++ world.ink(hint,576,452,1,794)
++ if can_choose:
++  world.box(576,514,420,52,1 if world.specialization_pending>0 else 3)
++  world.ink("Kalıcı seçimi onayla",576,514,0)
++ world.box(576,565,420,46,0)
++ world.ink("Geri",576,565,1)
+ 
+ func exam_hud():
+  return world.vault<0 and world.s.trials[world.role]>=0 and world.s.oaths[world.role]==0 and world.focus_raid<0 and world.s.q!=3

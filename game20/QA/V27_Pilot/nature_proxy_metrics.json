@@ -1,0 +1,101 @@
+[
+  {
+    "key": "crown1",
+    "height": 118,
+    "native_size": [
+      62,
+      59
+    ],
+    "alpha_exact": true,
+    "changed": 1498,
+    "visible": 2096
+  },
+  {
+    "key": "crown1",
+    "height": 145,
+    "native_size": [
+      76,
+      72
+    ],
+    "alpha_exact": true,
+    "changed": 2210,
+    "visible": 3107
+  },
+  {
+    "key": "crown1",
+    "height": 165,
+    "native_size": [
+      86,
+      82
+    ],
+    "alpha_exact": true,
+    "changed": 2853,
+    "visible": 4024
+  },
+  {
+    "key": "crown1",
+    "height": 180,
+    "native_size": [
+      94,
+      90
+    ],
+    "alpha_exact": true,
+    "changed": 3412,
+    "visible": 4819
+  },
+  {
+    "key": "tree8",
+    "height": 16,
+    "native_size": [
+      10,
+      8
+    ],
+    "alpha_exact": true,
+    "changed": 20,
+    "visible": 64
+  },
+  {
+    "key": "tree8",
+    "height": 24,
+    "native_size": [
+      16,
+      12
+    ],
+    "alpha_exact": true,
+    "changed": 42,
+    "visible": 153
+  },
+  {
+    "key": "tree8",
+    "height": 32,
+    "native_size": [
+      21,
+      16
+    ],
+    "alpha_exact": true,
+    "changed": 69,
+    "visible": 264
+  },
+  {
+    "key": "tree8",
+    "height": 38,
+    "native_size": [
+      25,
+      19
+    ],
+    "alpha_exact": true,
+    "changed": 105,
+    "visible": 370
+  },
+  {
+    "key": "tree8",
+    "height": 42,
+    "native_size": [
+      27,
+      21
+    ],
+    "alpha_exact": true,
+    "changed": 127,
+    "visible": 434
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "innFloor": {
+    "sha256": "937327355bed09ca85b056e00eabf5ec7040b63bb94204176599eca4e5c276ee",
+    "native": [
+      500,
+      270
+    ],
+    "source": "Original V22C authored here; no external asset used"
+  },
+  "innThreshold": {
+    "sha256": "5d261570ea75edd81444b797561a96dff1bf4035670cdf0183514053767722d4",
+    "native": [
+      62,
+      30
+    ],
+    "source": "Original V22C authored here; no external asset used"
+  },
+  "innSign": {
+    "sha256": "2248be4436ecfbd5c1ed098f157e0b7c5ade534cd743d2ee6573a0e6d09ab126",
+    "native": [
+      16,
+      18
+    ],
+    "source": "Original V22C authored here; no external asset used"
+  },
+  "innKeeper0": {
+    "sha256": "f8fbcf5be87b405ec0a33df662e0c6ae95c639f91e02cd472e806eeaf0d315b3",
+    "native": [
+      75,
+      128
+    ],
+    "source": "Derivative of original project art/w8.png, palette and accessory edits; no external asset used",
+    "source_sha256": "ca16601b8b974e51208d8304a70690862468e3a48efef39017f49a8f7d9ed2e3"
+  },
+  "innKeeper1": {
+    "sha256": "f3423975f9d0342dbd761592d8110b4019f97f67fa6484fe3f9ac827074bd892",
+    "native": [
+      75,
+      128
+    ],
+    "source": "Derivative of original project art/w8.png, palette and accessory edits; no external asset used",
+    "source_sha256": "ca16601b8b974e51208d8304a70690862468e3a48efef39017f49a8f7d9ed2e3"
+  },
+  "innApproach": {
+    "sha256": "b0db7610bd06f55baabe00cdd6b5435b59aa4f38e65cb5c1ef2d595d448baa8e",
+    "native": [
+      160,
+      130
+    ],
+    "source": "Original V22C authored here; no external asset used"
+  },
+  "innStool": {
+    "sha256": "9a91d742f8f786c9d2f069f00d4d56a2e22ad3902dd6232f357ce962065c9d64",
+    "native": [
+      20,
+      19
+    ],
+    "source": "Original V22C authored here; no external asset used"
+  },
+  "innShelf": {
+    "sha256": "5c0da64a236af6551b4e675f00cb378cd7c0a3e888e09d38ffc132914d460c03",
+    "native": [
+      54,
+      37
+    ],
+    "source": "Original V22C authored here; no external asset used"
+  },
+  "innKeg": {
+    "sha256": "36142d3fb539b14f3be1a005679faf1d196d71a52aa107e6c2aafa30ef8c36af",
+    "native": [
+      28,
+      31
+    ],
+    "source": "Original V22C authored here; no external asset used"
+  },
+  "innLight": {
+    "sha256": "bf62389924a15c7c25b1678fa481c4500ae869d008cfbbb1992ef3b278eca30d",
+    "native": [
+      112,
+      74
+    ],
+    "source": "Original V22C authored here; no external asset used"
+  }
+}

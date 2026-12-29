@@ -1,0 +1,997 @@
+--- a/game20/Frontier.gd
++++ b/game20/Frontier.gd
+@@ -41,6 +41,7 @@
+ var trail_time=0.0
+ var map_biome=-1
+ const PILOT_TILES=[202,203,204,205,206,226,227,228,229,230]
++const V23_TERRAIN_TILES=[202,203,204,205,206,226,227,228,229,230]
+ const PILOT_VILLAGE=Rect2(285,465,1405,835)
+ const PILOT_FOREST=Rect2(2050,400,2900,1500)
+ # V22-C small reversible woodland exemplar; world layout/collision and RNG untouched.
+@@ -103,6 +104,7 @@
+     ground_count+=1
+ 
+ func pilot_terrain_key(n):
++ if art_pipeline_v23 and n in V23_TERRAIN_TILES:return "landv23"+str(n)
+  return "landpilot"+str(n) if n in PILOT_TILES else "land"+str(n)
+ 
+ func pilot_world_area(p):
+@@ -130,6 +132,22 @@
+ 
+ # The authored road network is corrected without perturbing the seeded biome,
+ # resource, encounter or prop generation. Existing world position IDs stay stable.
++# Bilinear guide only for a visual exclusion margin. The original lanes(),
++# generation_lanes() and collision sampling are untouched.
++func art_v23_lane(p:Vector2)->float:
++ var uv=(p+Vector2(11992,9592))/16.0
++ var x=clampi(floori(uv.x),0,1798)
++ var y=clampi(floori(uv.y),0,1198)
++ var fx=clampf(uv.x-x,0.0,1.0)
++ var fy=clampf(uv.y-y,0.0,1.0)
++ var top=lerpf(float(guide.get_pixel(x,y).g8),float(guide.get_pixel(x+1,y).g8),fx)
++ var bottom=lerpf(float(guide.get_pixel(x,y+1).g8),float(guide.get_pixel(x+1,y+1).g8),fx)
++ return 80.0-lerpf(top,bottom,fy)
++
++func art_v23_road_clear(p:Vector2,margin:float=0.0)->bool:
++ if not art_v23_at(p):return true
++ return art_v23_lane(p)>6 and art_v23_lane(p+Vector2(margin,0))>6 and art_v23_lane(p-Vector2(margin,0))>6 and art_v23_lane(p-Vector2(0,margin))>6
++
+ func generation_lanes(p):
+  return 80-generation_guide.get_pixel(clampi(floori((p.x+12000)/16),0,1799),clampi(floori((p.y+9600)/16),0,1199)).g8
+ 
+@@ -576,14 +594,16 @@
+  return first
+ 
+ var tile_center=Vector2i(-100,-100)
++var tile_art_v23=false
+ func keep_tiles():
+  var c=Vector2i(((player+Vector2(12000,9600))/1200).floor())
+- if c==tile_center:return
++ if c==tile_center and tile_art_v23==art_pipeline_v23:return
+  tile_center=c
++ tile_art_v23=art_pipeline_v23
+  for key in cache.keys():
+   if not key.begins_with("land"):continue
+-  var n=int(key.substr(9 if key.begins_with("landpilot") else 4))
+-  if abs(n%24-c.x)>1 or abs(int(n/24)-c.y)>1:
++  var n=int(key.substr(7 if key.begins_with("landv23") else (9 if key.begins_with("landpilot") else 4)))
++  if abs(n%24-c.x)>1 or abs(int(n/24)-c.y)>1 or (n in V23_TERRAIN_TILES and key!=pilot_terrain_key(n)):
+    cache.erase(key)
+    if land_keys.has(key):
+     cpu.erase(land_keys[key])
+@@ -591,6 +611,21 @@
+  for j in range(maxi(0,c.y-1),mini(16,c.y+2)):
+   for i in range(maxi(0,c.x-1),mini(24,c.x+2)):
+    tex(pilot_terrain_key(j*24+i))
++
++# Front bridge support locations derived from actual 544x250 bridge source,
++# scaled to the existing 268x120 render. Draw under deck; no reflection/shader.
++func v23_bridge_foot_contacts(a:Vector2):
++ if not art_pipeline_v23 or absf(a.y-900.0)>0.1:return
++ for i in 5:
++  var p=a+Vector2([-126,-60,0,60,126][i],60)
++  if not water(p):continue
++  bar(p-Vector2(7,1),14,2,"2d4652")
++  var phase=posmod(floori(t*5.0)+i,3)
++  var radius=10+phase*4
++  var rise=2+phase*2
++  var tint="7eb7cc" if phase==0 else ("5b94ab" if phase==1 else "426d7c")
++  for q in [p+Vector2(-radius+2,2),p+Vector2(radius-4,2),p+Vector2(-radius*0.45,-rise),p+Vector2(radius*0.12,-rise),p+Vector2(-radius*0.40,rise+3),p+Vector2(radius*0.15,rise+3)]:
++   if water(q) and water(q+Vector2(4,0)):bar(q,4,2,tint)
+ 
+ func ground():
+  keep_tiles()
+@@ -604,6 +639,7 @@
+    # New walkable material should not have inherited grass/flake props painted above it.
+    if a[1].begins_with("tuft") or a[1].begins_with("flake"):
+     if lanes(a[0])<=0 and generation_lanes(a[0])>0:continue
++    if art_v23_at(a[0]) and not art_v23_road_clear(a[0],maxf(4.0,a[2]*0.22)):continue
+    if a[1].begins_with("forest"):
+     forest_plant_draw(a[1],a[0],a[2])
+     continue
+@@ -615,9 +651,12 @@
+   for i in 102:
+    var y=fposmod(i*51.2+t*(30+i%15)-origin.y,696)+origin.y-24
+    var x=river_x(y)+sin(i*91.4)*80+cos(y/36+i)*4
+-   bar(Vector2(x,y),int(5+4*sin(t*3+i))+1,1,"6ccdc9" if i%4 else "369da7")
++   var local_water=art_pipeline_v23 and y>400 and y<1400 and x>1510 and x<2150
++   var tint=("7eb7cc" if i%4 else "5b94ab") if local_water else ("6ccdc9" if i%4 else "369da7")
++   bar(Vector2(x,y),int(5+4*sin(t*3+i))+1,1,tint)
+   for a in bridges:
+    put("shade",a+Vector2(0,81),96,false,350)
++   v23_bridge_foot_contacts(a)
+    put("house3",a+Vector2(0,60),120,false,267)
+  for l in LAKES:
+   if abs(l.x-player.x)>1580 or abs(l.y-player.y)>1200:continue
+--- a/game20/InnRoom.gd
++++ b/game20/InnRoom.gd
+@@ -260,6 +260,12 @@
+ func exterior_draw():
+  # Follow the already visible mug-sign facade, do not add a floating waypoint.
+  if world.player.distance_to(DOOR)>430:return
+- world.put("innSign",DOOR-Vector2(53,48),36,false,32)
++ if world.art_v23_at(DOOR):
++  # Sign's bracket sits against the existing left facade above the barrel.
++  # Deliberately bypass automatic palette remapping: the 20px source is
++  # already native authored on the approved material swatches.
++  world.put(world.tex("innSignV23"),DOOR-Vector2(44,96),40,false,40)
++ else:
++  world.put("innSign",DOOR-Vector2(53,48),36,false,32)
+  if available() and world.near()!=null and world.near().k=="inn":
+   world.label_at("Yolcu Hanı • Gir",DOOR+Vector2(50,-270))
+--- a/game20/Land.gd
++++ b/game20/Land.gd
+@@ -10,10 +10,21 @@
+ var clouds=0.0
+ var pilot_occlusion_targets:Array=[]
+ var pilot_cover_masks={}
++var v23_cover_originals={}
+ func pilot_world_area(_p):return false
++# V23 road clearance is a visual predicate overridden by the terrain owner.
++func art_v23_road_clear(_p:Vector2,_margin:float=0.0)->bool:return true
++
++func art_v23_particle_clear(p:Vector2,w:float,h:float)->bool:
++ if not art_pipeline_v23:return true
++ var box=Rect2(p-Vector2(2,0),Vector2(w+4,h+2))
++ if art_v23_at(player) and box.intersects(Rect2(player-Vector2(27,55),Vector2(54,62))):return false
++ for target in pilot_occlusion_targets:
++  if art_v23_at(target) and box.intersects(Rect2(target-Vector2(24,62),Vector2(48,68))):return false
++ return true
+ # Leaf canopy cutout from existing authored tree: opaque roots and vertical bark survive.
+ # The cached image is warped using the same four-pixel strip wind as the original sprite.
+-func pilot_canopy_mask(k,im:Image):
++func pilot_canopy_mask(k,im:Image,v23_missing=false):
+  var w=im.get_width()
+  var h=im.get_height()
+  var bytes=im.get_data()
+@@ -30,10 +41,16 @@
+    var foliage=fy<0.43 or (g>r+5 and g>b*0.73) or (b>r+15 and g>r)
+    # Red crown: lower branches can extend down at either side of central bark.
+    if autumn and fy<0.72 and absf(float(x)/w-0.5)>0.14 and r>g+16 and g>48:foliage=true
++   if v23_missing:
++    # Preserve bark in broadleaf species; off-centre hanging foliage can
++    # have a different hue, especially yellow birch and red maple.
++    if fy>=0.43 and fy<0.76 and (k in ["crown4","crown6","crown7"]) and absf(float(x)/w-0.5)>0.15:
++     if (r>95 and g>42 and r>g+12):foliage=true
++    if k=="crown3" and fy<0.79 and b>r+8 and b>g-7:foliage=true
+    if foliage:bytes[idx+3]=roundi(bytes[idx+3]*0.34)
+  return Image.create_from_data(w,h,false,Image.FORMAT_RGBA8,bytes)
+ 
+-func pilot_cover_hit(k,p,h,gust,target):
++func pilot_cover_hit(k,p,h,gust,target,v23_exact=false):
+  if target.y>=p.y or target.y<p.y-h:return false
+  var mask=pilot_cover_masks.get(k)
+  if mask==null:return false
+@@ -50,8 +67,33 @@
+   var x=int(uv.x*(mask.get_width()+24))-12-offset_x
+   if x<0 or x>=mask.get_width():continue
+   var a=mask.get_pixel(x,y).a
+-  if a>0.07 and a<0.50:return true
++  if a>0.07 and a<0.50:
++   if not v23_exact:return true
++   var source:Image=v23_cover_originals.get(k)
++   if source!=null and source.get_pixel(x,y).a-a>0.15:return true
+  return false
++# V23 only: missing crown keys keep their source pixels and receive a lazy
++# canopy mask; the lower trunk/root zone remains opaque. Legacy key set is unchanged.
++func v23_ensure_canopy_mask(k):
++ if not v23_cover_originals.has(k):
++  var image=tex(k).get_image().duplicate()
++  image.convert(Image.FORMAT_RGBA8)
++  v23_cover_originals[k]=image
++ if not pilot_cover_masks.has(k):pilot_cover_masks[k]=pilot_canopy_mask(k,v23_cover_originals[k],true)
++
++func v23_canopy_key(k,gust):
++ var key=k+"cover"+str(gust)
++ if not cache.has(key):
++  var im:Image=pilot_cover_masks[k]
++  var w=im.get_width()
++  var h=im.get_height()
++  var res=Image.create_empty(w+24,h,false,Image.FORMAT_RGBA8)
++  for y in range(0,h,4):
++   var shift=int(3.0*gust*pow(1.0-float(y)/h,1.7))
++   res.blit_rect(im,Rect2i(0,y,w,mini(4,h-y)),Vector2i(12+shift,y))
++  cache[key]=ImageTexture.create_from_image(res)
++ return key
++
+ func pilot_canopy_enemy_hidden(p,h):
+  for target in pilot_occlusion_targets:
+   if target.y<p.y and target.y>p.y-h and abs(target.x-p.x)<h*0.41:return true
+@@ -115,6 +157,7 @@
+  for i in range(3,pixels.size(),4):
+   if alpha[i]<102:pixels[i]=0
+  cache["rail"]=ImageTexture.create_from_image(Image.create_from_data(bridge.get_width(),bridge.get_height(),false,Image.FORMAT_RGBA8,pixels))
++ if art_pipeline_v23:build_v23_rail()
+  place("house0",804,768,201,Vector2(160,78))
+  place("house1",1392,762,205,Vector2(175,79))
+  place("house2",850,1186,219,Vector2(176,89))
+@@ -141,6 +184,19 @@
+   town.append({"p":Vector2(913+411*i,813),"i":i,"k":"npc","h":37,"side":false,"walk":false})
+  for i in 8:critters.append({"p":Vector2.ZERO,"i":i,"k":"pet","h":18})
+  
++# Match the exact candidate deck image and rail mask; old rail kept separately.
++func build_v23_rail():
++ if cache.has("railV23"):return
++ var bridge=baked("house3",tex("house3"),grid_size(267),120,true).get_image()
++ var mask=tex("house3Rail").get_image().duplicate()
++ mask.convert(Image.FORMAT_RGBA8)
++ mask.resize(bridge.get_width(),bridge.get_height(),Image.INTERPOLATE_NEAREST)
++ var pixels=bridge.get_data()
++ var alpha=mask.get_data()
++ for i in range(3,pixels.size(),4):
++  if alpha[i]<102:pixels[i]=0
++ cache["railV23"]=ImageTexture.create_from_image(Image.create_from_data(bridge.get_width(),bridge.get_height(),false,Image.FORMAT_RGBA8,pixels))
++
+ func river_x(y:float):
+  return 1780+98*sin((y-900)/339)+26*sin((y-900)/92)
+ 
+@@ -184,6 +240,14 @@
+  return clampi(roundi(wind/2.8)+1,0,2)
+ 
+ func forest_plant_draw(k,p,h):
++ if art_v23_at(p):
++  if not art_v23_road_clear(p,maxf(5.0,h*0.22)):return
++  # Fixed contact point and two snapped SE shadow clusters under the rooted
++  # plant. Never paint a shadow on an actor walking through foreground plants.
++  if art_v23_particle_clear(p-Vector2(6,2),16,6):
++   var span=grid_size(clampf(h*0.26,8,14))
++   bar(p+Vector2(-span*0.5+4,-2),span,2,"263e2d70")
++   bar(p+Vector2(2,0),maxi(6,span-4),2,"263e2d48")
+  put(k+str(forest_plant_pose(k,p)),p,h)
+ 
+ func surroundings(a):
+@@ -200,7 +264,25 @@
+  elif k.begins_with("forest"):forest_plant_draw(k,p,h)
+  elif k.begins_with("crown"):
+   var gust=roundi(2.6*sin(t*2.5-p.x*0.012)+1.4*sin(t*4-p.y*0.015))
+-  if pilot_world_area(p) and pilot_cover_masks.has(k):
++  if art_v23_asset_at(k,p):
++   # Coarse candidate check before lazily allocating a missing mask.
++   var could_hide=(player.y<p.y and player.y>p.y-h and abs(player.x-p.x)<h*0.70)
++   if not could_hide:
++    for target in pilot_occlusion_targets:
++     if target.y<p.y and target.y>p.y-h and abs(target.x-p.x)<h*0.70:
++      could_hide=true
++      break
++   if could_hide:
++    v23_ensure_canopy_mask(k)
++    var hides=pilot_cover_hit(k,p,h,gust,player,true)
++    if not hides:
++     for target in pilot_occlusion_targets:
++      if pilot_cover_hit(k,p,h,gust,target,true):
++       hides=true
++       break
++    put(v23_canopy_key(k,gust) if hides else k+"_"+str(gust),p,h)
++   else:put(k+"_"+str(gust),p,h)
++  elif pilot_world_area(p) and k in ["crown0","crown1","crown2","crownPilot0","crownPilot2","crownPilot4","crownPilot8"] and pilot_cover_masks.has(k):
+    var hides=pilot_cover_hit(k,p,h,gust,player)
+    if not hides:
+     for target in pilot_occlusion_targets:
+@@ -244,8 +326,11 @@
+    var x=fposmod(i*511-t*86,frame_size.x)
+    var y=fposmod(i*331+t*384,648)
+    var p=origin+Vector2(x,y)
+-   bar(p,1,4,"90b8bc")
+-   bar(p+Vector2(-1,4),1,3,"74959f")
++   var local=art_v23_at(p)
++   if local and not art_v23_road_clear(p+Vector2(0,4),3):continue
++   if not art_v23_particle_clear(p,2,8):continue
++   bar(p,1,4,"7eb7cc" if local else "90b8bc")
++   bar(p+Vector2(-1,4),1,3,"5b94ab" if local else "74959f")
+   # Low-alpha distant shower haze; moving rain streaks remain fully visible.
+   for i in 2:put("env_mist",origin+Vector2(fposmod(t*32+i*622,1800)-330,310+74*sin(t*0.4+i)),250,false,620)
+  for j in 6:
+@@ -255,7 +340,11 @@
+   var x=fposmod(j*151+t*38,frame_size.x+68)-34
+   var y=fposmod(j*67+t*32+12*cos(j+t*2),695)-30
+   var p=origin+Vector2(x+14*sin(j+t*2.3),y)
+-  if j%3:bar(p,3,2,"ffe591" if sin(t*3+j)>0 else "c49244")
++  if not art_v23_particle_clear(p,4,2):continue
++  if art_v23_at(p):
++   if j%3:bar(p,3,2,"ede0a0" if sin(t*3+j)>0 else "d4b477")
++   else:bar(p,4,2,"6ca35f")
++  elif j%3:bar(p,3,2,"ffe591" if sin(t*3+j)>0 else "c49244")
+   else:bar(p,4,2,"b1cf57")
+ 
+ func visible_tag(p):
+--- a/game20/Painter.gd
++++ b/game20/Painter.gd
+@@ -81,6 +81,20 @@
+ const GRID=2
+ var in_world=false
+ var pixel_art={}
++var art_pipeline_v23=true
++var _art_pilot=preload("res://ArtPilot.gd").new()
++
++# Subclass supplies the world-anchor scope. Default Painter never alters assets.
++func art_v23_at(_p):
++ return false
++
++func art_v23_asset_at(_key:String,p:Vector2)->bool:
++ return art_v23_at(p)
++
++func art_v23_key(k:String)->bool:
++ # Keep ground sectors/transitions, roads, UI, lighting and combat effects out.
++ # Existing raw-native furnishings and keeper use palette without old alpha gates.
++ return solid_art(k) or (k.begins_with("inn") and k!="innLight") or k.begins_with("rootKeeper") or k.begins_with("vaultHall1_") or k=="vaultPillar1" or k.begins_with("forest") or k.begins_with("guideMaster") or k.begins_with("cityRoadStarter") or k.begins_with("oathRug") or k.begins_with("roadMarket") or k.begins_with("cityBlock") or k.begins_with("cityHall") or k.begins_with("cityTower") or k.begins_with("cityVault") or k.begins_with("oathStone") or k.begins_with("roadCart") or k.begins_with("roadMill") or k.begins_with("roadSail") or k.begins_with("roadGrain") or k.begins_with("roadFlag") or k.begins_with("rootDebt")
+ var labels=[]
+ var land_keys={}
+ var grid_draws=0
+@@ -118,11 +132,23 @@
+ func grid_size(v):
+  return maxi(GRID,roundi(float(v)/GRID)*GRID)
+ 
+-func baked(k,a,w,h):
+- var key=str(k)+"@"+str(w)+"x"+str(h)
++func baked(k,a,w,h,pilot=false,legacy_baked=true):
++ # The old key stays exact for OFF; candidate keys cannot contaminate old/other regions.
++ var key=str(k)+"@"+str(w)+"x"+str(h)+("@v23" if pilot else "")+("@raw" if pilot and not legacy_baked else "")
+  if pixel_art.has(key):return pixel_art[key]
++ if pilot:
++  var prepared=_art_pilot.prebaked(k,a,w,h,legacy_baked)
++  if prepared!=null:
++   pixel_art[key]=prepared
++   return prepared
+  var im=a.get_image().duplicate()
+  im.convert(Image.FORMAT_RGBA8)
++ if pilot and not legacy_baked:
++  im.resize(w/GRID,h/GRID,Image.INTERPOLATE_NEAREST)
++  var native=_art_pilot.remap(im.get_data(),w/GRID,h/GRID,k,false)
++  var mapped=ImageTexture.create_from_image(Image.create_from_data(w/GRID,h/GRID,false,Image.FORMAT_RGBA8,native))
++  pixel_art[key]=mapped
++  return mapped
+  var detail=im.duplicate()
+  detail.resize(w/GRID,h/GRID,Image.INTERPOLATE_NEAREST)
+  var point=detail.get_data()
+@@ -139,7 +165,9 @@
+   for channel in 3:
+    var v=bytes[j+channel]
+    if point[j+3]>150:v=lerpf(float(v),float(point[j+channel]),0.33 if h>70 else 0.17)
+-   bytes[j+channel]=clampi(roundi((v-100)*1.13+100)/8*8,0,255)
++   if pilot:bytes[j+channel]=clampi(roundi(v),0,255)
++   else:bytes[j+channel]=clampi(roundi((v-100)*1.13+100)/8*8,0,255)
++ if pilot:bytes=_art_pilot.remap(bytes,w/GRID,h/GRID,k,h>70)
+  var texture=ImageTexture.create_from_image(Image.create_from_data(w/GRID,h/GRID,false,Image.FORMAT_RGBA8,bytes))
+  pixel_art[key]=texture
+  return texture
+@@ -150,10 +178,17 @@
+ func end_world():
+  if offline and has_method("_grid_check_qa"):call("_grid_check_qa")
+  in_world=false
+- for entry in labels:label_at(entry[0],entry[1])
++ for entry in labels:
++  if entry.size()==2:label_at(entry[0],entry[1])
++  else:
++   var previous=control_alpha
++   control_alpha=entry[2]
++   label_at(entry[0],entry[1])
++   control_alpha=previous
+  labels.clear()
+ 
+ func prepare():
++ art_pipeline_v23=not OS.get_cmdline_user_args().has("--art-v23-off") and not OS.get_cmdline_args().has("--art-v23-off")
+  camera=$Camera2D
+  var advances=[6,7,10,13,12,18,15,6,8,8,11,12,7,7,7,9,12,12,12,12,12,12,12,12,12,12,7,7,12,12,12,10,18,14,14,13,15,12,11,15,15,8,7,13,12,18,16,16,13,16,13,11,12,15,13,19,14,13,12,7,9,7,12,9,8,12,13,11,13,12,8,13,13,7,7,13,7,19,13,13,13,13,10,10,9,13,12,17,12,12,10,9,11,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,6,7,12,12,12,12,11,10,12,16,8,13,12,1,16,10,9,12,8,8,8,13,13,7,5,8,8,13,16,17,17,10,14,14,14,14,14,14,19,13,12,12,12,12,8,8,8,8,15,16,16,16,16,16,16,12,16,15,15,15,15,13,13,14,12,12,12,12,12,12,18,11,12,12,12,12,7,7,7,7,13,13,13,13,13,13,13,12,13,13,13,13,11,13,7,13,10,13,13,15,8,16,11,15,8,8,17,17,17,17,17,12,10,12,5]
+  for tone in 4:
+@@ -215,7 +250,10 @@
+  if q.x>=frame_size.x or q.y>=frame_size.y or q.x+w<0 or q.y+h<0:return
+  if in_world:
+   grid_draws+=1
+-  if k is String and solid_art(k):a=baked(k,a,w,h)
++  if k is String:
++   var legacy_baked=solid_art(k)
++   var pilot=art_pipeline_v23 and (legacy_baked or art_v23_key(k)) and art_v23_asset_at(k,p)
++   if legacy_baked or pilot:a=baked(k,a,w,h,pilot,legacy_baked)
+  if offline:
+   var uid=str(a.get_instance_id())+"_"+str(w)+"_"+str(h)+str(flip)+("_a"+str(roundi(control_alpha*100)) if control_alpha<1.0 else "")
+   if not cpu.has(uid):
+@@ -256,11 +294,16 @@
+    obj.scale=Vector2(GRID,GRID)
+   obj.show()
+ 
+-func label_at(message,p:Vector2):
++func label_at(message,p:Vector2,alpha:float=1.0):
+  if in_world:
+-  labels.append([message,p])
++  labels.append([message,p] if alpha==1.0 else [message,p,clampf(alpha,0.0,1.0)])
+   return
+- write_ui(message,p,0)
++ if alpha==1.0:write_ui(message,p,0)
++ else:
++  var previous=control_alpha
++  control_alpha=clampf(alpha,0.0,1.0)
++  write_ui(message,p,0)
++  control_alpha=previous
+ 
+ func write_ui(message,p,tone,limit=2000):
+  var width=0
+--- a/game20/World.gd
++++ b/game20/World.gd
+@@ -792,6 +792,40 @@
+ # V22A extends the approved actor scale and contour globally. The compatibility
+ # predicate still serves actor rendering only; pilot environment art stays separate.
+ const PILOT_BRIDGE_APPROACH=Rect2(1570,740,640,320)
++# V23 visual opt-in is based on the actual object's world anchor, not the
++# current player biome. Other cities keep their V22-D art and cache keys.
++func art_v23_at(p):
++ if not art_pipeline_v23:return false
++ if _inn.active:return true
++ if vault>=0:return vault==1
++ return (pilot_world_area(p)
++  or (PILOT_VILLAGE.grow(180).has_point(p) and biome(p)==0)
++  or (PILOT_FOREST.grow(180).has_point(p) and biome(p)==1)
++  or PILOT_BRIDGE_APPROACH.grow(160).has_point(p))
++
++# Tall crowns at the southern edge of the inn frame project into the village
++# even when their feet are outside its initial art rectangle. Trace verified
++# same-biome crown anchors through y1696; local margin is crown-only.
++func art_v23_asset_at(key:String,p:Vector2)->bool:
++ if art_v23_at(p):return true
++ return art_pipeline_v23 and vault<0 and key.begins_with("crown") and PILOT_VILLAGE.grow(410).has_point(p) and biome(p)==0
++
++func art_v23_night_tier(p:Vector2)->int:
++ if not art_v23_at(p) or vault>=0 or _inn.active:return 0
++ return clampi(roundi(night*4.0),0,4)
++
++# Names in the interaction layer remain fixed; ambient name plates calm down
++# close to the actor and fade at the edge of the local read range.
++func v23_npc_label(message:String,label_p:Vector2,anchor:Vector2,limit:float=170.0):
++ if not art_v23_at(anchor):
++  label_at(message,label_p)
++  return
++ var distance=player.distance_to(anchor)
++ if distance>limit or distance<30.0 or not visible_tag(anchor):return
++ var alpha=0.58 if distance<65.0 or distance>limit-32.0 else 0.85
++ label_at(message,label_p,alpha)
++
++
+ func c_character_pilot(_p:Vector2)->bool:
+  return true
+ 
+@@ -821,9 +855,11 @@
+  var source=tex(key)
+  var width=grid_size(roundi(h*source.get_width()/float(source.get_height())))
+  var height=grid_size(h)
+- var token="c_actor_"+key+"_"+str(width)+"_"+str(height)+"_"+str(flip)
++ var pilot=art_v23_at(p)
++ var night_tier=art_v23_night_tier(p)
++ var token="c_actor_"+key+"_"+str(width)+"_"+str(height)+"_"+str(flip)+("_v23n"+str(night_tier) if pilot else "")
+  if not pixel_art.has(token):
+-  var sprite=baked(key,source,width,height).get_image()
++  var sprite=baked(key,source,width,height,pilot).get_image()
+   var original=sprite.get_data()
+   var out=original.duplicate()
+   var size=sprite.get_size()
+@@ -833,12 +869,18 @@
+     if original[i+3]==0:continue
+     var edge_up=y==0 or original[i-size.x*4+3]==0
+     var edge_side=(x==size.x-1 or original[i+7]==0) if flip else (x==0 or original[i-1]==0)
+-    if edge_up or edge_side:
+-     # lift dark contour selectively, leave existing clear highlights and saturated class accents intact
+-     var light=maxi(original[i],maxi(original[i+1],original[i+2]))
++    var light=maxi(original[i],maxi(original[i+1],original[i+2]))
++    if pilot:
++     var gain=0
++     if light>=58 and light<218:gain=night_tier*5
++     if edge_up or edge_side:
++      if light<175:gain+=24 if edge_up else 16
++      if light>=48 and light<208:gain+=night_tier*(7 if edge_up else 4)
++     for channel in 3:out[i+channel]=clampi(original[i+channel]+gain,0,255)
++    elif edge_up or edge_side:
+      if light<175:
+-      for channel in 3:
+-       out[i+channel]=clampi(roundi((original[i+channel]+(24 if edge_up else 16))/8.0)*8,0,255)
++      for channel in 3:out[i+channel]=clampi(roundi((original[i+channel]+(24 if edge_up else 16))/8.0)*8,0,255)
++  if pilot:out=_art_pilot.remap(out,size.x,size.y,key,false)
+   pixel_art[token]=ImageTexture.create_from_image(Image.create_from_data(size.x,size.y,false,Image.FORMAT_RGBA8,out))
+  put(pixel_art[token],p,height,flip,width)
+ 
+@@ -851,9 +893,11 @@
+  var source=tex(key)
+  var width=grid_size(roundi(h*source.get_width()/float(source.get_height())))
+  var height=grid_size(h)
+- var token="v21_actor_"+key+"_"+str(width)+"_"+str(height)+"_"+str(flip)
++ var pilot=art_v23_at(p)
++ var night_tier=art_v23_night_tier(p)
++ var token="v21_actor_"+key+"_"+str(width)+"_"+str(height)+"_"+str(flip)+("_v23n"+str(night_tier) if pilot else "")
+  if not pixel_art.has(token):
+-  var sprite=baked(key,source,width,height).get_image()
++  var sprite=baked(key,source,width,height,pilot).get_image()
+   var original=sprite.get_data()
+   var size=sprite.get_size()
+   var padded=size+Vector2i(2,1)
+@@ -876,9 +920,13 @@
+      if hi>=40 and hi<208:
+       if edge_up:gain+=24
+       elif edge_lit:gain+=16
++     # Night: lift readable interior selectively and add a pixel rim, before
++     # the inherited night tint. No second actor draw above occluders.
++     if pilot and hi>=58 and hi<218:gain+=night_tier*6
++     if pilot and hi>=48 and hi<208 and (edge_up or edge_lit):gain+=night_tier*(7 if edge_up else 4)
+      # Lift only local bright surfaces; shadows and class hues remain readable.
+      for channel in 3:
+-      out[j+channel]=clampi(roundi((original[i+channel]+mini(gain,255-hi))/8.0)*8,0,255)
++      out[j+channel]=clampi(original[i+channel]+mini(gain,255-hi),0,255) if pilot else clampi(roundi((original[i+channel]+mini(gain,255-hi))/8.0)*8,0,255)
+      out[j+3]=255
+      continue
+     # A sharp cardinal outline follows the opaque silhouette. No disconnected glow.
+@@ -887,11 +935,12 @@
+      var ny=sy+neighbor.y
+      if nx<0 or nx>=size.x or ny<0 or ny>=size.y:continue
+      if original[(ny*size.x+nx)*4+3]>0:
+-      out[j]=24
+-      out[j+1]=24
+-      out[j+2]=32
++      out[j]=33 if pilot else 24
++      out[j+1]=29 if pilot else 24
++      out[j+2]=28 if pilot else 32
+       out[j+3]=255
+       break
++  if pilot:out=_art_pilot.remap(out,padded.x,padded.y,key,false)
+   pixel_art[token]=ImageTexture.create_from_image(Image.create_from_data(padded.x,padded.y,false,Image.FORMAT_RGBA8,out))
+  put(pixel_art[token],p,height+GRID,flip,width+GRID*2)
+ 
+@@ -1025,6 +1074,18 @@
+  var width=112 if root_keeper(a) else grid_size(roundi(h*source.get_width()/float(source.get_height())))
+  return {"key":key,"h":grid_size(h),"w":width,"flip":flip}
+ 
++func v23_enemy_orb():
++ if not cache.has("v23EnemyOrb"):
++  var im=Image.create_empty(14,14,false,Image.FORMAT_RGBA8)
++  for y in 14:
++   for x in 14:
++    var d=absf(x-6.5)+absf(y-6.5)
++    if d<=7.0:
++     im.set_pixel(x,y,Color("6e413b" if d>5.0 else ("d4b477" if d>2.0 else "ffce60")))
++  im.fill_rect(Rect2i(5,5,2,2),Color("ede0a0"))
++  cache["v23EnemyOrb"]=ImageTexture.create_from_image(im)
++ return cache["v23EnemyOrb"]
++
+ func display():
+  if _inn.active:
+   _inn.draw()
+@@ -1048,9 +1109,9 @@
+   field_floor()
+  paint_aim()
+  pilot_occlusion_targets.clear()
+- if vault<0 and pilot_world_area(player):
++ if vault<0 and (pilot_world_area(player) or art_v23_at(player)):
+   for e in foes+wild:
+-   if e.p.distance_squared_to(player)<324000 and pilot_world_area(e.p):
++   if e.p.distance_squared_to(player)<324000 and (pilot_world_area(e.p) or art_v23_at(e.p)):
+     pilot_occlusion_targets.append(e.p)
+  var actors=[{"k":"hero","p":player,"h":36}]
+  if vault>=0:
+@@ -1086,6 +1147,15 @@
+   var w=int(visual_h*1.28)
+   var d=int(visual_h*0.28)
+   if a.k=="tree4":w=28
++  if art_v23_asset_at(a.k,a.p) and (visual_h>70 or a.k in ["hero","npc","enemy","person","citizen","mentor","child","pet","animal","fallen"] or (a.k=="road" and a.part in ["keeper","vendor","carrier"])):
++   var contact_w=grid_size(clampf(visual_h*0.72,18,128))
++   var contact_h=grid_size(clampf(visual_h*0.21,6,40))
++   # Upper-left key light: a single down-right cast plus localized foot contact.
++   var cast_w=grid_size(clampf(visual_h*0.94,22,178))
++   var cast_h=grid_size(clampf(visual_h*0.27,8,50))
++   put("shade",a.p+Vector2(visual_h*0.19,visual_h*0.05+cast_h*0.5),cast_h,false,cast_w)
++   put("shade",a.p+Vector2(0,contact_h*0.5),contact_h,false,contact_w)
++   continue
+   put("shade",a.p+Vector2(0,d/2),d,false,w)
+   if visual_h>70:
+    put("shade",a.p+Vector2(int(visual_h*0.21*cos(hour*TAU/24+1.57)),9),d+26,false,w)
+@@ -1114,7 +1184,7 @@
+    var h=c_actor_height(a)
+    var id=8+a.i*4+(int(t*7)%4 if a.walk else 0)
+    c_actor_put("w"+str(id),a.p,h,a.side)
+-   if visible_tag(a.p):label_at("Mina" if not a.i else "Boran",a.p-Vector2(0,h+16))
++   if visible_tag(a.p):v23_npc_label("Mina" if not a.i else "Boran",a.p-Vector2(0,h+16),a.p)
+   elif a.k=="citizen":draw_citizen(a)
+   elif a.k=="road":paint_road(a)
+   elif a.k in ["person","animal"]:draw_life(a)
+@@ -1125,8 +1195,8 @@
+     put("sun",a.p+Vector2(0,8),42)
+     c_actor_put("life"+str(8+4*a.i+int(t*9+a.i)%4),a.p,child_h,a.left)
+     label_at(["Efe","Lale"][a.i],a.p+Vector2(0,20) if a.i==1 else a.p-Vector2(0,child_h+17))
+-   elif player.distance_to(a.p)<156:label_at(["Efe","Lale"][a.i],a.p-Vector2(0,child_h+13))
+-  elif a.k=="rail":put(tex("rail"),a.p+Vector2(0,38),120,false,267)
++   elif player.distance_to(a.p)<156:v23_npc_label(["Efe","Lale"][a.i],a.p-Vector2(0,child_h+13),a.p,156.0)
++  elif a.k=="rail":put(tex("railV23" if art_v23_at(a.p) and cache.has("railV23") else "rail"),a.p+Vector2(0,38),120,false,267)
+   elif a.k=="fish":
+    put("wave",a.p-Vector2(0,29),17,false,43)
+    label_at("Balık tut",a.p-Vector2(0,57))
+@@ -1167,6 +1237,8 @@
+   if sh.size()>4 and sh[4]=="root":
+    var heading=posmod(roundi(sh[1].angle()*16/TAU),16)
+    put("rootNeedle"+str(heading),sh[0]+Vector2(0,18),36,false,36)
++  elif art_v23_at(sh[0]):
++   put(v23_enemy_orb(),sh[0]+Vector2(0,14),28,false,28)
+   else:
+    put("sun",sh[0]+Vector2(0,6),40)
+    put("pet12",sh[0]-Vector2(0,5),15)
+@@ -2550,7 +2622,7 @@
+   c_actor_put("life"+str(8+4*a.i+f),a.p,visual_h,a.left)
+   var name_tag="Ada" if a.i==0 else "Rıza"
+   if (a.p.distance_to(player)<172 or (a.i==1 and s.letter)) and visible_tag(a.p):
+-   label_at(name_tag+(" •" if s.letter and a.i==1 else ""),a.p-Vector2(0,visual_h+15))
++   v23_npc_label(name_tag+(" •" if s.letter and a.i==1 else ""),a.p-Vector2(0,visual_h+15),a.p,172.0)
+  else:
+   var rise=[0,4,9,2][f] if a.i==1 else [0,1,0,2][f]
+   var size=[18,20,16,18][f] if a.i==1 else [26,26,25,24][f]
+@@ -2607,8 +2679,12 @@
+    var a=i*8.743
+    var p=origin+Vector2(fposmod(a*187-origin.x+27*sin(t+a),frame_size.x+40)-20,fposmod(127*a-origin.y+15*cos(1.43*t+a),688)-20)
+    if sin(a+t*2)>0.06:
+-    put("env_sun",p+Vector2(0,9),18)
+-    bar(p,3,3,"ffffa2")
++    if art_v23_at(p):
++     if not reduced_fx:bar(p-Vector2(2,2),6,6,"ae925f")
++     bar(p,2,2,"ede0a0")
++    else:
++     put("env_sun",p+Vector2(0,9),18)
++     bar(p,3,3,"ffffa2")
+ 
+ func clock_draw():
+  return _hud_view.clock_draw()
+@@ -3271,7 +3347,7 @@
+    if abs(player.x-p.x)<78 and player.y<p.y and player.y>p.y-113:market_key+="fade"
+    put(market_key,p,98)
+    if player.distance_to(p)<184:
+-    label_at("Kervan  •  "+stop_name(n),p-Vector2(0,113))
++    v23_npc_label("Kervan  •  "+stop_name(n),p-Vector2(0,113),p,184.0)
+ 
+ func road_lights():
+  if menu=="intro":return
+@@ -3539,7 +3615,7 @@
+  var kind=(a.i+a.j)%4
+  var key="w"+str(8+kind*4+f) if kind<=1 else "life"+str(8+(kind-2)*4+f)
+  c_actor_put(key,a.p,c_actor_height(a),a.left)
+- if a.p.distance_to(player)<111 and a.j%2==0:label_at(OCCUPATIONS[a.i],a.p-Vector2(0,c_actor_height(a)+16))
++ if a.p.distance_to(player)<111 and a.j%2==0:v23_npc_label(OCCUPATIONS[a.i],a.p-Vector2(0,c_actor_height(a)+16),a.p,111.0)
+ 
+ func atlas_discovery():
+  ink("Kule %d/7    •    Adak %d/7    •    Zindan %d/7"%[s.towers.size(),s.shrines.size(),s.vaults.size()],649,29,1,497)
+@@ -3831,7 +3907,7 @@
+  if a.p.distance_to(player)<318:
+   var ready=s.trials[role]>=REQUIRED[role]
+   var symbol="!" if (s.trials[role]<0 or ready and a.city and s.oaths[role]==0) else ""
+-  label_at(MASTERS[role]+" "+symbol,a.p-Vector2(0,c_actor_height(a)+26))
++  v23_npc_label(MASTERS[role]+" "+symbol,a.p-Vector2(0,c_actor_height(a)+26),a.p,188.0)
+   if symbol!="":put("sun",a.p-Vector2(0,42),28)
+ 
+ func oath_hit(e,token):
+--- a/game20/WorldCombat.gd
++++ b/game20/WorldCombat.gd
+@@ -529,11 +529,11 @@
+  var strength=clampf(e.hit/0.15,0.0,1.0)
+  return (Vector2(e.hit_heading)*strength*strength*(2 if e.get("hit_guard",false) or world.reduced_fx else 8)).snapped(Vector2(2,2))
+ 
+-func visual_source(key,h,w,mode,phase):
+- var identifier="%s:%d:%d:%s:%d"%[key,h,w,mode,phase]
++func visual_source(key,h,w,mode,phase,pilot=false):
++ var identifier="%s:%d:%d:%s:%d"%[key,h,w,mode,phase]+("_v23" if pilot else "")
+  if reaction_cache.has(identifier):return reaction_cache[identifier]
+  var source=world.tex(key)
+- var image=world.baked(key,source,w,h).get_image().duplicate() if world.solid_art(key) else source.get_image().duplicate()
++ var image=world.baked(key,source,w,h,pilot,world.solid_art(key)).get_image().duplicate() if world.solid_art(key) or pilot else source.get_image().duplicate()
+  image.convert(Image.FORMAT_RGBA8)
+  if image.get_size()!=Vector2i(w/2,h/2):image.resize(w/2,h/2,Image.INTERPOLATE_NEAREST)
+  var height=h
+@@ -553,7 +553,7 @@
+    if phase>=2 and posmod(x*11+int(y)*7+int(x/3)*13,11)<(3 if phase==2 else 8):
+     bytes[i+3]=0
+     continue
+-   for channel in 3:bytes[i+channel]=clampi(roundi(bytes[i+channel]*(1.0-0.13*phase)/8.0)*8,0,255)
++   for channel in 3:bytes[i+channel]=clampi(roundi(bytes[i+channel]*(1.0-0.13*phase)),0,255) if pilot else clampi(roundi(bytes[i+channel]*(1.0-0.13*phase)/8.0)*8,0,255)
+   else:
+    # Lift material value rather than replacing the actor with a white silhouette.
+    var hi=maxi(bytes[i],maxi(bytes[i+1],bytes[i+2]))
+@@ -561,8 +561,9 @@
+    if hi<70:gain=mini(gain,24)
+    for channel in 3:
+     var add=gain if mode=="flash" else (12 if channel==0 else gain)
+-    bytes[i+channel]=clampi(roundi((bytes[i+channel]+add)/8.0)*8,0,255)
++    bytes[i+channel]=clampi(bytes[i+channel]+add,0,255) if pilot else clampi(roundi((bytes[i+channel]+add)/8.0)*8,0,255)
+   bytes[i+3]=255
++ if pilot:bytes=world._art_pilot.remap(bytes,image.get_width(),image.get_height(),key,false)
+  var tex=ImageTexture.create_from_image(Image.create_from_data(image.get_width(),image.get_height(),false,Image.FORMAT_RGBA8,bytes))
+  # 64 small, source-pose variants maximum; leaving the cache does not remove active render textures.
+  if reaction_cache.size()>=64:reaction_cache.erase(reaction_cache.keys()[0])
+@@ -573,7 +574,7 @@
+  # One contact beat, softer when effects are reduced. Overlay uses the same posed sprite.
+  if not e.has("hit_heading") or e.hit<(0.105 if world.reduced_fx else 0.075):return
+  var h=int(v.h);var w=int(v.w)
+- var tex=visual_source(v.key,h,w,"guard" if e.get("hit_guard",false) else "flash",0)
++ var tex=visual_source(v.key,h,w,"guard" if e.get("hit_guard",false) else "flash",0,world.art_v23_at(e.p))
+  world.put(tex,body,h,v.flip,w)
+ 
+ func remember_fall(e):
+@@ -598,7 +599,7 @@
+  var h=world.grid_size(v.h*[1.0,0.76,0.48,0.28][phase])
+  var p:Vector2=a.p+Vector2(a.heading)*minf(progress*12,6)
+  if a.bat:p.y-=roundi(16*(1-progress))
+- var tex=visual_source(v.key,v.h,v.w,"fall",phase)
++ var tex=visual_source(v.key,v.h,v.w,"fall",phase,world.art_v23_at(a.p))
+  world.put(tex,p,h,v.flip,v.w)
+  if phase>=1 and not world.reduced_fx:
+   for i in (6 if a.boss else 3):
+--- a/game20/WorldHUD.gd
++++ b/game20/WorldHUD.gd
+@@ -8,6 +8,7 @@
+ 
+ func hero_health_bar():
+  if not world.hero_health_visible or world.menu=="intro":return
++ if world.art_v23_at(world.hero_health_anchor) and world.hp>=world.cap() and world.at_rest():return
+  # Screen-facing indicator, snapped to the existing two-pixel world grid.
+  var pos=(world.hero_health_anchor-Vector2(22,69 if world.c_character_pilot(world.hero_health_anchor) else 53)).snapped(Vector2(world.GRID,world.GRID))
+  var ratio=clampf(float(world.hp)/maxi(1,world.cap()),0.0,1.0)
+@@ -245,7 +246,7 @@
+   if rune>0 and not world.skill_ready(rune):
+    world.put("node_dim",base,size)
+    world.put("node_lock",base+Vector2(size*0.26,-size*0.22),20)
+-   world.ink("Kilitli",p.x,p.y,0)
++   if not world.art_v23_at(world.player):world.ink("Kilitli",p.x,p.y,0)
+   var cd=[0,world.evade,world.vortex,0,0,0,0,world.ultimate][i]
+   if cd>0 and (rune<=0 or world.skill_ready(rune)):
+    var full=world.evade_time() if i==1 else (world.ult_time() if i==7 else world.special_time())
+--- a/game20/export_presets.cfg
++++ b/game20/export_presets.cfg
+@@ -6,7 +6,7 @@
+ export_filter="all_resources"
+ include_filter=""
+ exclude_filter="QA/*,README.md"
+-export_path="../Canardi_V22_C_Android.apk"
++export_path="../Canardi_V23_Pilot_Android.apk"
+ 
+ [preset.0.options]
+ custom_template/debug=""
+@@ -16,8 +16,8 @@
+ architectures/arm64-v8a=true
+ architectures/x86=false
+ architectures/x86_64=false
+-version/code=28
+-version/name="0.22.4"
++version/code=29
++version/name="0.23.0-pilot"
+ package/unique_name="com.muhammed.canardi"
+ package/name="Canardı"
+ package/signed=true
+--- /dev/null
++++ b/game20/ArtPilot.gd
+@@ -0,0 +1,238 @@
++extends RefCounted
++# Original Çanardı V23 pilot material ramp. 8 × 5 background colors, one warm ink,
++# three restrained actor accents. No reference art or colors sampled.
++const COLORS=[
++ "3a302a","55463a","78634e","a4896d","c4af90", # wood
++ "433a32","695344","8c735a","b59b7b","d9c3a1", # earth
++ "343941","515963","75808c","9ba3ab","c1c9cd", # stone
++ "263e2d","385b3e","4f7d4c","6ca35f","a2cf73", # foliage
++ "2d4652","426d7c","5b94ab","7eb7cc","b2d8df", # water
++ "333245","4d5071","6979a0","91a2be","bbc8d7", # slate
++ "412b29","6e413b","a65d57","ce7870","e4a795", # roof
++ "594833","80694c","ae925f","d4b477","ede0a0", # gold
++ "211d1c", # shared warm ink
++ "d34945","4194c2","ffce60" # actor-only accents
++]
++const INK=40
++const ENV_COUNT=41
++const PREBAKED_SOURCE={
++ "house0_204x202":"2cae6e98523778018f6fb3e02b2029ac7a4641f982dc44e503f2d1d1c82d1fe5",
++ "house1_212x206":"67664c8b42146213efab46e615b6dfa3f46bcc4883aec51021732aab691aeefc",
++ "house2_220x220":"31a9246f86b5d3ee6ab9953581e69a87f8074d997d8bafef26690c111d0223a1",
++ "house3_268x120":"21fe86e948191d15be3e96d5f661ee9ec4161bc2476bd661a081b028416bb0dc",
++ "housePilot0_180x178":"1e4c4cf41e50bf45915df9f0a566c555d3ff6b9d2ee34422a6eaa015970dd8ab",
++ "housePilot2_190x190":"4e0df39a00a5c554d4503cf90e80ab633ee9facb148be43b038270bc77182cf5",
++ "innFloor_1000x540@raw":"9723fce7908c0974838836f1014fb5ab8a97cf8f5342857811662ba344277934",
++ "vaultHall1_0_1280x704@raw":"ae749cc714a86fc83decaa378d31e9ff573d19eabe29a58049d5d1ecf40f9f8d",
++ "vaultHall1_1_1280x704@raw":"eb12c7db5405fab884e36df4ea9c5bb0a3b80a6a2c17d85ea63916157a7026d3",
++ "vaultHall1_2_1280x704@raw":"c2e0c4f1db18e7cd6c494aecb7df4bd0529ea5ef4e4845559b8d52a8a6cd5aff",
++}
++var rgb:Array[Color]=[]
++var labs:Array[Vector3]=[]
++# Six disjoint 15-bit memo tables, representative-bin centers are deterministic.
++# Output RGB is always a material swatch, never quantized channels.
++var memo_env=PackedByteArray()
++var memo_actor=PackedByteArray()
++var memo_leaf=PackedByteArray()
++var memo_wood=PackedByteArray()
++var memo_hall=PackedByteArray()
++var memo_torch=PackedByteArray()
++var prebake_hits=0
++
++func _init():
++ for hex in COLORS:
++  var col=Color(hex)
++  rgb.append(col)
++  labs.append(oklab(col))
++ memo_env.resize(32768)
++ memo_env.fill(255)
++ memo_actor.resize(32768)
++ memo_actor.fill(255)
++ memo_leaf.resize(32768)
++ memo_leaf.fill(255)
++ memo_wood.resize(32768)
++ memo_wood.fill(255)
++ memo_hall.resize(32768)
++ memo_hall.fill(255)
++ memo_torch.resize(32768)
++ memo_torch.fill(255)
++
++func oklab(c:Color)->Vector3:
++ var s=c.srgb_to_linear()
++ var l=pow(maxf(0.0,0.4122214708*s.r+0.5363325363*s.g+0.0514459929*s.b),1.0/3.0)
++ var m=pow(maxf(0.0,0.2119034982*s.r+0.6806995451*s.g+0.1073969566*s.b),1.0/3.0)
++ var z=pow(maxf(0.0,0.0883024619*s.r+0.2817188376*s.g+0.6299787005*s.b),1.0/3.0)
++ return Vector3(0.2104542553*l+0.7936177850*m-0.0040720468*z,
++  1.9779984951*l-2.4285922050*m+0.4505937099*z,
++  0.0259040371*l+0.7827717662*m-0.8086757660*z)
++
++func actor_art(k:String)->bool:
++ return (k.begins_with("hero") or k.begins_with("rootKeeper") or k.begins_with("mob")
++  or k.begins_with("beast") or k.begins_with("life") or k.begins_with("innKeeper")
++  or k.begins_with("guideMaster") or (k.length()>1 and k[0] in ["a","w"] and k.substr(1).is_valid_int()))
++
++func leaf_art(k:String)->bool:
++ return k.begins_with("crown") or k.begins_with("tree") or k.begins_with("forest") or k.begins_with("flora") or k.begins_with("tuft")
++
++# Hue/material masks guard distinct red roofs, live leaves and character accents.
++# Uncertain near-neutral pixels retain whole-palette perceptual matching.
++func material_mask(c:Color,profile:int)->int:
++ var actor=profile==1
++ var leaf=profile==2
++ var wooden=profile==3
++ var all=(1<<COLORS.size())-1 if actor else (1<<ENV_COUNT)-1
++ var sat=c.s
++ var hue=c.h
++ var ink=1<<INK
++ var foliage=31<<15
++ var roof=31<<30
++ var gold=31<<35
++ var water=31<<20
++ var slate=31<<25
++ var wood=31
++ var earth=31<<5
++ var stone=31<<10
++ # The authored hall is grey masonry, warm inlay/roots and four warm local
++ # pools. Hue-preserving material masks prevent torch peach becoming pink roof
++ # and cool stone becoming ocean teal. No extra light layer or geometry change.
++ if profile>=4:
++  if c.v<0.15:return ink | stone | slate | wood
++  if sat<0.15:
++   return stone | slate | ink | (gold if profile==5 else 0)
++  if hue<0.17 or hue>=0.91:
++   return (gold | ink) if profile==5 else (wood | earth | gold | ink)
++  if hue>=0.17 and hue<0.49:return foliage | ink
++  return stone | slate | ink
++ # Use warm ink in near-black dark pixels only, not every material boundary.
++ if c.v<0.15:return all
++ if sat<0.18:return all
++ # Leaf greens/yellow-green highlights may not leak into neutral stone.
++ if (hue>=0.16 and hue<0.49) or (leaf and hue>=0.135 and hue<0.54):
++  return foliage | ink
++ if hue<0.065 or hue>=0.91:
++  # Saturated red cloth/roof and warm reds cannot become dirty stone.
++  if wooden:return wood | earth | gold | ink
++  return roof | ink | ((1<<41) if actor else 0)
++ if hue>=0.49 and hue<0.78:
++  return water | slate | ink | ((1<<42) if actor else 0)
++ if hue>=0.78:
++  return slate | roof | ink | ((1<<42) if actor else 0)
++ if hue>=0.10:
++  return gold | earth | wood | ink | ((1<<43) if actor else 0)
++ return (gold | wood | earth | ink) if wooden else (roof | gold | wood | earth | ink | ((1<<41)|(1<<43) if actor else 0))
++
++func palette_index(r:int,g:int,b:int,profile:int)->int:
++ # 5-bit bins only expedite lookups; representative center, not encounter order.
++ var key=((r>>3)<<10)|((g>>3)<<5)|(b>>3)
++ var hit=int(memo_actor[key] if profile==1 else (memo_leaf[key] if profile==2 else (memo_wood[key] if profile==3 else (memo_hall[key] if profile==4 else (memo_torch[key] if profile==5 else memo_env[key])))))
++ if hit!=255:return hit
++ var center=Color8(mini(255,(r&248)+4),mini(255,(g&248)+4),mini(255,(b&248)+4))
++ var sample=oklab(center)
++ var allowed=material_mask(center,profile)
++ var best=0
++ var dist=INF
++ for i in (COLORS.size() if profile==1 else ENV_COUNT):
++  if (allowed&(1<<i))==0:continue
++  var q=sample-labs[i]
++  # Luminance remains continuous within each material ramp; preserve chroma.
++  var d=1.05*q.x*q.x+1.40*(q.y*q.y+q.z*q.z)
++  if i>=ENV_COUNT and center.s>0.5:d*=0.85
++  if d<dist:
++   dist=d
++   best=i
++ if profile==1:memo_actor[key]=best
++ elif profile==2:memo_leaf[key]=best
++ elif profile==3:memo_wood[key]=best
++ elif profile==4:memo_hall[key]=best
++ elif profile==5:memo_torch[key]=best
++ else:memo_env[key]=best
++ return best
++
++func remap(data:PackedByteArray,w:int,h:int,k:String,cluster:bool)->PackedByteArray:
++ var actor=actor_art(k)
++ var leaf=leaf_art(k)
++ var house=k.begins_with("house")
++ var hall=k.begins_with("vaultHall1_")
++ var indices=PackedByteArray()
++ indices.resize(w*h)
++ indices.fill(255)
++ for y in h:
++  # Reserve roof colors for upper roof forms; deck, lower woodwork and trunks
++  # must remain timber even where the input painter used a reddish brown.
++  var wooden=k=="house3" or (house and float(y)/h>=0.51) or (leaf and float(y)/h>=0.70)
++  var row_profile=1 if actor else (3 if wooden else (2 if leaf else 0))
++  # Source center positions match the actual room's +/-452 x +/-206 torch
++  # anchors, represented in native 640x352. Restrict the special light profile
++  # to their authored soft footprints; other stone remains profile 4.
++  var dy=absf(minf(y,h-1-y)*352.0/h-73.0)
++  for x in w:
++   var profile=row_profile
++   if hall:
++    var dx=absf(minf(x,w-1-x)*640.0/w-94.0)
++    profile=5 if dx*dx/3025.0+dy*dy/2500.0<1.0 else 4
++   var n=y*w+x
++   var i=n*4
++   if data[i+3]==0:continue
++   var idx=palette_index(data[i],data[i+1],data[i+2],profile)
++   # Warm ink only at existing dark borders. Never grow silhouettes, erase
++   # bright edges or replace semitransparent canopy alpha.
++   if maxi(data[i],maxi(data[i+1],data[i+2]))<72:
++    if x==0 or x==w-1 or y==0 or y==h-1 or data[(n-1)*4+3]==0 or data[(n+1)*4+3]==0 or data[(n-w)*4+3]==0 or data[(n+w)*4+3]==0:
++     idx=INK
++   indices[n]=idx
++ var resolved=indices
++ if cluster and not actor and w>=5 and h>=5:
++  resolved=indices.duplicate()
++  # Only fully opaque interior singleton specks with 3+ matching cardinal
++  # neighbours from the same/adjacent perceptual band. Leave texture edges,
++  # silhouette ink, authored actor marks and foliage alpha intact.
++  for y in range(1,h-1):
++   for x in range(1,w-1):
++    var n=y*w+x
++    var current=int(indices[n])
++    if current>=INK or data[n*4+3]!=255:continue
++    if data[(n-1)*4+3]!=255 or data[(n+1)*4+3]!=255 or data[(n-w)*4+3]!=255 or data[(n+w)*4+3]!=255:continue
++    var a=int(indices[n-1])
++    var b=int(indices[n+1])
++    var c=int(indices[n-w])
++    var d=int(indices[n+w])
++    var target=-1
++    if a==b and (a==c or a==d):target=a
++    elif c==d and (c==a or c==b):target=c
++    if target<0 or target>=INK or target==current:continue
++    var all_four=a==b and a==c and a==d
++    if int(target/5)!=int(current/5) and not all_four:continue
++    var delta=labs[target]-labs[current]
++    if absf(delta.x)>0.15 or delta.length_squared()>0.031:continue
++    resolved[n]=target
++ for n in w*h:
++  var idx=int(resolved[n])
++  if idx==255:continue
++  var color=rgb[idx]
++  var i=n*4
++  data[i]=color.r8
++  data[i+1]=color.g8
++  data[i+2]=color.b8
++ return data
++
++# Precomputed only fixed, immutable native art at exact render dimensions.
++# Verify source image bytes so future artwork edits never silently reuse stale color.
++func image_sha(im:Image)->String:
++ var rgba=im.duplicate()
++ rgba.convert(Image.FORMAT_RGBA8)
++ var ctx=HashingContext.new()
++ ctx.start(HashingContext.HASH_SHA256)
++ ctx.update(rgba.get_data())
++ return ctx.finish().hex_encode()
++
++func prebaked(k:String,a:Texture2D,w:int,h:int,legacy_baked:bool):
++ var key=k+"_"+str(w)+"x"+str(h)+("" if legacy_baked else "@raw")
++ if not PREBAKED_SOURCE.has(key):return null
++ var directory="v23_palette_r2c_hall" if k.begins_with("vaultHall1_") else "v23_palette_r2b"
++ var path="res://art/"+directory+"/"+key.replace("@","_")+".png"
++ if not ResourceLoader.exists(path):return null
++ if image_sha(a.get_image())!=PREBAKED_SOURCE[key]:return null
++ var native=load(path)
++ if native==null or native.get_width()!=w/2 or native.get_height()!=h/2:return null
++ prebake_hits+=1
++ return native

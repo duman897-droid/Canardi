@@ -1,0 +1,252 @@
+{
+  "creator": "\u00c7\u0131rak, \u00c7anard\u0131 B; original synthesis only",
+  "sample_rate": 22050,
+  "reuse": "project-owned generated audio; no external samples",
+  "manifest": {
+    "music_town.ogg": {
+      "seconds": 40.32,
+      "channels": 2,
+      "source_peak": 0.235,
+      "bytes": 155762,
+      "sha256": "98eba9872ba1a91e57070898ebe80c604a973b6c8b0dd45184e6e2d85b6db87c"
+    },
+    "music_wild.ogg": {
+      "seconds": 36.8,
+      "channels": 2,
+      "source_peak": 0.235,
+      "bytes": 111034,
+      "sha256": "4e1189855b192faa650765851d8f6d7ec5db21795f9b4e51779bdb8d41b6b234"
+    },
+    "music_boss.ogg": {
+      "seconds": 17.28,
+      "channels": 2,
+      "source_peak": 0.235,
+      "bytes": 59081,
+      "sha256": "60270622b6755cabdd9405c441902a99e9f827cd55fa68fffeab2b795a161650"
+    },
+    "amb_valley.ogg": {
+      "seconds": 18.0,
+      "channels": 2,
+      "source_peak": 0.12,
+      "bytes": 83241,
+      "sha256": "7ca4b746097da4323b70877290b832d9232af618bca79135ce890209b9eeb15c"
+    },
+    "amb_grove.ogg": {
+      "seconds": 18.0,
+      "channels": 2,
+      "source_peak": 0.12,
+      "bytes": 90046,
+      "sha256": "6cf7131cb1040da86e638a65cabe4f66f328a3fe0c431240c1024d1351a7677c"
+    },
+    "amb_snow.ogg": {
+      "seconds": 18.0,
+      "channels": 2,
+      "source_peak": 0.12,
+      "bytes": 79128,
+      "sha256": "90b5a2dfc39d42815b1b2a2433573a63f594796218ada164c7a70dae7a34b69f"
+    },
+    "amb_marsh.ogg": {
+      "seconds": 18.0,
+      "channels": 2,
+      "source_peak": 0.12,
+      "bytes": 86447,
+      "sha256": "75e7f5ec25057ef3fb04e0f0033233efa0eb2fed13cfc1ee1a82ee84e1d6715e"
+    },
+    "amb_amber.ogg": {
+      "seconds": 18.0,
+      "channels": 2,
+      "source_peak": 0.12,
+      "bytes": 84634,
+      "sha256": "ebb65da3bb4ec193c5a3e71fa1945233d654a28e813fc8b3ac48a65b94aff836"
+    },
+    "amb_sand.ogg": {
+      "seconds": 18.0,
+      "channels": 2,
+      "source_peak": 0.12,
+      "bytes": 112739,
+      "sha256": "058993b1498a66e030a81190db8eaa795b9f74c36d5a282ac756275483ab253f"
+    },
+    "amb_ash.ogg": {
+      "seconds": 18.0,
+      "channels": 2,
+      "source_peak": 0.12,
+      "bytes": 87417,
+      "sha256": "dc4843cd0d4b997712ff64cde901b11075b1e0a5fad5a753b83dd8705b925b09"
+    },
+    "amb_vault.ogg": {
+      "seconds": 18.0,
+      "channels": 2,
+      "source_peak": 0.12,
+      "bytes": 82803,
+      "sha256": "0b41e474628f8ecffde6b727855d59ed03c71018897036e9954a15a190ee0480"
+    },
+    "sword.wav": {
+      "seconds": 0.26,
+      "channels": 1,
+      "source_peak": 0.47,
+      "bytes": 11510,
+      "sha256": "8d6d96cbe54e507cf6e4ac4ba898f7f625f7d8bfbb735fd48f411bd9b6651fb3"
+    },
+    "bow.wav": {
+      "seconds": 0.23,
+      "channels": 1,
+      "source_peak": 0.47,
+      "bytes": 10186,
+      "sha256": "d7674df765f8da30b1a15ae73eedc1e06609e904044e20b3a95c1d4fff7d7045"
+    },
+    "frost.wav": {
+      "seconds": 0.38,
+      "channels": 1,
+      "source_peak": 0.47,
+      "bytes": 16802,
+      "sha256": "19e5ad70af852ef6d84b73a344103c1a00f390791878e1a952830970c7ec50c2"
+    },
+    "skill.wav": {
+      "seconds": 0.46,
+      "channels": 1,
+      "source_peak": 0.47,
+      "bytes": 20330,
+      "sha256": "ce740127daf33694770f188004483d2643c9845b4543c2c861d71106056898a0"
+    },
+    "impact.wav": {
+      "seconds": 0.25,
+      "channels": 1,
+      "source_peak": 0.47,
+      "bytes": 11068,
+      "sha256": "79c18deb8ce6e8606e35bab76eb2ecf2ff0becbdacb31db3582e5d7d0515d939"
+    },
+    "heavy.wav": {
+      "seconds": 0.46,
+      "channels": 1,
+      "source_peak": 0.47,
+      "bytes": 20330,
+      "sha256": "b6b8d349f9896d1db19009ff84f3d4a9d9dc3bd658c09c62a206e975333f05f6"
+    },
+    "damage.wav": {
+      "seconds": 0.35,
+      "channels": 1,
+      "source_peak": 0.47,
+      "bytes": 15478,
+      "sha256": "559c5d8e0ef22aceab55841fad676ee2dd5f99656972ab18b27746d7e9c8319a"
+    },
+    "death.wav": {
+      "seconds": 0.82,
+      "channels": 1,
+      "source_peak": 0.47,
+      "bytes": 36206,
+      "sha256": "9e7614093401e0a8eb80aaf18ce072e4eda75e50b283a6474ffd179b60c928c7"
+    },
+    "fallen.wav": {
+      "seconds": 0.38,
+      "channels": 1,
+      "source_peak": 0.47,
+      "bytes": 16802,
+      "sha256": "2cf6ca95faa5c1b79695fe5bebeeb253fce400b8295769b195ca3170fb28f72d"
+    },
+    "loot.wav": {
+      "seconds": 0.55,
+      "channels": 1,
+      "source_peak": 0.47,
+      "bytes": 24298,
+      "sha256": "6fedc4deb9cd8721da3dd16b85178f51ea61db5ecc11e6db3b1ee17ce92ca820"
+    },
+    "heal.wav": {
+      "seconds": 0.54,
+      "channels": 1,
+      "source_peak": 0.47,
+      "bytes": 23858,
+      "sha256": "2a3f5453e4f8e179c1dd2966d53658864a19c24e40e6e124ba567f3aac2560ab"
+    },
+    "dash.wav": {
+      "seconds": 0.23,
+      "channels": 1,
+      "source_peak": 0.47,
+      "bytes": 10186,
+      "sha256": "b05293d7acab73ece19007dc3255f0b292c07d82c64c14785b566b16b3e3a2c7"
+    },
+    "ui.wav": {
+      "seconds": 0.12,
+      "channels": 1,
+      "source_peak": 0.28,
+      "bytes": 5336,
+      "sha256": "92ce9cf81ece33625d6e9c3dce5fe4d0774363f8ceb453c9318157a8d006e8ec"
+    },
+    "confirm.wav": {
+      "seconds": 0.23,
+      "channels": 1,
+      "source_peak": 0.31,
+      "bytes": 10186,
+      "sha256": "65e8d9d98026b6db65aeca393c44090439fbb69f538a2e8c2a021c5e8b69babb"
+    },
+    "step_grass0.wav": {
+      "seconds": 0.15,
+      "channels": 1,
+      "source_peak": 0.21,
+      "bytes": 6658,
+      "sha256": "9524ceb8b4f0e0e09e28250104a8c394f7b8053e04a15fe9b03bef9d9b22a5ea"
+    },
+    "step_grass1.wav": {
+      "seconds": 0.168,
+      "channels": 1,
+      "source_peak": 0.21,
+      "bytes": 7452,
+      "sha256": "f70a205fd9bf824848d8403e2940e8ec43c80d116e809a78067b372a7832e9bb"
+    },
+    "step_snow0.wav": {
+      "seconds": 0.15,
+      "channels": 1,
+      "source_peak": 0.21,
+      "bytes": 6658,
+      "sha256": "a270b91d71eddad77ea6a6a4aef3cd937db33532abf87fb3d2868f58b498843a"
+    },
+    "step_snow1.wav": {
+      "seconds": 0.168,
+      "channels": 1,
+      "source_peak": 0.21,
+      "bytes": 7452,
+      "sha256": "f7198804186635d9e6862f5368640d0d4f79c69781a0248feec3ecdf86e64ce4"
+    },
+    "step_sand0.wav": {
+      "seconds": 0.15,
+      "channels": 1,
+      "source_peak": 0.21,
+      "bytes": 6658,
+      "sha256": "0a6fb8f3bcc2842c42b52a9dd9bca18f2283db9eabd1e3dacf934eb7c25ccc8d"
+    },
+    "step_sand1.wav": {
+      "seconds": 0.168,
+      "channels": 1,
+      "source_peak": 0.21,
+      "bytes": 7452,
+      "sha256": "dd1c80b084326f882a15231b80b2de5582b7f45b0ed615c9bc430e8ace358c5e"
+    },
+    "step_stone0.wav": {
+      "seconds": 0.15,
+      "channels": 1,
+      "source_peak": 0.21,
+      "bytes": 6658,
+      "sha256": "20930f32470ceefa16b81b8d40bd4d139b9824941aa92a264c40bf6cecf1a513"
+    },
+    "step_stone1.wav": {
+      "seconds": 0.168,
+      "channels": 1,
+      "source_peak": 0.21,
+      "bytes": 7452,
+      "sha256": "62f7f9da8b5f8efcf8f7d8bc3ef1642e63f57b1de20128bc9e4e790174a8f8bb"
+    },
+    "step_marsh0.wav": {
+      "seconds": 0.15,
+      "channels": 1,
+      "source_peak": 0.21,
+      "bytes": 6658,
+      "sha256": "c7443e38b6c9044a9a0ab2ac674d4bf80ded2e74963f78a6075317039acb6830"
+    },
+    "step_marsh1.wav": {
+      "seconds": 0.168,
+      "channels": 1,
+      "source_peak": 0.21,
+      "bytes": 7452,
+      "sha256": "1cc67c89c0f3e9a2e444580183828c7a702be67e29336b7e4c8661523eb15c4a"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+off record sets 11 11
+PIXEL off bridge_day changed 0 / 746496
+PIXEL off forest_day changed 0 / 746496
+PIXEL off forest_night changed 0 / 746496
+PIXEL off forest_real_damage changed 0 / 746496
+PIXEL off inn_hurt changed 0 / 746496
+PIXEL off inn_inside changed 0 / 746496
+PIXEL off inn_portrait changed 0 / 746496
+PIXEL off square_attack_full changed 0 / 746496
+PIXEL off square_full changed 0 / 746496
+PIXEL off square_healed changed 0 / 746496
+PIXEL off square_hurt changed 0 / 746496
+on record sets 11 11
+PIXEL on bridge_day changed 587017 / 746496
+PIXEL on forest_day changed 645030 / 746496
+PIXEL on forest_night changed 644058 / 746496
+PIXEL on forest_real_damage changed 640711 / 746496
+PIXEL on inn_hurt changed 551306 / 746496
+PIXEL on inn_inside changed 478222 / 746496
+PIXEL on inn_portrait changed 551658 / 746496
+PIXEL on square_attack_full changed 642757 / 746496
+PIXEL on square_full changed 646846 / 746496
+PIXEL on square_healed changed 646846 / 746496
+PIXEL on square_hurt changed 646494 / 746496
+ACTOR_METRIC baseline square_full {"n": 1392, "luma": 66.29610517241379, "sat": 0.5188395039987729, "green_exact": 8, "luma_p10": 18.344959999999997, "luma_p90": 139.96864}
+ACTOR_METRIC baseline square_hurt {"n": 1392, "luma": 66.29610517241379, "sat": 0.5188395039987729, "green_exact": 8, "luma_p10": 18.344959999999997, "luma_p90": 139.96864}
+ACTOR_METRIC baseline forest_day {"n": 1392, "luma": 67.2430040229885, "sat": 0.5134605303132614, "green_exact": 8, "luma_p10": 19.99536, "luma_p90": 140.37520000000004}
+ACTOR_METRIC baseline forest_night {"n": 1392, "luma": 43.13562643678161, "sat": 0.49826824750993415, "green_exact": 0, "luma_p10": 17.76392, "luma_p90": 82.65004}
+NIGHT_RATIO baseline 0.6414886881322962
+ACTOR_METRIC off square_full {"n": 1392, "luma": 66.29610517241379, "sat": 0.5188395039987729, "green_exact": 8, "luma_p10": 18.344959999999997, "luma_p90": 139.96864}
+ACTOR_METRIC off square_hurt {"n": 1392, "luma": 66.29610517241379, "sat": 0.5188395039987729, "green_exact": 8, "luma_p10": 18.344959999999997, "luma_p90": 139.96864}
+ACTOR_METRIC off forest_day {"n": 1392, "luma": 67.2430040229885, "sat": 0.5134605303132614, "green_exact": 8, "luma_p10": 19.99536, "luma_p90": 140.37520000000004}
+ACTOR_METRIC off forest_night {"n": 1392, "luma": 43.13562643678161, "sat": 0.49826824750993415, "green_exact": 0, "luma_p10": 17.76392, "luma_p90": 82.65004}
+NIGHT_RATIO off 0.6414886881322962
+ACTOR_METRIC on square_full {"n": 1392, "luma": 71.03460517241379, "sat": 0.3201631395947873, "green_exact": 0, "luma_p10": 29.7782, "luma_p90": 137.706}
+ACTOR_METRIC on square_hurt {"n": 1392, "luma": 71.03460517241379, "sat": 0.3201631395947873, "green_exact": 0, "luma_p10": 29.7782, "luma_p90": 137.706}
+ACTOR_METRIC on forest_day {"n": 1392, "luma": 71.93884655172414, "sat": 0.2992288303160975, "green_exact": 0, "luma_p10": 29.7782, "luma_p90": 138.35299999999998}
+ACTOR_METRIC on forest_night {"n": 1392, "luma": 56.35091149425288, "sat": 0.3298790736181784, "green_exact": 0, "luma_p10": 22.722, "luma_p90": 103.4502}
+NIGHT_RATIO on 0.78331686140862
+COMMON MASK forest_day common 1392 changed alpha 0 base/candidate mean luma 67.2430040229885 71.93884655172414
+COMMON MASK forest_night common 1392 changed alpha 0 base/candidate mean luma 43.13562643678161 56.35091149425288
+COMPARE_RESULT local PASS

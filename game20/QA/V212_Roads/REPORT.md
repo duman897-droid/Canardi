@@ -1,0 +1,23 @@
+# Çanardı V21.2 road / wildlife collision audit and local repair
+
+## Production scope
+Immutable source: canardi_v21_1/integrated/game20. Changed Frontier.gd plus 20 original PNGs and one frozen PNG; all other art 1182 originals exact. Road graph routes remain 29 stops, no portal, building, bridge, water, fishing, collision, quest or save anchors moved.
+- New painted detours C1–C11 for previously identified severe graph cuts; around the five large gate silhouettes (C1, C2, C7, C8, C10), deliberately use a wider visible lane that clears tall alpha silhouette and collision. Retain baseline generation guide unchanged to preserve deterministic props, routes, dens, sites and encounters.
+- Land material uses sampled original local earth/stone pixels in existing native two-world-unit pixel grid; shared atlas corrected only where guide G changed. Original art license/provenance unchanged. No externally copied assets. Red/blue guide channels unchanged; all modified art locally constrained. Generator originals reroute.py (actual frozen runtime collision grid) and terrain.py (local existing material synthesis). Exact path input routes.json. 
+- Three usable fish approach trails terminate at actual valid interaction points; water not paved.
+- Den placement repaired only on invalid homes, preserve candidate selection/RNG and canonical IDs. Active neighbour collision validation avoids adjacent cell footprint overlap. Seeded canonical den count and ID/species hash unchanged; exactly one invalid canonical home relocated (-11033,1686) to (-11036,1693), actual explore spawns valid.
+- Outer loaded sectors (x±2): validity checks relevant fringe cell footprints (including adjacent boundary spill) so distant entities do not cross generated trees. Inner and dungeon physical geometry unchanged.
+- Integrator must use generation_lanes(p) in World.gd original wildlife generation filter to retain original fauna placement; this isolated production work does not edit World.gd.
+
+## Actual Godot 4.8 evidence
+- 11 routes + 3 fishing approaches executed using ordinary w.game walking at 2-world-unit movement steps each, both 1152×648 and 1440×648. Final 14/14 per ratio pass actual movement, painted road alignment, and actual rendered frames. Fish distances: 63, 66.166, 68; near() returns correct fish record. 0 2×2 grid errors per captured frame. Test fixtures use isolated homes and controlled world/player status; no actual user data. Before images capture identical cameras and deterministic day, but baseline movement also uses chosen valid detour rather than deliberately entering collider; old graph disconnection is objectively measured by full core scan.
+- Candidate runtime guide scan: 72,718 sampled core cells, 71,434 valid in 1 component. Baseline 72,776, 71,267 valid split into 7 components. Remaining invalid 1,284 broad core cells = 996 solid +288 water (water unchanged); 182 invalid centerline vs baseline 217. Do not claim complete removal of every road fringe overlap. All 29 stops valid. Final candidate has widened gate lane screenshots; separate city overlays are integrator's scope.
+- Den scan 3323 canonical generated, exact ID/species hash b2901b90768e5c6e478348f57875bf20df8d340de8ad6c0396f76598a4f709fd unchanged, 0 same-cell invalid versus original 1. Actual pack(-19, 2).0.1 corrected. 
+- Outer movement: baseline had 62 passing-through-wall trajectories; candidate selects 60 still-valid starts and all stop. Two old start locations now invalid (new collision correctly applies) and therefore not in positive valid-start fixture. 
+- Guide G changes 1861 cells, R/B exact, outside plan exact. generationGuide original bytes SHA256 dd1eff669aae1cb4419ad0799df3af83b1add72600c1c0fae46703ba73a34954. Land repair local 97,582 native pixels across 18 files; atlas local 288 pixels. Asset contract passed.
+- Existing projectile/collision probe 20/20 passed.
+- Matched screenshots 8 read-only JPEG comparison sheets (outside source); unscaled raw real Godot PNGs in captures folders.
+- No physical Honor 200 Pro, Android thermal/FPS, native GPU or independent visual acceptance test performed here. Software/headless render alone not device proof.
+
+## ENV13 scope
+1 Procedural: pass scoped preserved geometry and legal route samples; 2 erosion: unchanged river/water; 3 foliage: unchanged true generation, visually clear lanes; 4 PBR: N/A pixel art; 5 imperfections: preserve sampled existing local material; 6 golden hour: deferred, matched daylight fixture only; 7 GI: N/A existing 2D; 8 AO: unchanged original contact shadows; 9 SSS: N/A; 10 Fresnel: river unchanged, no new visual claim; 11 volumetric: N/A; 12 wind: retained existing system; 13 aerial perspective: unchanged, device not measured. 

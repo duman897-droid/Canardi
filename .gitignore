@@ -1,0 +1,10 @@
+restored/
+Canardi_V27_Pilot_Godot.zip
+.godot/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.save
+*.bak
+.env

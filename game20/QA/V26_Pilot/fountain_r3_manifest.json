@@ -1,0 +1,126 @@
+{
+  "key": "tree5",
+  "position": [
+    1100,
+    859
+  ],
+  "normal": "tree5_144x152.png",
+  "fade": "tree5fade_144x152.png",
+  "native_size": [
+    72,
+    76
+  ],
+  "render_size": [
+    144,
+    152
+  ],
+  "anchor": "bottom center (0.5,1.0), existing world p unchanged",
+  "alpha_bbox": [
+    0,
+    0,
+    72,
+    76
+  ],
+  "foot_native_occupied_rows_64_75": [
+    [
+      12,
+      59
+    ],
+    [
+      12,
+      59
+    ],
+    [
+      12,
+      59
+    ],
+    [
+      12,
+      59
+    ],
+    [
+      12,
+      59
+    ],
+    [
+      12,
+      59
+    ],
+    [
+      12,
+      59
+    ],
+    [
+      14,
+      58
+    ],
+    [
+      12,
+      59
+    ],
+    [
+      12,
+      59
+    ],
+    [
+      12,
+      59
+    ],
+    [
+      15,
+      56
+    ]
+  ],
+  "collider": "existing 95x48 gameplay footprint, not changed; bottom visual pedestal <=96 logical px, bowl overhang above ground",
+  "spout_exit_native": [
+    36,
+    39
+  ],
+  "water_landing_native": [
+    36,
+    54
+  ],
+  "spout_screen_local": [
+    1,
+    -73
+  ],
+  "landing_screen_local": [
+    1,
+    -43
+  ],
+  "basin_ellipse_screen_local": {
+    "center": [
+      1,
+      -42
+    ],
+    "radii": [
+      46,
+      9
+    ],
+    "approx_pool_bounds": [
+      -58,
+      -58,
+      58,
+      -32
+    ]
+  },
+  "water_band_screen_local": {
+    "min_x": -11,
+    "max_x": 11,
+    "top_y": -73,
+    "bottom_y": -39
+  },
+  "particle_guidance": "existing loop phase local y=-73+30*f^2, x=sin(j*19)*f*7; physical gameplay unchanged. Keep visible blue/aqua flow and foam anchors.",
+  "fade_alpha_values": [
+    0,
+    81
+  ],
+  "fade_mask_equal": true,
+  "opaque_pixels": 3712,
+  "palette_colors": 31,
+  "source": "original native pixel geometry/material paint authored by code; no external asset; no enlargement of R2.",
+  "files": {
+    "tree5_144x152.png": "ed7fee3f42f708230c3155cff4f6f84448f9e026083c4c547eab3d1564349268",
+    "tree5fade_144x152.png": "f771d073a0d41caf64ae6b74f33071f2ec948e3ebe4f00d1abbb6fc296f0dea5"
+  }
+}

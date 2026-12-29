@@ -1,0 +1,10 @@
+storytest 0
+progressiontest 0
+pathtest 0
+roadtest 0
+oath-test 0
+realmtest 0
+travel 0
+test 0
+uitest 0
+survey 0

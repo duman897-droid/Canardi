@@ -1,0 +1,62 @@
+{
+  "house0_204x202": {
+    "bake_us": 45532,
+    "file": "house0_204x202.png",
+    "pixels": "9d2fc55ab0fdd77b7070aca2ad2f7de1839421770924704531beb2c77ccf00b7",
+    "src": "2cae6e98523778018f6fb3e02b2029ac7a4641f982dc44e503f2d1d1c82d1fe5"
+  },
+  "house1_212x206": {
+    "bake_us": 35887,
+    "file": "house1_212x206.png",
+    "pixels": "7de3f66f4c6ba627592d875b44170dde0b0cebd2e9ae6332d933ecdd43bf69d7",
+    "src": "67664c8b42146213efab46e615b6dfa3f46bcc4883aec51021732aab691aeefc"
+  },
+  "house2_220x220": {
+    "bake_us": 39925,
+    "file": "house2_220x220.png",
+    "pixels": "4ece8809e3bca37fa1d9a21031fde0c30c69712878243ef88b04e2f6deca0b0d",
+    "src": "31a9246f86b5d3ee6ab9953581e69a87f8074d997d8bafef26690c111d0223a1"
+  },
+  "house3_268x120": {
+    "bake_us": 41396,
+    "file": "house3_268x120.png",
+    "pixels": "aa0531a4a8235ddb5fe915c3113884f95640f166aa0803d8557364c0389ae950",
+    "src": "21fe86e948191d15be3e96d5f661ee9ec4161bc2476bd661a081b028416bb0dc"
+  },
+  "housePilot0_180x178": {
+    "bake_us": 25489,
+    "file": "housePilot0_180x178.png",
+    "pixels": "2f5080daba8808aa94fa58797de79d4f74aa4c2367deaf4523939aaaf0ad56b7",
+    "src": "1e4c4cf41e50bf45915df9f0a566c555d3ff6b9d2ee34422a6eaa015970dd8ab"
+  },
+  "housePilot2_190x190": {
+    "bake_us": 26593,
+    "file": "housePilot2_190x190.png",
+    "pixels": "82f6d7c4dcff2a7cf44784424cc365a7c949425c0561ab1142f7f7bcbd45ef8d",
+    "src": "4e0df39a00a5c554d4503cf90e80ab633ee9facb148be43b038270bc77182cf5"
+  },
+  "innFloor_1000x540@raw": {
+    "bake_us": 139676,
+    "file": "innFloor_1000x540_raw.png",
+    "pixels": "081243efb578c5eed54c0401d39d3eb4cfca481eaa61b915694c33435e8a9418",
+    "src": "9723fce7908c0974838836f1014fb5ab8a97cf8f5342857811662ba344277934"
+  },
+  "vaultHall1_0_1280x704@raw": {
+    "bake_us": 363225,
+    "file": "vaultHall1_0_1280x704_raw.png",
+    "pixels": "3b8e336203c16948dd1bcfa826ccf480ee40c681c23d59692872183b745cef7c",
+    "src": "ae749cc714a86fc83decaa378d31e9ff573d19eabe29a58049d5d1ecf40f9f8d"
+  },
+  "vaultHall1_1_1280x704@raw": {
+    "bake_us": 439660,
+    "file": "vaultHall1_1_1280x704_raw.png",
+    "pixels": "ecb758cd0381ff99ea24a8293feff22921bedd6d8bcd809a244fd8f3546a4569",
+    "src": "eb12c7db5405fab884e36df4ea9c5bb0a3b80a6a2c17d85ea63916157a7026d3"
+  },
+  "vaultHall1_2_1280x704@raw": {
+    "bake_us": 375284,
+    "file": "vaultHall1_2_1280x704_raw.png",
+    "pixels": "d3294e26643002eb9767662a39e0b3ca687f3d54e1d841b74369a65f4eacde70",
+    "src": "c2e0c4f1db18e7cd6c494aecb7df4bd0529ea5ef4e4845559b8d52a8a6cd5aff"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "scope": "P1 local only; renderer should gate exact world anchor and keys; no changes outside candidate files",
+  "palette": "ArtPilot.COLORS 0..40; existing original source, manual pixel paintover only",
+  "external_assets": "None; no asset replacement/download needed",
+  "items": [
+    {
+      "key": "tree5",
+      "normal_key": "tree5",
+      "render": "112x110",
+      "position": [
+        1100,
+        859
+      ],
+      "file": "tree5_112x110.png",
+      "metrics": {
+        "size": [
+          56,
+          55
+        ],
+        "alpha_equal": true,
+        "bbox_before": [
+          0,
+          0,
+          56,
+          55
+        ],
+        "bbox_after": [
+          0,
+          0,
+          56,
+          55
+        ],
+        "opaque_before": 2389,
+        "opaque_after": 2389,
+        "changed_rgb_pixels": 2293,
+        "changed_rgb_percent": 95.98,
+        "before_palette_count": 38,
+        "after_palette_count": 30
+      },
+      "before_sha256": "0a62018826c5b411bd051b59020ca9a73ce97eb153063cdf201986ae36ade6c7",
+      "after_sha256": "a643f7d804678f4066502940422efbdbdfe609e6d5b49c343c7df8b820ae16b9"
+    },
+    {
+      "key": "tree5fade",
+      "normal_key": "tree5",
+      "render": "112x110",
+      "position": [
+        1100,
+        859
+      ],
+      "file": "tree5fade_112x110.png",
+      "metrics": {
+        "size": [
+          56,
+          55
+        ],
+        "alpha_equal": true,
+        "bbox_before": [
+          0,
+          0,
+          56,
+          55
+        ],
+        "bbox_after": [
+          0,
+          0,
+          56,
+          55
+        ],
+        "opaque_before": 2377,
+        "opaque_after": 2377,
+        "changed_rgb_pixels": 2258,
+        "changed_rgb_percent": 94.99,
+        "before_palette_count": 40,
+        "after_palette_count": 30
+      },
+      "before_sha256": "4bf428056b7a6b79090d0843007104dd33700bb126370f7ad3bb924c811fb096",
+      "after_sha256": "ea279ffedf7dbce4cb341d33551f8997e47655ec517d1777a14524e81bcf390d"
+    },
+    {
+      "key": "roadMarket0",
+      "normal_key": "roadMarket0",
+      "render": "150x98",
+      "position": [
+        1390,
+        1010
+      ],
+      "file": "roadMarket0_150x98.png",
+      "metrics": {
+        "size": [
+          75,
+          49
+        ],
+        "alpha_equal": true,
+        "bbox_before": [
+          1,
+          0,
+          74,
+          48
+        ],
+        "bbox_after": [
+          1,
+          0,
+          74,
+          48
+        ],
+        "opaque_before": 3074,
+        "opaque_after": 3074,
+        "changed_rgb_pixels": 819,
+        "changed_rgb_percent": 26.64,
+        "before_palette_count": 8,
+        "after_palette_count": 13
+      },
+      "before_sha256": "565700aaf259e8308b9fb8d32089512e75e1860ed681d0ab404c3ecdb08e14d6",
+      "after_sha256": "e567646093ac4b19ccd6c3eeb81c4addbf1ca8ba36c6709a762880260c3ea631"
+    },
+    {
+      "key": "roadMarket0fade",
+      "normal_key": "roadMarket0",
+      "render": "150x98",
+      "position": [
+        1390,
+        1010
+      ],
+      "file": "roadMarket0fade_150x98.png",
+      "metrics": {
+        "size": [
+          75,
+          49
+        ],
+        "alpha_equal": true,
+        "bbox_before": [
+          1,
+          0,
+          74,
+          48
+        ],
+        "bbox_after": [
+          1,
+          0,
+          74,
+          48
+        ],
+        "opaque_before": 3074,
+        "opaque_after": 3074,
+        "changed_rgb_pixels": 819,
+        "changed_rgb_percent": 26.64,
+        "before_palette_count": 8,
+        "after_palette_count": 13
+      },
+      "before_sha256": "46c8d3b52a6dab3bbd6d4685edca9803f822dadceacb021cf7029daa4b3de6b0",
+      "after_sha256": "562420c317633b8a0773f5d3b45229b440489d8134569d01b6a98e7757fc0ce6"
+    }
+  ]
+}

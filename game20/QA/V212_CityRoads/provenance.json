@@ -1,0 +1,101 @@
+[
+  {
+    "file": "cityRoad0.png",
+    "size": [
+      680,
+      500
+    ],
+    "sha256": "96b4f59ac32f5dba3d1c45d2f9e4240881c6906545118346b8490829fed8c6ac",
+    "visible_native_pixels": 31739,
+    "alpha": "0 or 255",
+    "source": "Original procedural paver shapes; actual runtime wall geometry from V21.1"
+  },
+  {
+    "file": "cityRoad1.png",
+    "size": [
+      680,
+      500
+    ],
+    "sha256": "01b96e8c13e859a0e02b1c3bf8e169394108026fb279f856236af9b34494f4d0",
+    "visible_native_pixels": 41847,
+    "alpha": "0 or 255",
+    "source": "Original procedural paver shapes; actual runtime wall geometry from V21.1"
+  },
+  {
+    "file": "cityRoad2.png",
+    "size": [
+      680,
+      500
+    ],
+    "sha256": "41cfad8d228fe69a205952a995296087ebe313cee60ff8b7d07b018e3a0743db",
+    "visible_native_pixels": 35457,
+    "alpha": "0 or 255",
+    "source": "Original procedural paver shapes; actual runtime wall geometry from V21.1"
+  },
+  {
+    "file": "cityRoad3.png",
+    "size": [
+      680,
+      500
+    ],
+    "sha256": "8ebf52f2fe3253be4e05ef9fc61c20c71b5df769976896bb9972021d523f6ece",
+    "visible_native_pixels": 40346,
+    "alpha": "0 or 255",
+    "source": "Original procedural paver shapes; actual runtime wall geometry from V21.1"
+  },
+  {
+    "file": "cityRoad4.png",
+    "size": [
+      680,
+      500
+    ],
+    "sha256": "be439c9ba39fea8f44f88119cd420ed0b200694bd9229985bba739e0a7ed920f",
+    "visible_native_pixels": 34439,
+    "alpha": "0 or 255",
+    "source": "Original procedural paver shapes; actual runtime wall geometry from V21.1"
+  },
+  {
+    "file": "cityRoad5.png",
+    "size": [
+      680,
+      500
+    ],
+    "sha256": "10bddf3c4a58bc6daa2693274f6595a11464e29506b8c311476f22f0a676a834",
+    "visible_native_pixels": 36283,
+    "alpha": "0 or 255",
+    "source": "Original procedural paver shapes; actual runtime wall geometry from V21.1"
+  },
+  {
+    "file": "cityRoad6.png",
+    "size": [
+      680,
+      500
+    ],
+    "sha256": "be2b2989bc9d11385164a9414992ebb65f1002247cad7dfa919934c3e80e6cab",
+    "visible_native_pixels": 40309,
+    "alpha": "0 or 255",
+    "source": "Original procedural paver shapes; actual runtime wall geometry from V21.1"
+  },
+  {
+    "file": "cityRoadStarterNorth.png",
+    "size": [
+      150,
+      116
+    ],
+    "sha256": "d76303d446bf98f99836cf40525a5245b92589659aad84d8536768ef8f9d1da3",
+    "visible_native_pixels": 1674,
+    "alpha": "0 or 255",
+    "source": "Original procedural paver shapes; actual runtime wall geometry from V21.1"
+  },
+  {
+    "file": "cityRoadStarterSouth.png",
+    "size": [
+      100,
+      132
+    ],
+    "sha256": "c403a5d7e1a7d82ba2ed782d6a3f80f0a283d8acdbc4a39d831d35cd242bbb2d",
+    "visible_native_pixels": 1808,
+    "alpha": "0 or 255",
+    "source": "Original procedural paver shapes; actual runtime wall geometry from V21.1"
+  }
+]

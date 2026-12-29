@@ -1,0 +1,20 @@
+{
+  "base": "v23_palette_r2b/house3_268x120.png",
+  "candidate": "house3_268x120_v26_native.png",
+  "size": [
+    134,
+    60
+  ],
+  "source_alpha_exact": true,
+  "front_rail_witness_mask_exact": true,
+  "opaque_count": 4900,
+  "changed_opaque_pixels": 1447,
+  "base_rgba_sha256": "aa0531a4a8235ddb5fe915c3113884f95640f166aa0803d8557364c0389ae950",
+  "candidate_rgba_sha256": "0e44e43f9e70df0cd7af1741c2aca01b30fd070b9e41b43a214b8664f652bdd0",
+  "prebaked_file_sha256": "7c0899abf7fc8d419871b26053654329eedc554e073e9ba917b9e3465c905243",
+  "candidate_file_sha256": "41d8d9d8bc0ae94d196abee4e3553428bd6b283d77f506f149ac4bfeebeca72f",
+  "front_mask_source_sha256": "13071a3c72202178d9fd7d1270bc4a76bfd3ca62c06c30529625570aa2d88128",
+  "scope": "native pixel color only; raw 544x250 and front rail mask untouched; no geometry, new runtime texture size 134x60 unchanged",
+  "rail_witness_visible_pixels": 1320,
+  "rail_witness_changed_visible_rgb": 25
+}

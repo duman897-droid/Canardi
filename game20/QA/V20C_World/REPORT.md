@@ -1,0 +1,15 @@
+# Çanardı V20 C — World pilot
+
+Exact baseline: Canardi_V20_B_Godot.zip, SHA256 16d629b0dfefe91d0c664d0ed9145fdfb2ccfd850b38d8f445180b03398eba00. Changes are confined to the existing main village Rect2(285,465,1405,835) in biome 0 and woodland Rect2(2050,400,2900,1500) in biome 1. No other six city/region designs, dungeons, milestones, route, portal or gameplay systems changed.
+
+- New native pixel terraforming: 10 alternate 600x600 tiles generated from existing approved project tiles, preserving exact original pixels outside pilot masks. Staggered irregular aged stone paving, chipped edges, branching approach lanes, wooded moss/leaf/soil clusters, original rooted grass/ferns. Draw at existing 2×2 grid, avoid postfilter and runtime tile assembly. Original town props/pivots/collider positions untouched.
+- Palette-local original house variants for repeated west house and southern dwelling and local forest canopy recolors only. All alpha and feet retained. Reuse existing procedural wind and foot-crush; enemy-target canopy fade only in pilot, no global alpha change. Existing day/night, lights, water, NPC routines and weather remain.
+- Search order: FreeGameAssets pixel fantasy textures/3D sources were checked by parent, unsuitable. Then itch.io catalog [Godot/isometric/pixel art](https://itch.io/game-assets/free/tag-godot/tag-isometric/tag-pixel-art) and [CC0/isometric/pixel art](https://itch.io/game-assets/free/tag-cc0/tag-isometric/tag-pixel-art), including low-grid 32×32 cozy and Medieval Village tiles; rejected for incompatible native scale or projection rather than mixing into approved art. No external assets downloaded. [Xaliora official site](https://xalionis.com/kick/xaliora) design lessons only: readable settlement landmark and environment clusters; no art imported/copied.
+- Provenance: new terrain, grass/ferns and palette transforms authored by the project pipeline for this task (Pillow/NumPy code in QA/V20C_World/generate_pilot.py); inherited input art from exact B project. No new third-party licensing dependency; inherited existing asset provenance is not independently re-certified by this pilot. 
+
+## Verification
+- Both headless 16:9 1152×648 and 20:9 1440×648 actual software renderer, same camera/preset/tick/day/night, 8 actual frames before/after; grid violations zero in each frame.
+- Sector contract before==after (50 cells: item position/size/normalized art, footprints, original floor, resources and enemy den IDs), remote city samples 7==7, base-wall hash equal, 18,096 sampled walkability booleans equal. Town fountain collision persists; safe plaza no damage during 180 combat ticks, seeded dens excluded; enemy canopy fade positive/negative/empty checks pass.
+- Final candidate contract 8/8; baseline 4/4. 1511 pilot visual modifications observed over sampled cells; no new spawn or reward.
+- Roadtest and pathtest logs in qa. 
+- Not proof of a real physical device test, mobile FPS, artistic reference parity, complete world reform, or new dynamic ecosystem. Existing town geometry deliberately preserved to protect route/system contracts; the house changes are palette identities, not full model redesign.

@@ -1,0 +1,154 @@
+{
+  "scope": {
+    "village": "285,465..1690,1300 biome0",
+    "forest": "2050,400..4950,1900 biome1",
+    "bridge_water_only": "1510,400..2150,1400 biome0/1 raw blue water",
+    "bridge_land": "1570,740..2210,1060 biome0/1"
+  },
+  "native_pixel_grid": 2,
+  "palette": {
+    "wood": [
+      "3a302a",
+      "55463a",
+      "78634e",
+      "a4896d",
+      "c4af90"
+    ],
+    "earth": [
+      "433a32",
+      "695344",
+      "8c735a",
+      "b59b7b",
+      "d9c3a1"
+    ],
+    "stone": [
+      "343941",
+      "515963",
+      "75808c",
+      "9ba3ab",
+      "c1c9cd"
+    ],
+    "foliage": [
+      "263e2d",
+      "385b3e",
+      "4f7d4c",
+      "6ca35f",
+      "a2cf73"
+    ],
+    "water": [
+      "2d4652",
+      "426d7c",
+      "5b94ab",
+      "7eb7cc",
+      "b2d8df"
+    ],
+    "slate": [
+      "333245",
+      "4d5071",
+      "6979a0",
+      "91a2be",
+      "bbc8d7"
+    ],
+    "roof": [
+      "412b29",
+      "6e413b",
+      "a65d57",
+      "ce7870",
+      "e4a795"
+    ],
+    "gold": [
+      "594833",
+      "80694c",
+      "ae925f",
+      "d4b477",
+      "ede0a0"
+    ]
+  },
+  "water_bug_restored": 5105,
+  "changed_native": 1394160,
+  "outside_changed": 0,
+  "tiles": {
+    "202": 162555,
+    "203": 199748,
+    "204": 235533,
+    "205": 235493,
+    "206": 26968,
+    "226": 19932,
+    "227": 77455,
+    "228": 206276,
+    "229": 206348,
+    "230": 23852
+  },
+  "notes": "Native source image metrics, not Godot screenshot or phone timing. Feather pixels may contain transitional blended colors; strictly interior palette exact.",
+  "village": {
+    "before": {
+      "colors": 4337,
+      "horiz_change_pct": 42.96,
+      "mean_hsv_s": 0.4245,
+      "mean_luma": 130.064
+    },
+    "after": {
+      "colors": 14,
+      "horiz_change_pct": 19.47,
+      "mean_hsv_s": 0.355,
+      "mean_luma": 130.432
+    }
+  },
+  "forest": {
+    "before": {
+      "colors": 2404,
+      "horiz_change_pct": 37.77,
+      "mean_hsv_s": 0.4741,
+      "mean_luma": 96.615
+    },
+    "after": {
+      "colors": 10,
+      "horiz_change_pct": 19.1,
+      "mean_hsv_s": 0.3843,
+      "mean_luma": 99.226
+    }
+  },
+  "bridge_water": {
+    "before": {
+      "colors": 1204,
+      "horiz_change_pct": 56.83,
+      "mean_hsv_s": 0.7888,
+      "mean_luma": 100.893
+    },
+    "after": {
+      "colors": 5,
+      "horiz_change_pct": 8.49,
+      "mean_hsv_s": 0.4532,
+      "mean_luma": 123.016
+    }
+  },
+  "river_seam_before": {
+    "n": 101,
+    "mean_abs_RGB_sum": 17.702970297029704,
+    "mean_delta_rgb": [
+      -8.237623762376238,
+      -6.415841584158416,
+      -2.772277227722772
+    ]
+  },
+  "river_seam_restored_before_palette": {
+    "n": 101,
+    "mean_abs_RGB_sum": 0.8316831683168316,
+    "mean_delta_rgb": [
+      -0.039603960396039604,
+      -0.039603960396039604,
+      -0.039603960396039604
+    ]
+  },
+  "river_seam_after": {
+    "n": 101,
+    "mean_abs_RGB_sum": 2.01980198019802,
+    "mean_delta_rgb": [
+      -0.4158415841584158,
+      -0.7722772277227723,
+      -0.8316831683168316
+    ]
+  },
+  "strict_interior_colors": 19,
+  "strict_interior_max_saturation": 0.4678362573099415
+}

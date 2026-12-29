@@ -1,0 +1,393 @@
+{
+  "origin": "Original hand-pixel artwork via procedural pixel-level polygons; no external art imported or copied. Floors derivative of original project V20-C vaultHall1 assets.",
+  "source": "V20-C exact archive SHA256 bb62266f684b2d6281ad4ab115807e0225d2cf2f873ae6bfd9251c3c61364e2b",
+  "assets": [
+    {
+      "name": "rootKeeper0_idle.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "1eacb69d08c1cc3f02bc73ac6b0b5e95173bbbcc8dda2d80d6352dd8691d0bcb",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper0_walk1.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "bd64df4772a18f6e9e6b205f66e998399df17d44a21ba747cc870374871a2485",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper0_walk2.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "b353d92c1ea43593cbd3f8b262f108d5ae3459bec5ea66ab6f2f5abc248024d5",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper0_slam.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "e938ae528ac37581031a12ec4a731330cf6697a26158e5b5d677a6de2c0e9eb8",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper0_fan.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "8ff5dcce978b301334ecb020e5113a0c134762fc363c3e63bd08aa23cf1fa267",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper1_idle.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "e5801329a5ed6af07c0a318371d05e64c840a88d1ba0ac4573cf344491459b7f",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper1_walk1.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "f55182dc3e8d97f13bd55aabc454f4dc644be87aa62e6f1668d8fa65f585054e",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper1_walk2.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "11f55352d82befe88beb3c748591c1c834a62a68270382918f9f2a50ac28c1d2",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper1_slam.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "4001c9f21702b48ddf55750069076c0d1bafc7de1c281d1ab0ce87690d166d58",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper1_fan.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "307c25af5e0c55a6aa783c21124e5be5fbb5466d74f1a6bbebbb24570c7f630d",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper2_idle.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "a1335ff51f3515f28eb1bd406b7c3311894d97d32fe43ce96ae399d1873b3220",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper2_walk1.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "b02f10fadb40c346af24a6903b83113e1f5be54c03127f94bea89e39eb3a3b8c",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper2_walk2.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "192a861adbf3f6dd9c4dd9e1ed3b9afe5b3d32556c73ea7d485a372d7f639326",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper2_slam.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "c7fed77b532e1669fe5df6df0f0831ae9ea68f68e1077ba575744d9d6788917f",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper2_fan.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "0f443bfa09f813836378623d223582384ed2e70936248e96a20095724620401e",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper3_idle.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "0a95976bb2f46620195ef49471f3ae5bd0f57420ad6a9a95bf47d25e4cb61675",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper3_walk1.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "eee37bd1b4b67a5d1b55ae2fed5fbaf338d356320908fbbe24b6e8fa7c1cf1a8",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper3_walk2.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "d01b2ec924bf9d4d7787d5094bc4e66ff17beb70ddde26f39a876eda8853e90f",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper3_slam.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "a066f5985877137b9ed2c251466409448db9972b268d184c59b182ec05592201",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootKeeper3_fan.png",
+      "dimensions": [
+        56,
+        41
+      ],
+      "sha256": "361e01b5ddb6dfc5fb8693e2c30559571a2e4199df46ab70674221975d00bc1c",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootNeedle0.png",
+      "dimensions": [
+        18,
+        18
+      ],
+      "sha256": "7977bddd7fc09c667e84d3d6591941d3f56bc3d21c59feab6c752cd81e3c5cdb",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootNeedle1.png",
+      "dimensions": [
+        18,
+        18
+      ],
+      "sha256": "08eef4a4bf4263734070b7549ad93d97403d331f159031d7ef13f2a9cc1fcfbd",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootNeedle2.png",
+      "dimensions": [
+        18,
+        18
+      ],
+      "sha256": "0a775341864fb9129e1c056fc5efeadb33bed5f76e98d6c5768d0e414cd40f61",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootNeedle3.png",
+      "dimensions": [
+        18,
+        18
+      ],
+      "sha256": "42457526a095f04230012ff3784c78d444a0cc0196e974133e0025bddbcf1194",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootNeedle4.png",
+      "dimensions": [
+        18,
+        18
+      ],
+      "sha256": "93095ed37d9dcd2f83b3d19bcac39a5ffadf8719bd177eb16821bb8124bd596d",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootNeedle5.png",
+      "dimensions": [
+        18,
+        18
+      ],
+      "sha256": "76379b534287a16ae0e31ff7f2d4b479e9a0ee45061ad3dca6da2332295cb303",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootNeedle6.png",
+      "dimensions": [
+        18,
+        18
+      ],
+      "sha256": "16b761b91e2d6846efcd26932f6bbe739235430d8fc56ab10d5fa63cf8cc8909",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootNeedle7.png",
+      "dimensions": [
+        18,
+        18
+      ],
+      "sha256": "c12cac5ef3e7e61c4608aaf3a1751be2dc59a5caeff30040e61c76bdcfca4334",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootNeedle8.png",
+      "dimensions": [
+        18,
+        18
+      ],
+      "sha256": "5d9ae03199585d40641edddb647fd8a27037456ba54db560b8e2025c742bdd6e",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootNeedle9.png",
+      "dimensions": [
+        18,
+        18
+      ],
+      "sha256": "4d77bc0a0596fa18c31a876e7c0e7ffa47fc47614b66c021abb8f4cbb567423e",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootNeedle10.png",
+      "dimensions": [
+        18,
+        18
+      ],
+      "sha256": "23c63dc2656d0ebf620a1525da59a3ac49804cf3e3a7fcdc8fa48ce942b62c14",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootNeedle11.png",
+      "dimensions": [
+        18,
+        18
+      ],
+      "sha256": "a8a34ebf619c28fddb2efc1e1ee329c421325ec9f335b3b33e464ba40bb13759",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootNeedle12.png",
+      "dimensions": [
+        18,
+        18
+      ],
+      "sha256": "5d10bf2ccd840927ccff4af6fdcc8ed5aec9e1377a517128c13ad9990ea0da6f",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootNeedle13.png",
+      "dimensions": [
+        18,
+        18
+      ],
+      "sha256": "e228cd9abaa6b8b3858539b03b9d8394412e43f281b4d80ed6e30bc5fde8ded1",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootNeedle14.png",
+      "dimensions": [
+        18,
+        18
+      ],
+      "sha256": "74f3cd752b8f663366a2666143575fcc301cddeb71e43152fa48cf7370720baa",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootNeedle15.png",
+      "dimensions": [
+        18,
+        18
+      ],
+      "sha256": "e136d22828f84f93d9ad40596d101d7b6d41fbc5de9fd67a0ac3491197a4d24c",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootWarning0.png",
+      "dimensions": [
+        68,
+        68
+      ],
+      "sha256": "765f3a903bb559a53fdf653851dd2422fa8d70bd08df3fccf6ad0a5563e34b6f",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootWarning1.png",
+      "dimensions": [
+        83,
+        83
+      ],
+      "sha256": "e4e29ee235d8cab490c86284d0ff7fdde0a56e113b98b910515eebb557be27ad",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootBurst0.png",
+      "dimensions": [
+        68,
+        68
+      ],
+      "sha256": "9c5bc0e4f7a83fe00f05cbc29480ee81ebedb0ddb7a91974a1b243f7221c666b",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "rootBurst1.png",
+      "dimensions": [
+        83,
+        83
+      ],
+      "sha256": "ec7c87ef6e5c0e80562669b181c5f142ebc62fe3617dea357febdc55db55818a",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "vaultHall1_0.png",
+      "dimensions": [
+        640,
+        352
+      ],
+      "sha256": "9bf2d878fb0cdffb3b8af8fc1c53e401fdcff4fddc44aad067c6716b590f5f60",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "vaultHall1_1.png",
+      "dimensions": [
+        640,
+        352
+      ],
+      "sha256": "b708e0f9cc0689825f4e2ed28a7acce00835c4e56ba08d49c969ad2673ebe010",
+      "license": "Original project artwork, provided with source"
+    },
+    {
+      "name": "vaultHall1_2.png",
+      "dimensions": [
+        640,
+        352
+      ],
+      "sha256": "68bda5e05cadc44f13a2aab06ac5d31c9a52bc256b643be23f3676abb61f526b",
+      "license": "Original project artwork, provided with source"
+    }
+  ]
+}

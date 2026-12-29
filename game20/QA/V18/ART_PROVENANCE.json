@@ -1,0 +1,380 @@
+[
+  {
+    "name": "vaultGate0_0.png",
+    "dimensions": [
+      80,
+      62
+    ],
+    "sha256": "a26a5bc656595c6c60107b8f4c8a4111547d2bf39cbc8e4043c3bfda9bffed01",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultGate0_1.png",
+    "dimensions": [
+      80,
+      62
+    ],
+    "sha256": "2d1b140c3c2aca2977c8410071c0483e36a8f5c2f95e88cf2385999f642b9ddd",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultGate1_0.png",
+    "dimensions": [
+      80,
+      62
+    ],
+    "sha256": "b2e5663f736d61c4184df3c444085080f45daa6398c5df12bd4e73ad998a9c82",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultGate1_1.png",
+    "dimensions": [
+      80,
+      62
+    ],
+    "sha256": "afb4f4f4bae20b6d49595cd3474519cdcefdbe15e4743dadd725eba210a29574",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultGate2_0.png",
+    "dimensions": [
+      80,
+      62
+    ],
+    "sha256": "ecf4bc49f229dc14f9c03786f5534af2179281549873a7bac0beecbb0b0fbe40",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultGate2_1.png",
+    "dimensions": [
+      80,
+      62
+    ],
+    "sha256": "0adfe563677a30a5731cdcc8eed8c2988c417e4ac9fe9b4ec9d8ea48c1529e92",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultGate3_0.png",
+    "dimensions": [
+      80,
+      62
+    ],
+    "sha256": "7ca7e54a8c9772f971a9ecb567dc367f840d0b24577195362be1fa887fee5bf1",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultGate3_1.png",
+    "dimensions": [
+      80,
+      62
+    ],
+    "sha256": "eb61b3f04a9684ebfa000d7e4791e8b91f5f93401b8ccaceb1d506909b4e51a5",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultGate4_0.png",
+    "dimensions": [
+      80,
+      62
+    ],
+    "sha256": "73bd943504cbf1b0ca05085b09632d17d5cf8b7a6906bfa923d6b901789e5179",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultGate4_1.png",
+    "dimensions": [
+      80,
+      62
+    ],
+    "sha256": "79768fd7b5f18dbe6b2efa393d40a394a666bc5e083cc21c4231a08e754ba621",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultGate5_0.png",
+    "dimensions": [
+      80,
+      62
+    ],
+    "sha256": "ff03a5cb85e9c59ccc964cbb1f356ea6502b0103dbf547110f045e8a695b4ca8",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultGate5_1.png",
+    "dimensions": [
+      80,
+      62
+    ],
+    "sha256": "0354531469cd3c0946dc366468f8d5af78be04ea3d67418fdf07556d6ea64c4a",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultGate6_0.png",
+    "dimensions": [
+      80,
+      62
+    ],
+    "sha256": "28732bea05088fbc8977efcb2d26d42bfb05f1f179a44ace380176b2bf6097af",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultGate6_1.png",
+    "dimensions": [
+      80,
+      62
+    ],
+    "sha256": "47de8a586d2d4a1600b277b8dce6cf1604d461ba77ba78539e63c9acd3f3fdc2",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall0_0.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "464048ed120bfa7998b552789ec190044bbd3db83e70173a6e70f144c7ba33b2",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall0_1.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "44fac16b0a40e2e4bdec84c06f29594cc4661cc977a35789555c16a5aa9ca077",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall0_2.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "4b13e028ba5d316579d3aa19e05a58448a0f67230ced7516b6a9340184cbf9e3",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall1_0.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "50591d0cc03493e0f7a914b12978f6b54fa6473f4013026803e75a3195810f1e",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall1_1.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "9b2fb01e10af117a57b17b31d7c7b60a9a1ef1b7c9f319213eceed3d29f36d44",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall1_2.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "9dc4d367329bd4aa6ec18f0db4bdfa1f610f4748cfdf268631da2f7aec47dded",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall2_0.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "a976097dabbefd290e8a9b1824888b20c8651ebf01ba4d07bb436faf4611c28b",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall2_1.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "0a59029ee80ff5324ee1d392236e3fbcb212e5c52847e18f472d8b1d3d21de68",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall2_2.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "d3f1e9e769114d118e7474916edc9317b67c1bc7bfe29171d00d4e09d8295732",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall3_0.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "3cb1d14c450d79b851ef19bc944d21d6798f51cfa3b9efd18f2e252a17ba39c5",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall3_1.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "dfc9603f1e6d4f8ad05fb15ce0de8c6b3f5efda92af35706b6669b7e60fd1404",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall3_2.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "fae04c38018893a115ba3de8320fd002ebad04af9e88e0d037c2288d957d38d5",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall4_0.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "fa3a54508c17f1fd54fd6d8993d3910f9cfddbf80f631f27df9d30ae93b03d49",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall4_1.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "052651519ec787bbcb878b940d3674c88d46816884a1a2e81aa7d18f8c000c9c",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall4_2.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "7f26faded807399df9c1ded52347741a396effd1aa75175531123d9af622315e",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall5_0.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "c7954441a8c6afd337fc0a140d840250b19c9d3ccdd5c9a1a4d6556830a9eb10",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall5_1.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "513a96f16dc55cc35b43d39c25c7e7357c719f180c6ebdbd0875933923d1b7c6",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall5_2.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "846184d6e989e38d5b4f3586513791027ab8746f71e6f5b6c4f7feee0f6fb258",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall6_0.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "499b3ea593bfc48e37e7e39835f376eb1c7e6a9e17dbe0e70bdef651613db6e8",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall6_1.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "c139d1675c9a80e85d0749e3fb1f793872dbcc946cefe5a2839b4416d93cd743",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultHall6_2.png",
+    "dimensions": [
+      640,
+      352
+    ],
+    "sha256": "e5a8577aabe313cc71dce193d1e3c97d63a996549cf9b610b92f9b950b08449e",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultPillar0.png",
+    "dimensions": [
+      46,
+      70
+    ],
+    "sha256": "18e192a85a3ed3bfc3833058d1f3bc9a52270493d7dfb31d5cb50fc6324e950d",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultPillar1.png",
+    "dimensions": [
+      46,
+      70
+    ],
+    "sha256": "9e37d89ae3216645f3170c4df28e5d12e74772df027e139723d543108abe3f83",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultPillar2.png",
+    "dimensions": [
+      46,
+      70
+    ],
+    "sha256": "7581726cf485cfc34117aa191803951bf4dd3b978440ab0d8715084e6fad06e5",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultPillar3.png",
+    "dimensions": [
+      46,
+      70
+    ],
+    "sha256": "6c253cb65bd3fec3106b32f3ef8b1cd4b767d91f2d17059e003ef672ace1f01b",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultPillar4.png",
+    "dimensions": [
+      46,
+      70
+    ],
+    "sha256": "71f6655c9eeef1b1107e326782eac0ea5f8cb853f9d99dac4add3ee7ca65d620",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultPillar5.png",
+    "dimensions": [
+      46,
+      70
+    ],
+    "sha256": "451139ac3e8c4b7b0700d8b2112aefef5bff9bbff1b68f7e8db0c72611148516",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  },
+  {
+    "name": "vaultPillar6.png",
+    "dimensions": [
+      46,
+      70
+    ],
+    "sha256": "179a1919c47e78c4ab19b4aad1b41ab7a5a1129db106dfa6c89b654d6d138e39",
+    "source": "original deterministic draw_vaults.py, no third-party art"
+  }
+]

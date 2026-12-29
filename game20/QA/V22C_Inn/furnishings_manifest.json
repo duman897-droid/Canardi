@@ -1,0 +1,226 @@
+[
+  {
+    "key": "innHearth0",
+    "file": "innHearth0.png",
+    "native_px": [
+      52,
+      52
+    ],
+    "world_px": [
+      104,
+      104
+    ],
+    "pivot_native": [
+      26.0,
+      52
+    ],
+    "pivot_world": [
+      52,
+      104
+    ],
+    "footprint_world": [
+      96,
+      28
+    ],
+    "guidance": "fixed to north wall, front threshold; glow center at anchor+(−5,−24)",
+    "opaque_native_pixels": 2335,
+    "sha256": "8d6f68d844470eeef13d832fda9c5ded65b7f040d2b91c664435f39b38f22036",
+    "provenance": "Original project art drawn by Çırak; no external material"
+  },
+  {
+    "key": "innHearth1",
+    "file": "innHearth1.png",
+    "native_px": [
+      52,
+      52
+    ],
+    "world_px": [
+      104,
+      104
+    ],
+    "pivot_native": [
+      26.0,
+      52
+    ],
+    "pivot_world": [
+      52,
+      104
+    ],
+    "footprint_world": [
+      96,
+      28
+    ],
+    "guidance": "same physical pivot as hearth0, flame frame",
+    "opaque_native_pixels": 2335,
+    "sha256": "1a4216154ff5e84a4464a0267bb7674538360150f0546991658ca4a3e1e15368",
+    "provenance": "Original project art drawn by Çırak; no external material"
+  },
+  {
+    "key": "innHearth2",
+    "file": "innHearth2.png",
+    "native_px": [
+      52,
+      52
+    ],
+    "world_px": [
+      104,
+      104
+    ],
+    "pivot_native": [
+      26.0,
+      52
+    ],
+    "pivot_world": [
+      52,
+      104
+    ],
+    "footprint_world": [
+      96,
+      28
+    ],
+    "guidance": "same physical pivot as hearth0, flame frame",
+    "opaque_native_pixels": 2335,
+    "sha256": "2ec1d6a44f205548a13274496caf3f3c5cb3f2302013a93beafcd0c05ab1ca7d",
+    "provenance": "Original project art drawn by Çırak; no external material"
+  },
+  {
+    "key": "innLongTable",
+    "file": "innLongTable.png",
+    "native_px": [
+      56,
+      31
+    ],
+    "world_px": [
+      112,
+      62
+    ],
+    "pivot_native": [
+      28.0,
+      31
+    ],
+    "pivot_world": [
+      56,
+      62
+    ],
+    "footprint_world": [
+      100,
+      32
+    ],
+    "guidance": "long axis east-west; visible benches separate",
+    "opaque_native_pixels": 1130,
+    "sha256": "7d088159205934b9d1ba8c14a44daa329115a305b0cc2a97bad252f666dd17fd",
+    "provenance": "Original project art drawn by Çırak; no external material"
+  },
+  {
+    "key": "innBench",
+    "file": "innBench.png",
+    "native_px": [
+      46,
+      17
+    ],
+    "world_px": [
+      92,
+      34
+    ],
+    "pivot_native": [
+      23.0,
+      17
+    ],
+    "pivot_world": [
+      46,
+      34
+    ],
+    "footprint_world": [
+      88,
+      16
+    ],
+    "guidance": "long axis east-west",
+    "opaque_native_pixels": 539,
+    "sha256": "d44d173e400ef239518416d6f41addb83cd8125f0b4c46838d4666ef96c5f562",
+    "provenance": "Original project art drawn by Çırak; no external material"
+  },
+  {
+    "key": "innCounter",
+    "file": "innCounter.png",
+    "native_px": [
+      62,
+      35
+    ],
+    "world_px": [
+      124,
+      70
+    ],
+    "pivot_native": [
+      31.0,
+      35
+    ],
+    "pivot_world": [
+      62,
+      70
+    ],
+    "footprint_world": [
+      112,
+      48
+    ],
+    "guidance": "west/east axis ledger front service; interact from south",
+    "opaque_native_pixels": 1920,
+    "sha256": "905baeb80860f934f065b47d1e510e797bb515a5be0af251f802cafdbc534b60",
+    "provenance": "Original project art drawn by Çırak; no external material"
+  },
+  {
+    "key": "innBed",
+    "file": "innBed.png",
+    "native_px": [
+      57,
+      37
+    ],
+    "world_px": [
+      114,
+      74
+    ],
+    "pivot_native": [
+      28.5,
+      37
+    ],
+    "pivot_world": [
+      57,
+      74
+    ],
+    "footprint_world": [
+      104,
+      42
+    ],
+    "guidance": "long axis east-west; pillow west, head north-west",
+    "opaque_native_pixels": 1333,
+    "sha256": "0eb9feee6ecfd2e2050d874a29b6f9395c3e25d75abc19b071bda84c1ccffda5",
+    "provenance": "Original project art drawn by Çırak; no external material"
+  },
+  {
+    "key": "innLantern",
+    "file": "innLantern.png",
+    "native_px": [
+      15,
+      25
+    ],
+    "world_px": [
+      30,
+      50
+    ],
+    "pivot_native": [
+      7.5,
+      25
+    ],
+    "pivot_world": [
+      15,
+      50
+    ],
+    "footprint_world": [
+      0,
+      0
+    ],
+    "guidance": "hanging prop; no collider, anchor fixed under light fixture",
+    "opaque_native_pixels": 207,
+    "sha256": "1222694e4cc89be2b052fc71681dd4289a318477a7da93a1df8fb4cc69b4cb30",
+    "provenance": "Original project art drawn by Çırak; no external material"
+  }
+]

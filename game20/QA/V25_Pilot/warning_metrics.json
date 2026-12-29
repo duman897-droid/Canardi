@@ -1,0 +1,18 @@
+{
+  "16": {
+    "normal_reduced": 139629,
+    "normal_release": 140117,
+    "normal_warning": 139577,
+    "rage_reduced": 139425,
+    "rage_release": 140117,
+    "rage_warning": 139333
+  },
+  "20": {
+    "normal_reduced": 141758,
+    "normal_release": 142246,
+    "normal_warning": 141706,
+    "rage_reduced": 141554,
+    "rage_release": 142246,
+    "rage_warning": 141462
+  }
+}

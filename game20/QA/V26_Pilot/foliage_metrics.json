@@ -1,0 +1,223 @@
+[
+  {
+    "key": "crown2",
+    "size": [
+      215,
+      250
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": true,
+    "visible": 30806,
+    "changed": 2758,
+    "changed_pct": 8.953,
+    "sha256": "2bf754aab0d2fc542cb19baf36f7790550e921237aedef36a7c518356c35ff4a"
+  },
+  {
+    "key": "crownPilot2",
+    "size": [
+      215,
+      250
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": true,
+    "visible": 30806,
+    "changed": 2981,
+    "changed_pct": 9.677,
+    "sha256": "865f4002af6f408072c9911e6dcfb33510ed48cc4da7db0347264ecb09bb4de3"
+  },
+  {
+    "key": "forestSedge0",
+    "size": [
+      26,
+      19
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": null,
+    "visible": 238,
+    "changed": 238,
+    "changed_pct": 100.0,
+    "sha256": "89e74f109837f3813a0cfc915a567412ae66314ae99ac1210964c914d9f7c20d"
+  },
+  {
+    "key": "forestSedge1",
+    "size": [
+      26,
+      19
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": null,
+    "visible": 238,
+    "changed": 238,
+    "changed_pct": 100.0,
+    "sha256": "a761480b55ad6e401e36901914570d60770ee9b47296feddef58a3d67b66aedb"
+  },
+  {
+    "key": "forestSedge2",
+    "size": [
+      26,
+      19
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": null,
+    "visible": 238,
+    "changed": 238,
+    "changed_pct": 100.0,
+    "sha256": "67cdab7fca32a98bdb81df1fc2683eaee2c464ad1672b1ae90b53f0dd5f9e54b"
+  },
+  {
+    "key": "forestSedge3",
+    "size": [
+      26,
+      19
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": null,
+    "visible": 157,
+    "changed": 157,
+    "changed_pct": 100.0,
+    "sha256": "49c83797370e4234e041eb7c523250dde95ee965ef1ef56291a707b7f34d047d"
+  },
+  {
+    "key": "forestSedge4",
+    "size": [
+      26,
+      19
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": null,
+    "visible": 155,
+    "changed": 155,
+    "changed_pct": 100.0,
+    "sha256": "922190f4e151b38a6444efeb7c78f6d5358aef810e155d35cd7c161f62f2a83d"
+  },
+  {
+    "key": "forestFern0",
+    "size": [
+      32,
+      22
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": null,
+    "visible": 363,
+    "changed": 363,
+    "changed_pct": 100.0,
+    "sha256": "5c928ade2c8d0ac4fbe8e76bc72781b43535588e08a23420a8bce1a3edecf7df"
+  },
+  {
+    "key": "forestFern1",
+    "size": [
+      32,
+      22
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": null,
+    "visible": 363,
+    "changed": 363,
+    "changed_pct": 100.0,
+    "sha256": "e7494832998b6faf1ea679b89aafd14283388834183402c3ca5ff3a101ee047f"
+  },
+  {
+    "key": "forestFern2",
+    "size": [
+      32,
+      22
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": null,
+    "visible": 363,
+    "changed": 363,
+    "changed_pct": 100.0,
+    "sha256": "7b142af2ce13f160f0f8ff500140a851f012bfe844360bacf5d21f2d18ad84c7"
+  },
+  {
+    "key": "forestFern3",
+    "size": [
+      32,
+      22
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": null,
+    "visible": 245,
+    "changed": 245,
+    "changed_pct": 100.0,
+    "sha256": "1bccb1c3c16d33c38457c779395347b20d9907335625a8da96fdad0767f43630"
+  },
+  {
+    "key": "forestFern4",
+    "size": [
+      32,
+      22
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": null,
+    "visible": 244,
+    "changed": 244,
+    "changed_pct": 100.0,
+    "sha256": "820670437ba70f9af74a3fe8df7c8f816228cd0a75f23ade3a460b7c627b2254"
+  },
+  {
+    "key": "forestRush0",
+    "size": [
+      24,
+      25
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": null,
+    "visible": 302,
+    "changed": 302,
+    "changed_pct": 100.0,
+    "sha256": "d6961aeb2be742f05768896ec0bf24f46e97725f2d1e430dbc622057df73514e"
+  },
+  {
+    "key": "forestRush1",
+    "size": [
+      24,
+      25
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": null,
+    "visible": 302,
+    "changed": 302,
+    "changed_pct": 100.0,
+    "sha256": "9ab6d05ee3c2a363f75d8a00b9d6680408825f7710ed9c9e199e0528201f1acd"
+  },
+  {
+    "key": "forestRush2",
+    "size": [
+      24,
+      25
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": null,
+    "visible": 302,
+    "changed": 302,
+    "changed_pct": 100.0,
+    "sha256": "62d684ecee82537f5cbcb41cb9c7f4833274ce5148193d42ed63724dc50c2530"
+  },
+  {
+    "key": "forestRush3",
+    "size": [
+      24,
+      25
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": null,
+    "visible": 199,
+    "changed": 199,
+    "changed_pct": 100.0,
+    "sha256": "cac962e8402b727fd42adc71bf041b988aa0d8797213b3e5a4dfc13bf871e991"
+  },
+  {
+    "key": "forestRush4",
+    "size": [
+      24,
+      25
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": null,
+    "visible": 201,
+    "changed": 201,
+    "changed_pct": 100.0,
+    "sha256": "7783a0599f80cdb324d7ccb4bbf5a8778646bc2c05725f34f03cdf193b7c546e"
+  }
+]

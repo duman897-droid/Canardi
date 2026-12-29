@@ -1,0 +1,406 @@
+--- V25/game20/Frontier.gd
++++ V26/game20/Frontier.gd
+@@ -41,6 +41,7 @@
+ var trail_time=0.0
+ var map_biome=-1
+ const PILOT_TILES=[202,203,204,205,206,226,227,228,229,230]
++const V26_TERRAIN_TILES=[202,203,227]
+ const V25_FOREST_TERRAIN_TILES=[204,205,228,229]
+ const V24_TERRAIN_TILES=[203,204,205,206,227,228,229,230]
+ const V23_TERRAIN_TILES=[202,203,204,205,206,226,227,228,229,230]
+@@ -106,6 +107,7 @@
+     ground_count+=1
+ 
+ func pilot_terrain_key(n):
++ if art_manual_v26 and n in V26_TERRAIN_TILES:return "landv26"+str(n)
+  if art_manual_v25 and n in V25_FOREST_TERRAIN_TILES:return "landv25"+str(n)
+  if art_pipeline_v23 and art_manual_v24 and n in V24_TERRAIN_TILES:return "landv24"+str(n)
+  if art_pipeline_v23 and n in V23_TERRAIN_TILES:return "landv23"+str(n)
+@@ -601,16 +603,18 @@
+ var tile_art_v23=false
+ var tile_art_v24=false
+ var tile_art_v25=false
++var tile_art_v26=false
+ func keep_tiles():
+  var c=Vector2i(((player+Vector2(12000,9600))/1200).floor())
+- if c==tile_center and tile_art_v23==art_pipeline_v23 and tile_art_v24==art_manual_v24 and tile_art_v25==art_manual_v25:return
++ if c==tile_center and tile_art_v23==art_pipeline_v23 and tile_art_v24==art_manual_v24 and tile_art_v25==art_manual_v25 and tile_art_v26==art_manual_v26:return
+  tile_center=c
+  tile_art_v23=art_pipeline_v23
+  tile_art_v24=art_manual_v24
+  tile_art_v25=art_manual_v25
++ tile_art_v26=art_manual_v26
+  for key in cache.keys():
+   if not key.begins_with("land"):continue
+-  var n=int(key.substr(7 if (key.begins_with("landv23") or key.begins_with("landv24") or key.begins_with("landv25")) else (9 if key.begins_with("landpilot") else 4)))
++  var n=int(key.substr(7 if (key.begins_with("landv23") or key.begins_with("landv24") or key.begins_with("landv25") or key.begins_with("landv26")) else (9 if key.begins_with("landpilot") else 4)))
+   if abs(n%24-c.x)>1 or abs(int(n/24)-c.y)>1 or (n in V23_TERRAIN_TILES and key!=pilot_terrain_key(n)):
+    cache.erase(key)
+    if land_keys.has(key):
+--- V25/game20/Land.gd
++++ V26/game20/Land.gd
+@@ -109,7 +109,7 @@
+  im.convert(Image.FORMAT_RGBA8)
+  var w=im.get_width()
+  var h=im.get_height()
+- var cover=pilot_canopy_mask(k,im) if k in ["crown0","crown1","crown2","crownPilot0","crownPilot2","crownPilot4","crownPilot8","crown0_v25r2","crownPilot0_v25r2"] else null
++ var cover=pilot_canopy_mask(k,im) if k in ["crown0","crown1","crown2","crownPilot0","crownPilot2","crownPilot4","crownPilot8","crown0_v25r2","crownPilot0_v25r2","crown2_v26","crownPilot2_v26"] else null
+  if cover!=null:pilot_cover_masks[k]=cover
+  for f in range(-4,5):
+   var res=Image.create_empty(w+24,h,false,Image.FORMAT_RGBA8)
+@@ -123,7 +123,7 @@
+   cache[k+"_"+str(f)]=ImageTexture.create_from_image(res)
+   # Pilot crowns use normal or partial canopy cover; full fades are only needed
+   # if a future placement (or QA fixture) takes one outside the pilot.
+-  if not k.begins_with("crownPilot") and not k.ends_with("_v25r2"):cache[k+"fade"+str(f)]=wind_fade_texture(res)
++  if not k.begins_with("crownPilot") and not k.ends_with("_v25r2") and not k.ends_with("_v26"):cache[k+"fade"+str(f)]=wind_fade_texture(res)
+ 
+ func wind_fade_texture(res:Image):
+  var faded=res.duplicate()
+@@ -248,12 +248,17 @@
+    var span=grid_size(clampf(h*0.26,8,14))
+    bar(p+Vector2(-span*0.5+4,-2),span,2,"263e2d70")
+    bar(p+Vector2(2,0),maxi(6,span-4),2,"263e2d48")
+- put(k+str(forest_plant_pose(k,p)),p,h)
++ var frame_key=k+str(forest_plant_pose(k,p))
++ if art_manual_v26 and art_v23_at(p) and k in ["forestSedge","forestFern","forestRush"] and ResourceLoader.exists("res://art/"+frame_key+"_v26.png"):frame_key+="_v26"
++ put(frame_key,p,h)
+ 
+ # V25 uses the original position, wind strips and opacity predicate. No outside-scope allocation.
+ func v25_crown_key(k:String,p:Vector2)->String:
+- if not art_manual_v25 or not k in ["crown0","crownPilot0"] or not art_v23_asset_at(k,p):return k
+- var candidate=k+"_v25r2"
++ if not art_v23_asset_at(k,p):return k
++ var candidate=""
++ if art_manual_v26 and k in ["crown2","crownPilot2"]:candidate=k+"_v26"
++ elif art_manual_v25 and k in ["crown0","crownPilot0"]:candidate=k+"_v25r2"
++ else:return k
+  if cache.has(candidate+"_0"):return candidate
+  if not ResourceLoader.exists("res://art/"+candidate+".png"):return k
+  var original=tex(k).get_image().duplicate()
+@@ -270,6 +275,32 @@
+  wind_frames(candidate)
+  return candidate
+ 
++# The new landmark uses its original ground anchor and solid footprint; only
++# the upper arch/bowl grew. Occluding art fades before it can conceal a player.
++func v26_big_fountain(p:Vector2)->bool:
++ return art_manual_v26 and p==Vector2(1100,859) and art_v23_at(p) and ResourceLoader.exists("res://art/v26_manual/tree5_144x152.png") and ResourceLoader.exists("res://art/v26_manual/tree5fade_144x152.png")
++
++func v26_fountain_reduced()->bool:return false
++
++func v26_fountain_flow(p:Vector2):
++ # Three coherent moving water lanes from the actual bronze outlet to the
++ # bowl, then expanding broken pixel rings entirely within the water surface.
++ for j in (6 if v26_fountain_reduced() else 10):
++  var f=fposmod(t*2.8+j/10.0,1.0)
++  var x=roundi(sin(j*19.0+0.8)*f*5.0)
++  var y=-73+f*f*30.0
++  bar(p+Vector2(x,y),2,4,"b2d8df")
++  if j%3==0:bar(p+Vector2(x+2,y+1),2,2,"d7f4ec")
++ for i in (1 if v26_fountain_reduced() else 2):
++  var f=fposmod(t*1.30+i*0.5,1.0)
++  var rx=grid_size(4+24*f)
++  var ry=grid_size(2+3*f)
++  var col="b2d8df" if f<0.53 else "7eb7cc"
++  bar(p+Vector2(-rx,-43),4,2,col)
++  bar(p+Vector2(rx-2,-43),4,2,col)
++  bar(p+Vector2(-rx*0.45,-43+ry),maxi(4,grid_size(rx*0.9)),2,col)
++  bar(p+Vector2(-rx*0.29,-43-ry),maxi(2,grid_size(rx*0.58)),2,"b2d8df")
++
+ func surroundings(a):
+  var p=a.p
+  var k=a.k
+@@ -282,6 +313,11 @@
+   var cat=a.i>=6
+   put("pet"+str((4 if cat else 0)+int(t*8+a.i)%4),p,22 if cat else [16,15,13,16][int(t*8+a.i)%4],a.side)
+  elif k.begins_with("forest"):forest_plant_draw(k,p,h)
++ elif k=="tree5" and v26_big_fountain(p):
++  var hidden=player.y<p.y and player.y>p.y-152 and abs(player.x-p.x)<72
++  var path="v26_manual/tree5fade_144x152" if hidden else "v26_manual/tree5_144x152"
++  put(tex(path),p,152,false,144)
++  if not hidden:v26_fountain_flow(p)
+  elif k.begins_with("crown"):
+   k=v25_crown_key(k,p)
+   var gust=roundi(2.6*sin(t*2.5-p.x*0.012)+1.4*sin(t*4-p.y*0.015))
+--- V25/game20/Painter.gd
++++ V26/game20/Painter.gd
+@@ -84,6 +84,7 @@
+ var art_pipeline_v23=true
+ var art_manual_v24=true
+ var art_manual_v25=true
++var art_manual_v26=true
+ var _art_pilot=preload("res://ArtPilot.gd").new()
+ 
+ # Subclass supplies the world-anchor scope. Default Painter never alters assets.
+@@ -134,10 +135,32 @@
+ func grid_size(v):
+  return maxi(GRID,roundi(float(v)/GRID)*GRID)
+ 
++# All native variants are fixed-size, original-alpha artwork; no shared source is mutated.
++const V26_NATIVE_KEYS=["house0_204x202","house1_212x206","housePilot0_180x178","housePilot2_190x190","house3_268x120","tree6_66x32"]
++func v26_native_id(k:String,w:int,h:int)->String:
++ var exact=k+"_"+str(w)+"x"+str(h)
++ if exact in V26_NATIVE_KEYS:return exact
++ var base=k.trim_suffix("fade")
++ var id=base+"_"+str(w)+"x"+str(h)
++ return id if id in V26_NATIVE_KEYS else ""
++
++func v26_native_texture(id:String,base:Texture2D):
++ var path="res://art/v26_manual/"+id+".png"
++ if not ResourceLoader.exists(path):return base
++ var alt=load(path)
++ if alt==null or alt.get_size()!=base.get_size():return base
++ var before=base.get_image().get_data()
++ var after=alt.get_image().get_data()
++ if before.size()!=after.size():return base
++ for j in range(3,before.size(),4):
++  if before[j]!=after[j]:return base
++ return alt
++
+ func baked(k,a,w,h,pilot=false,legacy_baked=true):
+  # The old key stays exact for OFF; candidate keys cannot contaminate old/other regions.
+  var manual_inn=pilot and art_manual_v24 and k in ["house2","house2fade"] and w==220 and h==220
+- var key=str(k)+"@"+str(w)+"x"+str(h)+("@v23" if pilot else "")+("@raw" if pilot and not legacy_baked else "")+("@v24" if manual_inn else "")
++ var manual26=v26_native_id(str(k),w,h) if art_manual_v26 and pilot else ""
++ var key=str(k)+"@"+str(w)+"x"+str(h)+("@v23" if pilot else "")+("@raw" if pilot and not legacy_baked else "")+("@v24" if manual_inn else "")+("@v26" if manual26!="" else "")
+  if pixel_art.has(key):return pixel_art[key]
+  if pilot:
+   var prepared=_art_pilot.prebaked(k,a,w,h,legacy_baked)
+@@ -147,6 +170,7 @@
+     if manual!=null:
+      pixel_art[key]=manual
+      return manual
++   if manual26!="" and not str(k).ends_with("fade"):prepared=v26_native_texture(manual26,prepared)
+    pixel_art[key]=prepared
+    return prepared
+  var im=a.get_image().duplicate()
+@@ -155,6 +179,7 @@
+   im.resize(w/GRID,h/GRID,Image.INTERPOLATE_NEAREST)
+   var native=_art_pilot.remap(im.get_data(),w/GRID,h/GRID,k,false)
+   var mapped=ImageTexture.create_from_image(Image.create_from_data(w/GRID,h/GRID,false,Image.FORMAT_RGBA8,native))
++  if manual26!="" and not str(k).ends_with("fade"):mapped=v26_native_texture(manual26,mapped)
+   pixel_art[key]=mapped
+   return mapped
+  var detail=im.duplicate()
+@@ -186,7 +211,15 @@
+     for j in range(0,bytes.size(),4):
+      if bytes[j+3]>0 and rgb[j+3]>0:
+       bytes[j]=rgb[j];bytes[j+1]=rgb[j+1];bytes[j+2]=rgb[j+2]
++ if manual26!="" and str(k).ends_with("fade"):
++  var base_key=str(k).trim_suffix("fade")
++  var normal=baked(base_key,tex(base_key),w,h,true,legacy_baked).get_image().get_data()
++  if normal.size()==bytes.size():
++   for j in range(0,bytes.size(),4):
++    if bytes[j+3]>0 and normal[j+3]>0:
++     bytes[j]=normal[j];bytes[j+1]=normal[j+1];bytes[j+2]=normal[j+2]
+  var texture=ImageTexture.create_from_image(Image.create_from_data(w/GRID,h/GRID,false,Image.FORMAT_RGBA8,bytes))
++ if manual26!="" and not str(k).ends_with("fade"):texture=v26_native_texture(manual26,texture)
+  pixel_art[key]=texture
+  return texture
+ 
+@@ -226,6 +259,7 @@
+  art_pipeline_v23=not OS.get_cmdline_user_args().has("--art-v23-off") and not OS.get_cmdline_args().has("--art-v23-off")
+  art_manual_v24=art_pipeline_v23 and not OS.get_cmdline_user_args().has("--art-v24-off") and not OS.get_cmdline_args().has("--art-v24-off")
+  art_manual_v25=art_manual_v24 and not OS.get_cmdline_user_args().has("--art-v25-off") and not OS.get_cmdline_args().has("--art-v25-off")
++ art_manual_v26=art_manual_v25 and not OS.get_cmdline_user_args().has("--art-v26-off") and not OS.get_cmdline_args().has("--art-v26-off")
+  camera=$Camera2D
+  var advances=[6,7,10,13,12,18,15,6,8,8,11,12,7,7,7,9,12,12,12,12,12,12,12,12,12,12,7,7,12,12,12,10,18,14,14,13,15,12,11,15,15,8,7,13,12,18,16,16,13,16,13,11,12,15,13,19,14,13,12,7,9,7,12,9,8,12,13,11,13,12,8,13,13,7,7,13,7,19,13,13,13,13,10,10,9,13,12,17,12,12,10,9,11,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,6,7,12,12,12,12,11,10,12,16,8,13,12,1,16,10,9,12,8,8,8,13,13,7,5,8,8,13,16,17,17,10,14,14,14,14,14,14,19,13,12,12,12,12,8,8,8,8,15,16,16,16,16,16,16,12,16,15,15,15,15,13,13,14,12,12,12,12,12,12,18,11,12,12,12,12,7,7,7,7,13,13,13,13,13,13,13,12,13,13,13,13,11,13,7,13,10,13,13,15,8,16,11,15,8,8,17,17,17,17,17,12,10,12,5]
+  for tone in 4:
+--- V25/game20/World.gd
++++ V26/game20/World.gd
+@@ -886,7 +886,7 @@
+ 
+ # V21 pilot: a cached one-cell contour outside the native sprite, plus a restrained
+ # interior value lift. The original pose, equipment colours, hand, feet and world pivot stay fixed.
+-func v21_actor_put(key,p:Vector2,h:int,flip=false):
++func v21_actor_put(key,p:Vector2,h:int,flip=false,hero_cloth=false):
+  if not c_character_pilot(p):
+   c_actor_put(key,p,h,flip)
+   return
+@@ -895,7 +895,8 @@
+  var height=grid_size(h)
+  var pilot=art_v23_at(p)
+  var night_tier=art_v23_night_tier(p)
+- var token="v21_actor_"+key+"_"+str(width)+"_"+str(height)+"_"+str(flip)+("_v23n"+str(night_tier) if pilot else "")
++ var local_cloth=art_manual_v26 and pilot and hero_cloth
++ var token="v21_actor_"+key+"_"+str(width)+"_"+str(height)+"_"+str(flip)+("_v23n"+str(night_tier) if pilot else "")+("_v26cloth"+str(role) if local_cloth else "")
+  if not pixel_art.has(token):
+   var sprite=baked(key,source,width,height,pilot).get_image()
+   var original=sprite.get_data()
+@@ -941,8 +942,41 @@
+       out[j+3]=255
+       break
+   if pilot:out=_art_pilot.remap(out,padded.x,padded.y,key,false)
++  if local_cloth:out=v26_hero_cloth(out,padded.x,padded.y,flip)
+   pixel_art[token]=ImageTexture.create_from_image(Image.create_from_data(padded.x,padded.y,false,Image.FORMAT_RGBA8,out))
+  put(pixel_art[token],p,height+GRID,flip,width+GRID*2)
++
++# A one-native-pixel fabric seam cue, only on existing class-colored torso cloth.
++# Preserve authored pose/armor accents, hair, face, boots, alpha and foot pivot.
++func v26_hero_cloth(data:PackedByteArray,w:int,h:int,flip:bool)->PackedByteArray:
++ var ramp_start=30 if role==0 else (15 if role==1 else 25)
++ var palette=_art_pilot.rgb
++ var source=data.duplicate()
++ for y in range(maxi(1,ceili(h*0.42)),mini(h-1,floori(h*0.76))):
++  for x in range(1,w-1):
++   var j=(y*w+x)*4
++   if source[j+3]!=255:continue
++   var slope=-1
++   for n in range(ramp_start+1,ramp_start+3):
++    var c:Color=palette[n]
++    if source[j]==c.r8 and source[j+1]==c.g8 and source[j+2]==c.b8:slope=n;break
++   if slope<0:continue
++   var below=j+w*4
++   var lit=j+(4 if flip else -4)
++   if source[below+3]!=255 or source[lit+3]!=255:continue
++   var above=j-w*4
++   var current:Color=palette[slope]
++   var darker:Color=palette[slope-1]
++   var brighter:Color=palette[slope+1]
++   var low_same=source[below]==current.r8 and source[below+1]==current.g8 and source[below+2]==current.b8
++   var side_same=source[lit]==current.r8 and source[lit+1]==current.g8 and source[lit+2]==current.b8
++   var low_dark=source[below]==darker.r8 and source[below+1]==darker.g8 and source[below+2]==darker.b8
++   var side_dark=source[lit]==darker.r8 and source[lit+1]==darker.g8 and source[lit+2]==darker.b8
++   var above_bright=source[above+3]==255 and source[above]==brighter.r8 and source[above+1]==brighter.g8 and source[above+2]==brighter.b8
++   if not (low_dark and side_same or side_dark and low_same or above_bright and side_same or (role==1 and (low_dark or side_dark or above_bright))):continue
++   var next:Color=palette[slope+1]
++   data[j]=next.r8;data[j+1]=next.g8;data[j+2]=next.b8
++ return data
+ 
+ func v211_gait_key()->String:
+  var direction="b" if facing.y<0 else "f"
+@@ -997,7 +1031,7 @@
+  if moving and swing<=0 and pose<=0 and aim_id<0 and dash<=0:
+   key=v211_gait_key()
+   flip=left and not vertical
+- if inv<=0 or int(t*18)%3!=0:v21_actor_put(dressed(key),player,c_hero_height()+(2 if key=="a4" else 0),flip)
++ if inv<=0 or int(t*18)%3!=0:v21_actor_put(dressed(key),player,c_hero_height()+(2 if key=="a4" else 0),flip,true)
+  if (swing>0 or pose>0 or aim_id>=0) and inv<=0:
+   var channel=family(1 if aim_button==2 else 2) if aim_id>=0 else (cast_school if pose>0 else role)
+   var hand=player+facing*(20 if c_character_pilot(player) else 14)-Vector2(0,24 if c_character_pilot(player) else 16)
+@@ -1064,6 +1098,9 @@
+  var flip=a.p.x>player.x if boss else a.p.x<player.x
+  if root_keeper(a):
+   key=root_sprite(a)
++  if art_manual_v26:
++   var candidate="v26Keeper"+key.trim_prefix("rootKeeper")
++   if ResourceLoader.exists("res://art/"+candidate+".png") and tex(candidate).get_size()==Vector2(56,41):key=candidate
+   flip=false
+  elif a.has("warden") or a.has("roam") or a.has("raid"):
+   var skin="mob" if a.id>=29 else "beast"
+@@ -1213,7 +1250,9 @@
+    var visual_h=int(visual.h)
+    var pos:Vector2=a.p-Vector2(0,16+sin(t*8)*4 if a.id==10 else 0)
+    var body=pos+_combat.hit_offset(a)
+-   if root_keeper(a):put(visual.key,body,visual_h,false,visual.w)
++   if root_keeper(a):
++    if visual.key.begins_with("v26Keeper"):put(tex(visual.key),body,visual_h,false,visual.w)
++    else:put(visual.key,body,visual_h,false,visual.w)
+    elif vault==1 and a.get("elite",false):c_actor_put(visual.key,body,visual_h,visual.flip)
+    else:v21_actor_put(visual.key,body,visual_h,visual.flip)
+    _combat.flash_enemy(a,visual,body)
+@@ -1296,6 +1335,16 @@
+  var value=int(control_preference("control_opacity",0))
+  if value==0:return 0.65 if control_pilot() else 1.0
+  return clampf(value/100.0,0.65,1.0)
++
++# Dim decorative plates during the actual keeper wind-up only; never move or
++# resize input targets, change icon/countdown opacity or override explicit settings.
++func v26_fountain_reduced()->bool:return reduced_fx
++
++func v26_warning_plates()->bool:
++ if not art_manual_v26 or vault!=1 or room_stage!=2 or int(control_preference("control_opacity",0))!=0:return false
++ for e in wild:
++  if root_keeper(e) and e.warn>0.0:return true
++ return false
+ 
+ func left_handed():return bool(control_preference("left_handed",false))
+ 
+@@ -2804,7 +2853,9 @@
+  if not intro and bell_echo<=0 and not s.rescued:return
+  var u=story_time
+  if not intro or u<3.6:
+-  var p=FOUNTAIN-Vector2(0,90+sin(t*4)*4)
++  # Keep the existing story bell/echo separate from the taller fountain arch.
++  var lift=64.0 if v26_big_fountain(Vector2(1100,859)) else 0.0
++  var p=FOUNTAIN-Vector2(0,90+lift+sin(t*4)*4)
+   if not intro or u<2.6:
+    put("sun",p+Vector2(0,26),92)
+    put("i8",p,38)
+@@ -3345,7 +3396,10 @@
+   "market":
+    var market_key="roadMarket"+str(biome(p))
+    if abs(player.x-p.x)<78 and player.y<p.y and player.y>p.y-113:market_key+="fade"
+-   put(market_key,p,98)
++   if art_manual_v26 and n==0 and p==BAZAAR and market_key in ["roadMarket0","roadMarket0fade"]:
++    var normal=baked(market_key,tex(market_key),150,98,true,false)
++    put(v26_native_texture(market_key+"_150x98",normal),p,98,false,150)
++   else:put(market_key,p,98)
+    if player.distance_to(p)<184:
+     v23_npc_label("Kervan  •  "+stop_name(n),p-Vector2(0,113),p,184.0)
+ 
+--- V25/game20/WorldCombat.gd
++++ V26/game20/WorldCombat.gd
+@@ -533,7 +533,8 @@
+  var identifier="%s:%d:%d:%s:%d"%[key,h,w,mode,phase]+("_v23" if pilot else "")
+  if reaction_cache.has(identifier):return reaction_cache[identifier]
+  var source=world.tex(key)
+- var image=world.baked(key,source,w,h,pilot,world.solid_art(key)).get_image().duplicate() if world.solid_art(key) or pilot else source.get_image().duplicate()
++ var native_keeper=key.begins_with("v26Keeper")
++ var image=world.baked(key,source,w,h,pilot,world.solid_art(key)).get_image().duplicate() if not native_keeper and (world.solid_art(key) or pilot) else source.get_image().duplicate()
+  image.convert(Image.FORMAT_RGBA8)
+  if image.get_size()!=Vector2i(w/2,h/2):image.resize(w/2,h/2,Image.INTERPOLATE_NEAREST)
+  var height=h
+@@ -563,7 +564,7 @@
+     var add=gain if mode=="flash" else (12 if channel==0 else gain)
+     bytes[i+channel]=clampi(bytes[i+channel]+add,0,255) if pilot else clampi(roundi((bytes[i+channel]+add)/8.0)*8,0,255)
+   bytes[i+3]=255
+- if pilot:bytes=world._art_pilot.remap(bytes,image.get_width(),image.get_height(),key,false)
++ if pilot:bytes=world._art_pilot.remap(bytes,image.get_width(),image.get_height(),"rootKeeper"+key.trim_prefix("v26Keeper") if native_keeper else key,false)
+  var tex=ImageTexture.create_from_image(Image.create_from_data(image.get_width(),image.get_height(),false,Image.FORMAT_RGBA8,bytes))
+  # 64 small, source-pose variants maximum; leaving the cache does not remove active render textures.
+  if reaction_cache.size()>=64:reaction_cache.erase(reaction_cache.keys()[0])
+--- V25/game20/WorldHUD.gd
++++ V26/game20/WorldHUD.gd
+@@ -231,14 +231,17 @@
+  world.put("thumb",world.origin+joystick+world.stick_pos*53*scale+Vector2(0,37*scale),roundi(74*scale))
+  world.control_alpha=1.0
+  var next=world.near()
++ var warning_plates=world.v26_warning_plates()
+  for i in world.BUTTONS.size():
+   world.set_ui_anchor(world.button_anchor(i))
+   var p=world.button_design(i)
+   var size=world.button_size(i)
+   var hot=(i==0 and (world.held>=0 or world.swing>0)) or (i==6 and world.sprint) or (i==4 and next!=null)
+   var base=world.origin+p+Vector2(0,size/2)
+-  world.control_alpha=1.0 if i==5 or hot else world.control_fade()
++  var icon_alpha=1.0 if i==5 or hot else world.control_fade()
++  world.control_alpha=0.34 if warning_plates and i!=5 and not hot else icon_alpha
+   world.put("ready" if hot else "skill",base,size)
++  world.control_alpha=icon_alpha
+   var icon=roundi(size*(0.48 if i==6 else 0.58))
+   var rune=[0,2,7].find(i)
+   world.put("skillpix"+str(world.family(rune)*3+rune) if rune>=0 else {1:"hud_dash",3:"hud_heal",4:"hud_interact",5:"hud_pack",6:"hud_run"}[i],world.origin+p+Vector2(0,icon/2-(6 if i==6 else 0)),icon)
+--- V25/game20/export_presets.cfg
++++ V26/game20/export_presets.cfg
+@@ -6,7 +6,7 @@
+ export_filter="all_resources"
+ include_filter=""
+ exclude_filter="QA/*,README.md"
+-export_path="../Canardi_V25_Pilot_Android.apk"
++export_path="../Canardi_V26_Pilot_Android.apk"
+ 
+ [preset.0.options]
+ custom_template/debug=""
+@@ -16,8 +16,8 @@
+ architectures/arm64-v8a=true
+ architectures/x86=false
+ architectures/x86_64=false
+-version/code=31
+-version/name="0.25.0-pilot"
++version/code=32
++version/name="0.26.0-pilot"
+ package/unique_name="com.muhammed.canardi"
+ package/name="Canardı"
+ package/signed=true

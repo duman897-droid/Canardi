@@ -1,0 +1,45 @@
+{
+  "key": "tree5",
+  "position": [
+    1100,
+    859
+  ],
+  "native": [
+    56,
+    55
+  ],
+  "render": [
+    112,
+    110
+  ],
+  "source": "manual original V26 R2 carved relief on R1; no outside asset",
+  "water_core_unchanged_r1": true,
+  "against_v25": {
+    "changed_rgb": 2281,
+    "alpha_equal": true,
+    "bbox_equal": true,
+    "opaque": 2389,
+    "colors_before": 38,
+    "colors_after": 31
+  },
+  "against_r1": {
+    "changed_rgb": 1128,
+    "alpha_equal": true,
+    "bbox_equal": true,
+    "opaque": 2389,
+    "colors_before": 30,
+    "colors_after": 31
+  },
+  "fade": {
+    "changed_rgb": 2253,
+    "alpha_equal": true,
+    "bbox_equal": true,
+    "opaque": 2377,
+    "colors_before": 40,
+    "colors_after": 31
+  },
+  "sha256": {
+    "tree5_112x110.png": "58bbb9891577796b51882071f82bc149a9f1d7c5c609ef4818a5cadc6af4bc61",
+    "tree5fade_112x110.png": "45be05efd04c93c5134e07972e004beedbfb9bac6f2b5f3dda2f15a51e7fe893"
+  }
+}

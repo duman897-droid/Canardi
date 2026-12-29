@@ -1,0 +1,82 @@
+{
+  "native_grid_world": 2,
+  "scope": "FOREST_EXEMPLAR x3160..4719 y620..1539 biome1 only",
+  "outside_scope_changed": 0,
+  "changed_pixels": 65906,
+  "source_rgb_shape": [
+    1200,
+    3000,
+    3
+  ],
+  "tiles": {
+    "204": 10973,
+    "205": 29950,
+    "228": 6774,
+    "229": 18209
+  },
+  "samples": {
+    "grass": {
+      "before": {
+        "colors": 5,
+        "horiz_change_pct": 23.02165674994427,
+        "mean_saturation": 0.3881914457268316,
+        "mean_luma": 87.39940410753834
+      },
+      "after": {
+        "colors": 5,
+        "horiz_change_pct": 22.908143143743892,
+        "mean_saturation": 0.3886372743194615,
+        "mean_luma": 89.17051506849315
+      }
+    },
+    "road": {
+      "before": {
+        "colors": 5,
+        "horiz_change_pct": 13.679293444966307,
+        "mean_saturation": 0.34152543286192777,
+        "mean_luma": 133.89494697126682
+      },
+      "after": {
+        "colors": 5,
+        "horiz_change_pct": 11.846538697161527,
+        "mean_saturation": 0.3416663766933998,
+        "mean_luma": 133.91525618255793
+      }
+    },
+    "earth": {
+      "before": {
+        "colors": 5,
+        "horiz_change_pct": 13.691295701392075,
+        "mean_saturation": 0.3412898109338734,
+        "mean_luma": 133.54001164707066
+      },
+      "after": {
+        "colors": 5,
+        "horiz_change_pct": 11.860690428840956,
+        "mean_saturation": 0.3414299297248285,
+        "mean_luma": 133.56020197467592
+      }
+    }
+  },
+  "max_changed_saturation": 0.4444444444444444,
+  "frozen_forest_x_before": {
+    "pairs": 33,
+    "mean_abs_rgb_sum": 15.121212121212121,
+    "identical": 28
+  },
+  "frozen_forest_x_after": {
+    "pairs": 33,
+    "mean_abs_rgb_sum": 15.121212121212121,
+    "identical": 28
+  },
+  "frozen_forest_y_before": {
+    "pairs": 435,
+    "mean_abs_rgb_sum": 23.94712643678161,
+    "identical": 316
+  },
+  "frozen_forest_y_after": {
+    "pairs": 435,
+    "mean_abs_rgb_sum": 23.94712643678161,
+    "identical": 316
+  }
+}

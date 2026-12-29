@@ -1,0 +1,10 @@
+# Çanardı V13 — Android özel test adayı
+
+V12 Godot kaynak arşivinden ayrı aday. Orijinal oyun/harita/Aras artı; 3 doğal yetkinlik yolu, kullanım bazlı rank, zorluk/hız, 42 piksel ikon, 12 eşyalı heybe sayfaları, ışık netliği birleşti. APK ayrı `com.muhammed.canardi.v13`, Android 24–36, yatay ARM64. V12 uygulamasını ve telefon kayıtlarını silmez; V12 uygulamasının özel kayıt klasörünün yeni pakete otomatik taşınması beklenmemeli. Godot masaüstünde V12 dosyasının seviyeleri korunarak V13'e okunması ayrı test edildi.
+
+## Son doğrulamalar
+- Kaynakta final `--progressiontest`, `--pathtest`, `--storytest`, `--test`, `--survey --grid-check`, `--travel`: exit 0. 27 dizilim, 17 sahne × 186624 piksel grup kontrolü (0 hata), 384 bölge, 21 kamp/ödül, görev ve dünya kontrolleri. V12 kayıt SHA-256 önce/sonra aynı ve hibrit okuma başarılı. İlk boss değişikliğinde geçersiz eski rank2 beklentisi, 35 meşru temas ile rank3 oluştuğu için başarısız oldu; negatif log saklandı. Doğru eşik eşdeğerliği testiyle tekrar geçti. Eski görev sonucu q5/220XP/162 altın, aynı eşya, 0 kalan iksir (yeni zorluk). 3 gerçek başlangıç rotasının doğal girdili boss testleri 10.03/13.25/14.58 simülasyon saniyesi, insan TTK değil. Avcı ayrıca bir meşru gezgin öldürdü ve +27 XP; boss ödülü değişmedi.
+- Envanter: 83 izole dokunma kontrolü (seçim, sayfa, kilitli satış, takma, karşılaştırma, sıralama, onay, boş heybe); birleşik --uitest aynı.
+- Fiziksel Android veya canlı GPU render/FPS test edilmedi; Godot yazılımsal görüntü kıyasları kaynak izole pilotlarına ait, final gameplay paketi ayrıdır. ENV13 görsel kabul notları ICON_QA / INVENTORY_QA / CLARITY_QA içinde, ilgili native maddeler DEFERRED.
+- Godot 4.8 yerel export template ve Android SDK 36; uygulama imzası v2/v3, 16KiB zipalign ve 1619 paket varlığı CRC. APK içerisinden çıkarılan Godot kaynak paketi ayrı headless girişine verildi (paket QA loglarına bak).
+- Test fixture'ları gerçek kullanıcı kayıtlarından ayrıdır; önceki V12 QA kanıtı korunmuştur. Kaynak ZIP .godot cache, export signing paths/key, .orig yedeği hariçtir.

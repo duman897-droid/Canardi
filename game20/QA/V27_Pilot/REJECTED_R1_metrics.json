@@ -1,0 +1,166 @@
+{
+  "square_day": {
+    "V22-D": {
+      "full_sat": 0.5037,
+      "full_luma": 103.73,
+      "full_p10": 35.54,
+      "core_sat": 0.3127,
+      "core_luma": 109.55,
+      "core_p10": 60.41,
+      "focus_luma": 113.41,
+      "ground_luma": 114.35,
+      "focus_ground_luma_ratio": 1.008,
+      "grid2x2_full": 86.336,
+      "grid2x2_core": 99.462
+    },
+    "V26 ON": {
+      "full_sat": 0.3705,
+      "full_luma": 107.88,
+      "full_p10": 43.26,
+      "core_sat": 0.2962,
+      "core_luma": 110.54,
+      "core_p10": 64.56,
+      "focus_luma": 111.13,
+      "ground_luma": 114.62,
+      "focus_ground_luma_ratio": 1.031,
+      "grid2x2_full": 86.906,
+      "grid2x2_core": 99.462
+    },
+    "V27 ON": {
+      "full_sat": 0.3852,
+      "full_luma": 101.83,
+      "full_p10": 39.8,
+      "core_sat": 0.3023,
+      "core_luma": 101.39,
+      "core_p10": 63.34,
+      "focus_luma": 110.79,
+      "ground_luma": 103.7,
+      "focus_ground_luma_ratio": 1.068,
+      "grid2x2_full": 86.902,
+      "grid2x2_core": 99.462
+    }
+  },
+  "bridge_day": {
+    "V22-D": {
+      "full_sat": 0.5727,
+      "full_luma": 98.17,
+      "full_p10": 35.54,
+      "core_sat": 0.6078,
+      "core_luma": 102.24,
+      "core_p10": 56.29,
+      "focus_luma": 97.52,
+      "ground_luma": 100.06,
+      "focus_ground_luma_ratio": 1.026,
+      "grid2x2_full": 84.483,
+      "grid2x2_core": 99.993
+    },
+    "V26 ON": {
+      "full_sat": 0.4193,
+      "full_luma": 104.76,
+      "full_p10": 41.83,
+      "core_sat": 0.3891,
+      "core_luma": 112.31,
+      "core_p10": 73.9,
+      "focus_luma": 110.39,
+      "ground_luma": 101.6,
+      "focus_ground_luma_ratio": 1.086,
+      "grid2x2_full": 84.6,
+      "grid2x2_core": 99.993
+    },
+    "V27 ON": {
+      "full_sat": 0.4449,
+      "full_luma": 95.37,
+      "full_p10": 39.8,
+      "core_sat": 0.431,
+      "core_luma": 96.6,
+      "core_p10": 56.46,
+      "focus_luma": 101.04,
+      "ground_luma": 101.55,
+      "focus_ground_luma_ratio": 1.005,
+      "grid2x2_full": 84.6,
+      "grid2x2_core": 99.993
+    }
+  },
+  "forest_day": {
+    "V22-D": {
+      "full_sat": 0.5296,
+      "full_luma": 93.4,
+      "full_p10": 37.82,
+      "core_sat": 0.4996,
+      "core_luma": 103.42,
+      "core_p10": 64.12,
+      "focus_luma": 80.37,
+      "ground_luma": 88.32,
+      "focus_ground_luma_ratio": 1.098,
+      "grid2x2_full": 86.815,
+      "grid2x2_core": 100.0
+    },
+    "V26 ON": {
+      "full_sat": 0.3948,
+      "full_luma": 97.56,
+      "full_p10": 40.68,
+      "core_sat": 0.3624,
+      "core_luma": 106.98,
+      "core_p10": 58.75,
+      "focus_luma": 89.71,
+      "ground_luma": 90.9,
+      "focus_ground_luma_ratio": 1.013,
+      "grid2x2_full": 86.803,
+      "grid2x2_core": 100.0
+    },
+    "V27 ON": {
+      "full_sat": 0.4398,
+      "full_luma": 97.64,
+      "full_p10": 39.8,
+      "core_sat": 0.4026,
+      "core_luma": 104.93,
+      "core_p10": 68.47,
+      "focus_luma": 84.08,
+      "ground_luma": 90.45,
+      "focus_ground_luma_ratio": 1.075,
+      "grid2x2_full": 86.799,
+      "grid2x2_core": 100.0
+    }
+  },
+  "root_room_2": {
+    "V22-D": {
+      "full_sat": 0.2382,
+      "full_luma": 63.06,
+      "full_p10": 29.44,
+      "core_sat": 0.1805,
+      "core_luma": 70.0,
+      "core_p10": 50.73,
+      "focus_luma": 70.14,
+      "ground_luma": 69.02,
+      "focus_ground_luma_ratio": 1.016,
+      "grid2x2_full": 89.11,
+      "grid2x2_core": 100.0
+    },
+    "V26 ON": {
+      "full_sat": 0.2749,
+      "full_luma": 62.95,
+      "full_p10": 29.78,
+      "core_sat": 0.2293,
+      "core_luma": 65.52,
+      "core_p10": 51.87,
+      "focus_luma": 66.13,
+      "ground_luma": 61.36,
+      "focus_ground_luma_ratio": 1.076,
+      "grid2x2_full": 89.101,
+      "grid2x2_core": 100.0
+    },
+    "V27 ON": {
+      "full_sat": 0.2754,
+      "full_luma": 63.04,
+      "full_p10": 29.78,
+      "core_sat": 0.2299,
+      "core_luma": 65.48,
+      "core_p10": 51.87,
+      "focus_luma": 67.02,
+      "ground_luma": 61.36,
+      "focus_ground_luma_ratio": 1.091,
+      "grid2x2_full": 89.101,
+      "grid2x2_core": 100.0
+    }
+  }
+}

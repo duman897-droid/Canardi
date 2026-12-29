@@ -1,0 +1,10 @@
+# Çanardı — edinilen becerilerden uygulamaya
+- Pixel Character/NPC Design + Animation Pipeline: Önceden karakter uzak bölgelerde 52→36 piksel küçülüyor ve N/S saldırı görseli yanlış yönleniyordu. A'da ana üç sınıfın ayak pivotu ve dünyadaki boyutu sabitlendi, 18 yönlü yeni orijinal saldırı karesi, mermi/weapon yönü ve düşman geri tepme/ölüm sunumu düzenlendi. Hasar/ödül değiştirilmedi. Her yeni animasyonu aynı piksel ızgarasında gerçek hareketle kıyasladı.
+- Game Weapon Impact: Darbe okunurluğunu ayrı ses, parlama, hasar sayısı ve geri tepme olarak kontrol etti. Mevcut hit-stop süresi/denge korundu, sadece görsel tepki düzeltildi; bu pilot yeni efekt motoru değildir.
+- Game Toolchain/Performance + Ponytail: B'de tüm mimariyi yeniden yazmak yerine sektör ön hazırlığı ve rehber cache kullanımı. Aynı rota 240/240, 8 eş kamera kare RGBA eşit; Linux headless soğuk hareket medyanı 22.335→3.392ms (telefon FPS değildir).
+- Town Level Design + World Taste + Biome Habitat + Pixel World Atmosphere: C'de her yere aynı dekor serpmek yerine tek işlevli han iç mekânı ve Gölgeli Koru'da yerel habitat. Giriş, diyalog, çıkış, kayıt, rüzgâr/temas ve rota denetimi gerçek motor girdisiyle. Kuru taş, kök ve bitki tonu ortak palete bağlı.
+- Asset Sourcing: yeni C/D sprite'ları oyun içi özgün çizim; lisanssız başka oyun varlığı yok. Uygun olmayan 3B adaylar alınmadı; mevcut onaylı varlıklar ve 2×2 ızgara korundu.
+- ENV13: mobil gölge, malzeme, atmosfer, kamera, VFX ve performans kapsamları mevcut motor üzerinden değerlendirildi. Yeni PBR/SSS/volumetrik sistemler 2D pilot için uygulanmadı; fiziksel cihaz doğrulaması açık.
+- D görev/öğe: Aynı avı tekrarlatmak yerine iki karar/sonuç; aynı güçte eşya ve kendi ustasından kalıcı uzmanlık. UI, kayıt ve ödül testleri ayrı.
+- Coordinated Game Development: Tamamlanan ve başarısız deneme ayrı log, her uzman ayrı checkout, bağımsız inceleme + tek birleştirme. B/ C ve D ara kaynakları korunur.
+Sınır: Bu uygulama A–D kapsamlı pilot geliştirme turudur; yedi bölgeyi yeniden yapan son oyun, Xaliora eşdeğerliği veya cihazda 60 FPS garantisi değildir.

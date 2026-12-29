@@ -1,0 +1,17 @@
+manual seed PASS: CHECKS 11 FAIL 0
+manual reload PASS: CHECKS 7 FAIL 0
+herb seed EXIT=0 behavior 15/15, inherited teardown ERROR=1; raw log preserved.
+herb reload EXIT=0 SCRIPT_ERROR=0 ERROR=0: HERB_AUDIT checks=9 fails=0
+legacy18 migrate EXIT=0 SCRIPT_ERROR=0 ERROR=1: V20_LEGACY_MIGRATION_OK user://canardi_18.save HP=226/226
+/workspace/scratch/01a45b997622/canardi_v212/audit_save/final_merged/run/homes/legacy18/data/godot/app_userdata/Çanardı - Kayıp Tını/canardi_18.save: OK
+legacy19 migrate EXIT=0 SCRIPT_ERROR=0 ERROR=1: V20_LEGACY_MIGRATION_OK user://canardi_19.save HP=226/226
+/workspace/scratch/01a45b997622/canardi_v212/audit_save/final_merged/run/homes/legacy19/data/godot/app_userdata/Çanardı - Kayıp Tını/canardi_19.save: OK
+recover16 reset EXIT=0 SCRIPT_ERROR=0 ERROR=0: V21_RECOVERY reset checks=55
+recover16 restart EXIT=0 SCRIPT_ERROR=0 ERROR=0: V21_RECOVERY restart checks=14
+recover20 reset EXIT=0 SCRIPT_ERROR=0 ERROR=0: V21_RECOVERY reset checks=55
+recover20 restart EXIT=0 SCRIPT_ERROR=0 ERROR=0: V21_RECOVERY restart checks=14
+QA cleanup repeats (isolated harness only; original warning logs retained):
+herb cleanup seed 15/15 EXIT=0 SCRIPT_ERROR=0 ERROR=0, same production quit button after audio drain
+herb cleanup reload 9/9 EXIT=0 SCRIPT_ERROR=0 ERROR=0
+legacy18 cleanup migration EXIT=0 SCRIPT_ERROR=0 ERROR=0; old SHA identical; HP226/226
+legacy19 cleanup migration EXIT=0 SCRIPT_ERROR=0 ERROR=0; old SHA identical; HP226/226

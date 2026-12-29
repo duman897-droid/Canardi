@@ -1,0 +1,422 @@
+[
+  {
+    "name": "skillpix0.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "a50e145678ddbfbf1d1cd1ea309df28b86bb3192812c771a3929787276960623"
+  },
+  {
+    "name": "skillpix1.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "7b21a8badb62e02b90e71cd1772cc3e4e324701cefa999a246734b17c15bd650"
+  },
+  {
+    "name": "skillpix2.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "251768ec82a37095595370e3906cbcd4791f077ec0f81047049599c35e40f2d2"
+  },
+  {
+    "name": "skillpix3.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "b1acf776a4367e3575b5af96d8fe499865f4b1e8512b01d0cf156c8987ee94a5"
+  },
+  {
+    "name": "skillpix4.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "6555526fb10d2ad22152ccbf6648f6492680c15c8b719719eeca62b235feb379"
+  },
+  {
+    "name": "skillpix5.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "01d1738c33b3489e28c86a5c3ee1b261e472cb16916b3e0f82d520776c9acd37"
+  },
+  {
+    "name": "skillpix6.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "c0b70f9a766f056e67341bf3b66ef35fd4d35d90ebdd3ee036ad0ce615787939"
+  },
+  {
+    "name": "skillpix7.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "127a51aa2645c5bb9488feb885e389f8de56cf23f042930185c7d34dad134980"
+  },
+  {
+    "name": "skillpix8.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "b6e6b7ae0820a21f4c7c8989540d6d50211500efc02d8a046ffdf0e3ac3c6a7b"
+  },
+  {
+    "name": "hud_dash.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "2465c21651e0ef916cdf612ddd564d4c4a6abab271d5a439a04cbe2c9ac42346"
+  },
+  {
+    "name": "hud_heal.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "1a521f017b2ed998f66e822d7956e9bff43a5cd07a26cefc9ed10af0a67598d8"
+  },
+  {
+    "name": "hud_pack.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "049c470d431bd2aa86b51577e5e6754970665366e9d6025385cf8165d67b6fef"
+  },
+  {
+    "name": "hud_interact.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "94f8a57c4692bd06db95623c0d77294c44aed085ebe75b87cc0d9be7eb3f098f"
+  },
+  {
+    "name": "hud_run.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "79799e9d84f8d03a8925b01293dbd008206339f7900a198f252ebfbcd660262a"
+  },
+  {
+    "name": "hud_book.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "69027c4be3665903c50b5beb080a3fa29503537819a7bd9d7fc1b86b4e3997ef"
+  },
+  {
+    "name": "node_lock.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "94c5f8290c51f2792e0d621bd377198b2f56feba8553f25504dddff65beae614"
+  },
+  {
+    "name": "node_check.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "d5a6157be4dc5a9ae9275cb9f9c504c6e70436ad94f7e179b384a62fcd8e0bf1"
+  },
+  {
+    "name": "node_dim.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "488e40d7150b15440d92ef6dda20bd1b1bfd0fa240bbb9330af4caafd75a9252"
+  },
+  {
+    "name": "path0.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "597226e37eec1b5daa89bcb752bb8d60bf711878288e27bbfd1a705bc696b2d8"
+  },
+  {
+    "name": "path1.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "01fc83b54b8301ce1f43c1a63cc5e2f18ce0b8d976fde8d64fb9336ffdb78c0c"
+  },
+  {
+    "name": "path2.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "fb269a76dd072d3ec6b9d66404c758034a4c9170e8d65c2b84a403f3927288db"
+  },
+  {
+    "name": "path3.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "3191a98a329962f9e5943dd733a335666e4bfb7d959fe84391b1f4a742261eb5"
+  },
+  {
+    "name": "path4.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "81f63dc2e30b92a9aec7baea92f495faa2d336d4206bd8d4534f661def474cb6"
+  },
+  {
+    "name": "path5.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "71bf668831b95775655242054dda72e12619282ff061baadb3e824f9d53b4443"
+  },
+  {
+    "name": "path6.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "36fcafa6f0849be445fda7653af3bdff3ea9b5b9c71e083b115db08b78f3afaa"
+  },
+  {
+    "name": "path7.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "b1acf776a4367e3575b5af96d8fe499865f4b1e8512b01d0cf156c8987ee94a5"
+  },
+  {
+    "name": "path8.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "7aa25c06efc3075761dc011fad4a959417a898db5838dac7eb78b4a56285621e"
+  },
+  {
+    "name": "path9.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "84a7e965e1d45402f2552ef9eb540923db4a47960f5a44194b3c5eac35c6fddb"
+  },
+  {
+    "name": "path10.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "c63b5c149cf29a9be2c72a6c6e5f9f52122953d5589443a06596b8c1bbad5b96"
+  },
+  {
+    "name": "path11.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "d5e543610427a7513ef272c46b33d0287e537846e3bc339af10ef02df66a40af"
+  },
+  {
+    "name": "path12.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "95ce633de65b2a3d2613d8fa48b1250a02aba4f14dd48d4b71749a3e86ab9086"
+  },
+  {
+    "name": "path13.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "39397c97d7c58f61c20023af6e68db37f9831891cfe277df41b0489ccbe01a70"
+  },
+  {
+    "name": "path14.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "4b4007cdbe976a8735433fbdfe02638031f60ab1bdb35b1a717f541336adae71"
+  },
+  {
+    "name": "path15.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "c2519b8c198b9f51c929da51923dc1d5fe7c9f726583d888d6136288e97a6076"
+  },
+  {
+    "name": "path16.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "ec32faf9b08e797534d7005aec26910f77e167eaea0d4a24d5a3d5cca4f7f310"
+  },
+  {
+    "name": "path17.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "95d0e4b776661db1dcbdd5893e5e2f6c91ad6decd1f10321b8d745cfbd2be4ae"
+  },
+  {
+    "name": "path18.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "31ea12a6df61fbf6b9c5d04fb9604a9ff504d1200fe4a48de9a89f51c0f33387"
+  },
+  {
+    "name": "path19.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "4d6c8566952e42ceb63653379722b8b8a7e83a0600260dbeef270859fb09d398"
+  },
+  {
+    "name": "path20.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "247ccdfaa270d0ee086c42482aaba2527492255ea6639ef2e8fb128be9013215"
+  },
+  {
+    "name": "path21.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "fa8579e3ed0a14283edce4886dac5941a84b77f4b80e57844bda5022a92d7a25"
+  },
+  {
+    "name": "path22.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "5b463bca70c70659a357c9b753a610299f3d895b6c974dfb267dc6720db5b306"
+  },
+  {
+    "name": "path23.png",
+    "source": "Original hand-directed integer-pixel geometry (make_icons.py)",
+    "third_party": false,
+    "dimensions": [
+      48,
+      48
+    ],
+    "sha256": "27b855dd62c86384fafc68b44ca9fd7033425ed91212f0e738234878065a4ebf"
+  }
+]

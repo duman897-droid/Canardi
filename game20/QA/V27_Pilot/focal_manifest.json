@@ -1,0 +1,842 @@
+{
+  "candidate_flag": "art_manual_v27",
+  "scope": "only exact listed world slots; preserve V26 elsewhere; user-facing animation/timing unchanged except fountain visual flow",
+  "fountain": {
+    "spout": [
+      1,
+      -73
+    ],
+    "impact": [
+      1,
+      -43
+    ],
+    "ellipse_center": [
+      1,
+      -42
+    ],
+    "radii": [
+      46,
+      9
+    ],
+    "source_native": [
+      72,
+      76
+    ],
+    "render": [
+      144,
+      152
+    ],
+    "collider_unchanged": [
+      95,
+      48
+    ],
+    "fade_alpha": 81,
+    "water_accent": "4194c2 from existing project palette (only fountain blue)"
+  },
+  "facades_fade_rule": "copy revised RGB only into exact existing V26 fade occupied normal overlap; preserve fade alpha and geometry; do not globally replace source; exact placement gate needed",
+  "source_provenance": "all original approved \u00c7anard\u0131 V26 native sprites retouched; no external asset, shader overlay or global grading",
+  "files": [
+    {
+      "key": "tree5",
+      "file": "tree5_144x152.png",
+      "world_anchor": [
+        1100,
+        859
+      ],
+      "render": [
+        144,
+        152
+      ],
+      "native": [
+        72,
+        76
+      ],
+      "candidate_flag": "art_manual_v27",
+      "baseline": "v26_manual/tree5_144x152.png",
+      "metrics": {
+        "size": [
+          72,
+          76
+        ],
+        "alpha_equal": true,
+        "bbox_equal": true,
+        "opaque": 3712,
+        "changed": 695,
+        "changed_bbox": [
+          7,
+          23,
+          67,
+          75
+        ],
+        "changed_percent": 18.72
+      },
+      "sha256": "e79ee9aed677b0d0c39a1fd5ff43ba1ba22776bf401eee35ce0cbb0c313bdde2",
+      "baseline_sha256": "ed7fee3f42f708230c3155cff4f6f84448f9e026083c4c547eab3d1564349268"
+    },
+    {
+      "key": "tree5fade",
+      "file": "tree5fade_144x152.png",
+      "world_anchor": [
+        1100,
+        859
+      ],
+      "render": [
+        144,
+        152
+      ],
+      "metrics": {
+        "size": [
+          72,
+          76
+        ],
+        "alpha_equal": true,
+        "bbox_equal": true,
+        "opaque": 3712,
+        "changed": 695,
+        "changed_bbox": [
+          7,
+          23,
+          67,
+          75
+        ],
+        "changed_percent": 18.72
+      },
+      "sha256": "6f7fcf8d4a6c2dc68d665b73ca2303f2ba73ff22a0a60709465fabede8d6841a",
+      "baseline_sha256": "f771d073a0d41caf64ae6b74f33071f2ec948e3ebe4f00d1abbb6fc296f0dea5"
+    },
+    {
+      "key": "house0",
+      "file": "house0_204x202.png",
+      "world_anchor": [
+        804,
+        768
+      ],
+      "render": [
+        204,
+        202
+      ],
+      "candidate_flag": "art_manual_v27",
+      "baseline": "v26_manual/house0_204x202.png",
+      "metrics": {
+        "size": [
+          102,
+          101
+        ],
+        "alpha_equal": true,
+        "bbox_equal": true,
+        "opaque": 7580,
+        "changed": 217,
+        "changed_bbox": [
+          20,
+          10,
+          93,
+          77
+        ],
+        "changed_percent": 2.86
+      },
+      "SHA256": "12c9ccc1252db401edf397f8baa6b7d4c6db93362396ee53c6e6188b9ea6fce7",
+      "baseline_sha256": "0f94027c412828198995776915be921f7b8c2db1b2168c244fc613647d328742",
+      "windows": [
+        [
+          19,
+          40,
+          31,
+          50
+        ],
+        [
+          21,
+          62,
+          30,
+          70
+        ],
+        [
+          26,
+          69,
+          32,
+          75
+        ],
+        [
+          47,
+          63,
+          51,
+          67
+        ],
+        [
+          54,
+          65,
+          60,
+          76
+        ],
+        [
+          84,
+          61,
+          92,
+          67
+        ]
+      ],
+      "roof": [
+        [
+          30,
+          15,
+          43,
+          22
+        ],
+        [
+          43,
+          12,
+          57,
+          20
+        ],
+        [
+          58,
+          7,
+          72,
+          15
+        ],
+        [
+          31,
+          27,
+          47,
+          33
+        ],
+        [
+          53,
+          22,
+          67,
+          28
+        ],
+        [
+          48,
+          31,
+          61,
+          36
+        ]
+      ],
+      "awning": [
+        [
+          67,
+          46,
+          84,
+          51
+        ],
+        [
+          68,
+          51,
+          88,
+          55
+        ],
+        [
+          80,
+          44,
+          93,
+          50
+        ]
+      ]
+    },
+    {
+      "key": "house1",
+      "file": "house1_212x206.png",
+      "world_anchor": [
+        1392,
+        762
+      ],
+      "render": [
+        212,
+        206
+      ],
+      "candidate_flag": "art_manual_v27",
+      "baseline": "v26_manual/house1_212x206.png",
+      "metrics": {
+        "size": [
+          106,
+          103
+        ],
+        "alpha_equal": true,
+        "bbox_equal": true,
+        "opaque": 7400,
+        "changed": 184,
+        "changed_bbox": [
+          13,
+          16,
+          96,
+          78
+        ],
+        "changed_percent": 2.49
+      },
+      "SHA256": "74232677779590e379e6e689c1db802e29bacc4891fb8162cd99981ba3d03e25",
+      "baseline_sha256": "8973d1bf6fee734444ce7cd1533eb21c8eb2f53d596ab47dcac1fbebd4c5f67a",
+      "windows": [
+        [
+          29,
+          38,
+          38,
+          46
+        ],
+        [
+          13,
+          65,
+          19,
+          70
+        ],
+        [
+          31,
+          64,
+          36,
+          69
+        ],
+        [
+          64,
+          67,
+          76,
+          77
+        ]
+      ],
+      "roof": [
+        [
+          49,
+          16,
+          66,
+          23
+        ],
+        [
+          36,
+          23,
+          48,
+          29
+        ],
+        [
+          42,
+          33,
+          55,
+          39
+        ],
+        [
+          51,
+          43,
+          68,
+          49
+        ],
+        [
+          13,
+          51,
+          28,
+          58
+        ],
+        [
+          81,
+          28,
+          91,
+          35
+        ],
+        [
+          88,
+          46,
+          97,
+          50
+        ]
+      ],
+      "awning": []
+    },
+    {
+      "key": "house2",
+      "file": "house2_220x220.png",
+      "world_anchor": [
+        850,
+        1186
+      ],
+      "render": [
+        220,
+        220
+      ],
+      "candidate_flag": "art_manual_v27",
+      "baseline": "v24_manual/house2_220x220.png",
+      "metrics": {
+        "size": [
+          110,
+          110
+        ],
+        "alpha_equal": true,
+        "bbox_equal": true,
+        "opaque": 9007,
+        "changed": 338,
+        "changed_bbox": [
+          21,
+          10,
+          102,
+          91
+        ],
+        "changed_percent": 3.75
+      },
+      "SHA256": "296b2a86544ce9aa9ac313ddb266612829649c4e35ecf842a3b67ae238d290a4",
+      "baseline_sha256": "92dc26520ea29fc89a158d53ecd2eb44a91e0ee99135130f0e99ccf382dbd03a",
+      "windows": [
+        [
+          20,
+          32,
+          34,
+          41
+        ],
+        [
+          24,
+          49,
+          32,
+          57
+        ],
+        [
+          52,
+          51,
+          64,
+          59
+        ],
+        [
+          80,
+          43,
+          92,
+          51
+        ],
+        [
+          97,
+          41,
+          101,
+          51
+        ],
+        [
+          77,
+          27,
+          82,
+          35
+        ],
+        [
+          34,
+          84,
+          39,
+          90
+        ],
+        [
+          56,
+          82,
+          59,
+          87
+        ],
+        [
+          66,
+          79,
+          73,
+          85
+        ],
+        [
+          87,
+          73,
+          95,
+          79
+        ]
+      ],
+      "roof": [
+        [
+          35,
+          17,
+          52,
+          23
+        ],
+        [
+          54,
+          12,
+          70,
+          19
+        ],
+        [
+          73,
+          9,
+          89,
+          17
+        ],
+        [
+          47,
+          25,
+          63,
+          32
+        ],
+        [
+          63,
+          21,
+          78,
+          27
+        ],
+        [
+          74,
+          36,
+          92,
+          42
+        ],
+        [
+          41,
+          35,
+          58,
+          42
+        ]
+      ],
+      "awning": []
+    },
+    {
+      "key": "housePilot0",
+      "file": "housePilot0_180x178.png",
+      "world_anchor": [
+        1352,
+        1210
+      ],
+      "render": [
+        180,
+        178
+      ],
+      "candidate_flag": "art_manual_v27",
+      "baseline": "v26_manual/housePilot0_180x178.png",
+      "metrics": {
+        "size": [
+          90,
+          89
+        ],
+        "alpha_equal": true,
+        "bbox_equal": true,
+        "opaque": 5903,
+        "changed": 178,
+        "changed_bbox": [
+          18,
+          10,
+          82,
+          65
+        ],
+        "changed_percent": 3.02
+      },
+      "SHA256": "e30adfdfeae1a5812b7d163cbba713ce5882fc30e1d19c81d53a1d9cdd54c401",
+      "baseline_sha256": "d1019d496bab6f6694898ea327a1ac36bb4c0940d662e71fb393a683cfaa4289",
+      "windows": [
+        [
+          18,
+          36,
+          29,
+          44
+        ],
+        [
+          20,
+          55,
+          27,
+          64
+        ],
+        [
+          42,
+          55,
+          48,
+          64
+        ],
+        [
+          74,
+          54,
+          80,
+          60
+        ],
+        [
+          59,
+          31,
+          66,
+          37
+        ]
+      ],
+      "roof": [
+        [
+          33,
+          13,
+          49,
+          19
+        ],
+        [
+          48,
+          9,
+          65,
+          15
+        ],
+        [
+          65,
+          7,
+          77,
+          13
+        ],
+        [
+          21,
+          23,
+          35,
+          30
+        ],
+        [
+          32,
+          22,
+          48,
+          30
+        ],
+        [
+          42,
+          38,
+          53,
+          43
+        ],
+        [
+          71,
+          25,
+          81,
+          32
+        ]
+      ],
+      "awning": [
+        [
+          58,
+          41,
+          83,
+          53
+        ]
+      ]
+    },
+    {
+      "key": "housePilot2",
+      "file": "housePilot2_190x190.png",
+      "world_anchor": [
+        541,
+        766
+      ],
+      "render": [
+        190,
+        190
+      ],
+      "candidate_flag": "art_manual_v27",
+      "baseline": "v26_manual/housePilot2_190x190.png",
+      "metrics": {
+        "size": [
+          95,
+          95
+        ],
+        "alpha_equal": true,
+        "bbox_equal": true,
+        "opaque": 6715,
+        "changed": 258,
+        "changed_bbox": [
+          18,
+          5,
+          89,
+          75
+        ],
+        "changed_percent": 3.84
+      },
+      "SHA256": "5e7896a1d6e421ea7b6ac8219e49fbbab5539f6c86f40bac582105ad6f18fd94",
+      "baseline_sha256": "c870636c7736ac930d59848d434b8398dd84473fb00e4e9205a44c76ef73fa73",
+      "windows": [
+        [
+          17,
+          28,
+          29,
+          38
+        ],
+        [
+          19,
+          42,
+          29,
+          49
+        ],
+        [
+          45,
+          47,
+          52,
+          55
+        ],
+        [
+          66,
+          42,
+          77,
+          49
+        ],
+        [
+          81,
+          38,
+          89,
+          46
+        ],
+        [
+          64,
+          23,
+          70,
+          30
+        ],
+        [
+          49,
+          68,
+          52,
+          74
+        ],
+        [
+          59,
+          66,
+          64,
+          72
+        ],
+        [
+          75,
+          61,
+          80,
+          67
+        ]
+      ],
+      "roof": [
+        [
+          39,
+          14,
+          54,
+          21
+        ],
+        [
+          54,
+          8,
+          70,
+          15
+        ],
+        [
+          70,
+          5,
+          80,
+          12
+        ],
+        [
+          26,
+          20,
+          39,
+          27
+        ],
+        [
+          35,
+          28,
+          49,
+          32
+        ],
+        [
+          51,
+          29,
+          64,
+          35
+        ],
+        [
+          74,
+          25,
+          88,
+          31
+        ]
+      ],
+      "awning": []
+    },
+    {
+      "key": "roadMarket0",
+      "file": "roadMarket0_150x98.png",
+      "world_anchor": [
+        1390,
+        1010
+      ],
+      "render": [
+        150,
+        98
+      ],
+      "metrics": {
+        "size": [
+          75,
+          49
+        ],
+        "alpha_equal": true,
+        "bbox_equal": true,
+        "opaque": 3074,
+        "changed": 9,
+        "changed_bbox": [
+          10,
+          5,
+          68,
+          8
+        ],
+        "changed_percent": 0.29
+      },
+      "SHA256": "39744973dead03fca7187775b2320e785121d96367c28bc5669fd9c9f1c05f5e",
+      "baseline_sha256": "e567646093ac4b19ccd6c3eeb81c4addbf1ca8ba36c6709a762880260c3ea631"
+    },
+    {
+      "key": "roadMarket0fade",
+      "file": "roadMarket0fade_150x98.png",
+      "world_anchor": [
+        1390,
+        1010
+      ],
+      "render": [
+        150,
+        98
+      ],
+      "metrics": {
+        "size": [
+          75,
+          49
+        ],
+        "alpha_equal": true,
+        "bbox_equal": true,
+        "opaque": 3074,
+        "changed": 9,
+        "changed_bbox": [
+          10,
+          5,
+          68,
+          8
+        ],
+        "changed_percent": 0.29
+      },
+      "SHA256": "417e8b23af4ab1680f97450634888ded7e11fa2a441de1fd1362d11cda178198"
+    },
+    {
+      "key": "tree4",
+      "file": "tree4_40x66.png",
+      "world_anchors": [
+        [
+          721,
+          840
+        ],
+        [
+          963,
+          840
+        ],
+        [
+          1226,
+          979
+        ],
+        [
+          1470,
+          979
+        ],
+        [
+          1607,
+          840
+        ]
+      ],
+      "render": [
+        40,
+        66
+      ],
+      "metrics": {
+        "size": [
+          20,
+          33
+        ],
+        "alpha_equal": true,
+        "bbox_equal": true,
+        "opaque": 381,
+        "changed": 11,
+        "changed_bbox": [
+          13,
+          12,
+          19,
+          17
+        ],
+        "changed_percent": 2.89
+      },
+      "SHA256": "25b701b7f512c967aee26746c3db263acd95290dbf06c1da6028951410b6003a",
+      "baseline": "actual V26 Painter.baked(tree4,40,66,pilot=true,legacy=true)"
+    }
+  ]
+}

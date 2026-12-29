@@ -1,0 +1,50 @@
+[
+  {
+    "stage": 0,
+    "old": "vaultHall1_0_1280x704_raw.png",
+    "new": "v25VaultHall1_0.png",
+    "source_sha256": "b8bf6ad5a9b2aba906eccb881ffca9d61bf95555bfe1a3cbe00ee9323bf8faa3",
+    "output_sha256": "e1c52cf4c1fcc665078800bf8ea20ee71ba0206b1b68cc074db30a3185705dc7",
+    "changed": 13948,
+    "pixels": 225280,
+    "colors_before": 16,
+    "colors_after": 22,
+    "alpha_identical": true,
+    "dimensions": [
+      640,
+      352
+    ]
+  },
+  {
+    "stage": 1,
+    "old": "vaultHall1_1_1280x704_raw.png",
+    "new": "v25VaultHall1_1.png",
+    "source_sha256": "085eae6e8ed166926c07e5956ad75c741507eb86a8291d220e17888d14a8a77d",
+    "output_sha256": "2f0df3e0f0aa8adacc09dcbb939d47a4d9654df483a0c0c5c99b06badccc5359",
+    "changed": 13635,
+    "pixels": 225280,
+    "colors_before": 15,
+    "colors_after": 21,
+    "alpha_identical": true,
+    "dimensions": [
+      640,
+      352
+    ]
+  },
+  {
+    "stage": 2,
+    "old": "vaultHall1_2_1280x704_raw.png",
+    "new": "v25VaultHall1_2.png",
+    "source_sha256": "77f9bcca8c9061eff381fa9035b11756bdd5efdbe95195d1ce168fed0ddae6cc",
+    "output_sha256": "0a2849955460ee079a6be7e20ca9522394c63d90b0c8ecd840759a184fb25eed",
+    "changed": 42306,
+    "pixels": 225280,
+    "colors_before": 17,
+    "colors_after": 22,
+    "alpha_identical": true,
+    "dimensions": [
+      640,
+      352
+    ]
+  }
+]

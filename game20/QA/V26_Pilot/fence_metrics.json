@@ -1,0 +1,13 @@
+{
+  "size": [
+    33,
+    16
+  ],
+  "alpha_exact": true,
+  "opaque_count": 388,
+  "changed_pixels": 349,
+  "base_rgba_sha256": "74fa52ac2a9af6c41040f3e9d04d0963cba0195400bcfc090123ee14401b0df3",
+  "candidate_rgba_sha256": "90356f91084fb8fe5a631d5d83af269477845a6af4328a30501b2c1ed5348c7e",
+  "base_file_sha256": "0ee26b500c2db29f815a9ff06f4997e7bc046e973f03660207f3a86e825c18bb",
+  "candidate_file_sha256": "74ec70c87685d6890fae695076f3e8e3807282663a56f8c188af2beadae71ebd"
+}

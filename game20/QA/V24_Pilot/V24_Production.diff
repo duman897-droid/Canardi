@@ -1,0 +1,133 @@
+--- V23/game20/Frontier.gd
++++ V24/game20/Frontier.gd
+@@ -41,6 +41,7 @@
+ var trail_time=0.0
+ var map_biome=-1
+ const PILOT_TILES=[202,203,204,205,206,226,227,228,229,230]
++const V24_TERRAIN_TILES=[203,204,205,206,227,228,229,230]
+ const V23_TERRAIN_TILES=[202,203,204,205,206,226,227,228,229,230]
+ const PILOT_VILLAGE=Rect2(285,465,1405,835)
+ const PILOT_FOREST=Rect2(2050,400,2900,1500)
+@@ -104,6 +105,7 @@
+     ground_count+=1
+ 
+ func pilot_terrain_key(n):
++ if art_pipeline_v23 and art_manual_v24 and n in V24_TERRAIN_TILES:return "landv24"+str(n)
+  if art_pipeline_v23 and n in V23_TERRAIN_TILES:return "landv23"+str(n)
+  return "landpilot"+str(n) if n in PILOT_TILES else "land"+str(n)
+ 
+@@ -595,14 +597,16 @@
+ 
+ var tile_center=Vector2i(-100,-100)
+ var tile_art_v23=false
++var tile_art_v24=false
+ func keep_tiles():
+  var c=Vector2i(((player+Vector2(12000,9600))/1200).floor())
+- if c==tile_center and tile_art_v23==art_pipeline_v23:return
++ if c==tile_center and tile_art_v23==art_pipeline_v23 and tile_art_v24==art_manual_v24:return
+  tile_center=c
+  tile_art_v23=art_pipeline_v23
++ tile_art_v24=art_manual_v24
+  for key in cache.keys():
+   if not key.begins_with("land"):continue
+-  var n=int(key.substr(7 if key.begins_with("landv23") else (9 if key.begins_with("landpilot") else 4)))
++  var n=int(key.substr(7 if (key.begins_with("landv23") or key.begins_with("landv24")) else (9 if key.begins_with("landpilot") else 4)))
+   if abs(n%24-c.x)>1 or abs(int(n/24)-c.y)>1 or (n in V23_TERRAIN_TILES and key!=pilot_terrain_key(n)):
+    cache.erase(key)
+    if land_keys.has(key):
+--- V23/game20/Painter.gd
++++ V24/game20/Painter.gd
+@@ -82,6 +82,7 @@
+ var in_world=false
+ var pixel_art={}
+ var art_pipeline_v23=true
++var art_manual_v24=true
+ var _art_pilot=preload("res://ArtPilot.gd").new()
+ 
+ # Subclass supplies the world-anchor scope. Default Painter never alters assets.
+@@ -134,11 +135,17 @@
+ 
+ func baked(k,a,w,h,pilot=false,legacy_baked=true):
+  # The old key stays exact for OFF; candidate keys cannot contaminate old/other regions.
+- var key=str(k)+"@"+str(w)+"x"+str(h)+("@v23" if pilot else "")+("@raw" if pilot and not legacy_baked else "")
++ var manual_inn=pilot and art_manual_v24 and k in ["house2","house2fade"] and w==220 and h==220
++ var key=str(k)+"@"+str(w)+"x"+str(h)+("@v23" if pilot else "")+("@raw" if pilot and not legacy_baked else "")+("@v24" if manual_inn else "")
+  if pixel_art.has(key):return pixel_art[key]
+  if pilot:
+   var prepared=_art_pilot.prebaked(k,a,w,h,legacy_baked)
+   if prepared!=null:
++   if manual_inn and k=="house2":
++    var manual=manual_inn_texture(prepared)
++    if manual!=null:
++     pixel_art[key]=manual
++     return manual
+    pixel_art[key]=prepared
+    return prepared
+  var im=a.get_image().duplicate()
+@@ -168,9 +175,36 @@
+    if pilot:bytes[j+channel]=clampi(roundi(v),0,255)
+    else:bytes[j+channel]=clampi(roundi((v-100)*1.13+100)/8*8,0,255)
+  if pilot:bytes=_art_pilot.remap(bytes,w/GRID,h/GRID,k,h>70)
++ # Fade retains the exact V23 alpha mask. Only the native RGB artwork changes.
++ if manual_inn and k=="house2fade":
++  var base=_art_pilot.prebaked("house2",tex("house2"),220,220,true)
++  if base!=null:
++   var manual=manual_inn_texture(base)
++   if manual!=null:
++    var rgb=manual.get_image().get_data()
++    for j in range(0,bytes.size(),4):
++     if bytes[j+3]>0 and rgb[j+3]>0:
++      bytes[j]=rgb[j];bytes[j+1]=rgb[j+1];bytes[j+2]=rgb[j+2]
+  var texture=ImageTexture.create_from_image(Image.create_from_data(w/GRID,h/GRID,false,Image.FORMAT_RGBA8,bytes))
+  pixel_art[key]=texture
+  return texture
++
++# A single native-pixel adaptation of the locally approved inn. V23 source
++# alpha is a hard guard; if either texture differs, keep the known baseline.
++func manual_inn_texture(base:Texture2D):
++ var key="v24_inn_manual_verified"
++ if cache.has(key):return cache[key]
++ var path="res://art/v24_manual/house2_220x220.png"
++ if not ResourceLoader.exists(path):return null
++ var candidate=load(path)
++ if candidate==null or candidate.get_size()!=base.get_size():return null
++ var before=base.get_image().get_data()
++ var after=candidate.get_image().get_data()
++ if before.size()!=after.size():return null
++ for j in range(3,before.size(),4):
++  if before[j]!=after[j]:return null
++ cache[key]=candidate
++ return candidate
+ 
+ func solid_art(k):
+  return k.begins_with("house") or k.begins_with("crown") or k.begins_with("fort") or k.begins_with("war") or k.begins_with("tree") or k.begins_with("old") or k.begins_with("hero") or k.begins_with("mob") or k.begins_with("beast") or k.begins_with("life") or k.begins_with("flora") or k.begins_with("tuft") or k.begins_with("pet") or k=="rail" or (k.length()>1 and k[0] in ["w","a","i"] and k.substr(1).is_valid_int())
+@@ -189,6 +223,7 @@
+ 
+ func prepare():
+  art_pipeline_v23=not OS.get_cmdline_user_args().has("--art-v23-off") and not OS.get_cmdline_args().has("--art-v23-off")
++ art_manual_v24=art_pipeline_v23 and not OS.get_cmdline_user_args().has("--art-v24-off") and not OS.get_cmdline_args().has("--art-v24-off")
+  camera=$Camera2D
+  var advances=[6,7,10,13,12,18,15,6,8,8,11,12,7,7,7,9,12,12,12,12,12,12,12,12,12,12,7,7,12,12,12,10,18,14,14,13,15,12,11,15,15,8,7,13,12,18,16,16,13,16,13,11,12,15,13,19,14,13,12,7,9,7,12,9,8,12,13,11,13,12,8,13,13,7,7,13,7,19,13,13,13,13,10,10,9,13,12,17,12,12,10,9,11,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,6,7,12,12,12,12,11,10,12,16,8,13,12,1,16,10,9,12,8,8,8,13,13,7,5,8,8,13,16,17,17,10,14,14,14,14,14,14,19,13,12,12,12,12,8,8,8,8,15,16,16,16,16,16,16,12,16,15,15,15,15,13,13,14,12,12,12,12,12,12,18,11,12,12,12,12,7,7,7,7,13,13,13,13,13,13,13,12,13,13,13,13,11,13,7,13,10,13,13,15,8,16,11,15,8,8,17,17,17,17,17,12,10,12,5]
+  for tone in 4:
+--- V23/game20/export_presets.cfg
++++ V24/game20/export_presets.cfg
+@@ -6,7 +6,7 @@
+ export_filter="all_resources"
+ include_filter=""
+ exclude_filter="QA/*,README.md"
+-export_path="../Canardi_V23_Pilot_Android.apk"
++export_path="../Canardi_V24_Pilot_Android.apk"
+ 
+ [preset.0.options]
+ custom_template/debug=""
+@@ -16,8 +16,8 @@
+ architectures/arm64-v8a=true
+ architectures/x86=false
+ architectures/x86_64=false
+-version/code=29
+-version/name="0.23.0-pilot"
++version/code=30
++version/name="0.24.0-pilot"
+ package/unique_name="com.muhammed.canardi"
+ package/name="Canardı"
+ package/signed=true

@@ -1,0 +1,124 @@
+{
+  "change_native": 3421,
+  "outside_scope": 0,
+  "outside_strict_interior": 0,
+  "forest_exemplar_changed": 0,
+  "source_rgb_shape": [
+    1200,
+    3000,
+    3
+  ],
+  "max_changed_saturation": 0.4678362573099415,
+  "tiles": {
+    "202": 1027,
+    "203": 2167,
+    "227": 227
+  },
+  "samples": {
+    "water": {
+      "pixels_changed": 1962,
+      "before": {
+        "colors": 5,
+        "horiz_change_pct": 13.069301510838624,
+        "mean_saturation": 0.45283541442427705,
+        "mean_luma": 124.23646430788331
+      },
+      "after": {
+        "colors": 5,
+        "horiz_change_pct": 15.973286621414495,
+        "mean_saturation": 0.45130709249410483,
+        "mean_luma": 125.08976496370063
+      }
+    },
+    "shore": {
+      "pixels_changed": 485,
+      "before": {
+        "colors": 4,
+        "horiz_change_pct": 21.397039729940275,
+        "mean_saturation": 0.4344707858792494,
+        "mean_luma": 144.9606058950086
+      },
+      "after": {
+        "colors": 4,
+        "horiz_change_pct": 29.70656972215009,
+        "mean_saturation": 0.4223399033042405,
+        "mean_luma": 148.80633063683302
+      }
+    },
+    "stone_gravel_edge": {
+      "pixels_changed": 916,
+      "before": {
+        "colors": 5,
+        "horiz_change_pct": 22.87588728758873,
+        "mean_saturation": 0.3431366854873009,
+        "mean_luma": 126.52128025896222
+      },
+      "after": {
+        "colors": 9,
+        "horiz_change_pct": 29.898902989890296,
+        "mean_saturation": 0.3272695530173446,
+        "mean_luma": 125.18917418108029
+      }
+    },
+    "earth_rim": {
+      "pixels_changed": 384,
+      "before": {
+        "colors": 5,
+        "horiz_change_pct": 11.094205654875111,
+        "mean_saturation": 0.35246153101678895,
+        "mean_luma": 121.88477855647383
+      },
+      "after": {
+        "colors": 9,
+        "horiz_change_pct": 15.417776087232154,
+        "mean_saturation": 0.34842995083129547,
+        "mean_luma": 122.12278452892562
+      }
+    },
+    "grass_rim": {
+      "pixels_changed": 272,
+      "before": {
+        "colors": 5,
+        "horiz_change_pct": 13.188775510204081,
+        "mean_saturation": 0.40826216052285913,
+        "mean_luma": 132.96680104992743
+      },
+      "after": {
+        "colors": 5,
+        "horiz_change_pct": 16.517857142857142,
+        "mean_saturation": 0.40794629859420506,
+        "mean_luma": 132.44416687143976
+      }
+    }
+  },
+  "river_seam_before": {
+    "pairs": 101,
+    "nonzero": 2,
+    "mean_abs_rgb": 2.01980198019802
+  },
+  "frozen_forest_x_before": {
+    "pairs": 33,
+    "mean_abs_rgb_sum": 15.121212121212121,
+    "identical": 28
+  },
+  "frozen_forest_y_before": {
+    "pairs": 435,
+    "mean_abs_rgb_sum": 23.94712643678161,
+    "identical": 316
+  },
+  "river_seam_after": {
+    "pairs": 101,
+    "nonzero": 2,
+    "mean_abs_rgb": 2.01980198019802
+  },
+  "frozen_forest_x_after": {
+    "pairs": 33,
+    "mean_abs_rgb_sum": 15.121212121212121,
+    "identical": 28
+  },
+  "frozen_forest_y_after": {
+    "pairs": 435,
+    "mean_abs_rgb_sum": 23.94712643678161,
+    "identical": 316
+  }
+}

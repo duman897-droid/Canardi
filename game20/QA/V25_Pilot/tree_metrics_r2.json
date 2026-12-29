@@ -1,0 +1,28 @@
+[
+  {
+    "key": "crown0",
+    "changed": 3458,
+    "visible": 41465,
+    "changed_pct": 8.339563487278427,
+    "dimensions": [
+      247,
+      250
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": true,
+    "sha256": "0579defa9a76392179bb42de45822cbb47cf910795298e171110c755da6877a7"
+  },
+  {
+    "key": "crownPilot0",
+    "changed": 4284,
+    "visible": 41465,
+    "changed_pct": 10.33160496804534,
+    "dimensions": [
+      247,
+      250
+    ],
+    "alpha_exact": true,
+    "cover_class_exact": true,
+    "sha256": "d42c16622a1b054207da42590a0cfdbadf240ab3396fb7566f6f1bfb8790c011"
+  }
+]

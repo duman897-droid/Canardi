@@ -1,0 +1,34 @@
+# V27 Kök Labirenti — boss scale and warning pilot
+Baseline V26 exact read-only checkout canardi_v26_pilot/integrated/game20. This work contains only boss candidate diffs, six authored original warning PNGs and new isolated software-renderer QA. No production baseline edits. Parent owns integration/whole project regression. No APK, no physical Honor 200 Pro test.
+
+## Pre-edit code diagnosis
+- World.gd:735 root_keeper predicate is vault==1 + room_stage==2 + original elite vault 1. root_sprite at 741 resolves canonical 20 keys, unchanged. root_warning_range:751 projects existing 240×2.4 projectiles and clips via projectile_barrier, unchanged. root_warning at 758 adds old rootWarning PNG for radial or thorn lanes with actual e.aim/angle/distance. Existing warning drawn before world actors.
+- World.gd:842 c_actor_height used as visual scale, shadows and labels only; enemy_visual:1093 selects V26 original pose texture; h82/w112 fixed. World.gd:1253 renders native keeper and hit/fall helper, labels and HP. WorldCombat.gd:81 damage-number metadata and :652 layout reserve visual height only; :419 hit particles render location only.
+- WorldCombat.gd:247-281 actual warn duration .84 seconds, radii 68/83, alternation, locked aim and true 5/8 attack shot count; all unchanged. No collision/rewards/saves/rng/AI changes.
+- WorldHUD.gd:202 existing 360×52 room header. In V26 actual render central top name label y88, larger sprite would shift to y68 and overlap top header. Distant fan marks under right touch controls, existing V26 decorative plate opacity already reduces during warnings. Input targets must stay fixed.
+
+## Candidate
+- art_manual_v27 controls all new drawing. Parent flag chains from V26 unless exact --art-v27-off. The six source PNGs are native 68 or 83 square with three visually distinct phases. Bright crimson boundary with dark contrast rim, chevron markers and restrained progressively advancing cracks. Every non-transparent source pixel within exact mathematical disk (all six outputs 0 out-of-radius native pixels). Draw centered at same e.aim by existing anchor and exact radius×2 world size. Existing release burst untouched.
+- Existing V26 keeper native 56×41 art is rendered at 140×102 (+25% width, +24.39% height) through the existing 2×2 nearest-pixel rendering route. Foot anchor, 20 source poses, sprite ID, flip, collider, actual e.h=81 and physical position remain unchanged. Shadow and labels follow presentation size, and hit feedback/number anchors align. No bigger collision or reach. Original source image files untouched.
+- The larger boss's name and HP label normally track above; only when near top HUD, the pair moves beside its silhouette, avoiding header and status panel. Temporary Turkish caption in *same existing room header* during actual windup (3/3 • Kök çemberi: uzaklaş or 3/3 • Diken yayı: yana kaç), old caption at rest and all other rooms. No touch reposition, size or opacity change by V27.
+- Thorn fan near points use slightly larger dark border, bright red-orange arrow-beat marks; far marks remain subtle. Actual angle/ray/distance unchanged, marker centers respect conservative edge inset for thicker dark pixel rim. No new real projectile and no override of reduced FX behavior.
+
+## Integration
+V27_boss.patch applies to World.gd, WorldCombat.gd, WorldHUD.gd; merge hunks (don't copy whole files over concurrent edits). Copy 6 files from art/ to game's art/. Add root-owned art_manual_v27 to Painter.gd, chained from V26 with --art-v27-off. No other files mandatory. Original V25 hall/bronze seal and V26 keeper preserved. v27_boss_probe.gd is QA only; exclude from exported production.
+
+## Actual engine evidence
+All tests run on isolated headless Godot 4.8 software draw (unique XDG data/cache/config), 1152×648 and 1440×648, ON and OFF. Twelve zero-exit runs, no SCRIPT ERROR or FAIL:
+- Original V21 keeper focus: 34/34 each, 4 runs = 136.
+- Original V22D root warning fan probe: 54/54 each, 4 runs = 216.
+- New radial boss control probe: OFF 26/26 per ratio; ON 28/28 per ratio = 108. Total 460 passing assertions across the actual 12 runs.
+- Both ratios all 12 existing keeper OFF PNGs and all 12 existing fan OFF PNGs were RGBA exact vs previously captured V26 keeper and root warning artifact (source evidence under V26 proof, 24/24 exact).
+- New radial actual gameplay JSON OFF and ON exact: normal/rage attack radii68/83, locked e.aim(9010,-976), fixed e.p(9010,-1034), boss max1341 and state unchanged, player HP295→236 both actual attack releases, 0 projectiles, exact wallet/xp/pillars/joystick/button geometry. Fan actual emitted velocity angles and clipping ROOT_WARNING_CONTRACT records exact under both aspect comparisons. Existing test validates true five/eight shot counts, projectile speeds and angle, real attack + damage.
+- Real images: proof/boss_on_no/frames and proof/boss_on_yes/frames have early/middle/late/reduced/release normal and rage samples plus initial idle; existing keeper/fan folders contain earlier existing fixture outcomes. Source warning sheet radial_warning_frames_native_2x.png is *not* engine proof. Actual A/B posters Canardi_V27_AB_* are straight real frame pair comparisons, no composited gameplay visuals.
+- The rage radial probe is a sequential branch fixture, so one prior normal-damage number can persist briefly into rage warning (existing game presentation). This is not a claim of additional rage damage. All normal/rage recorded outcomes unchanged.
+- The enlarged keeper and side tag are clear at initial spawn; fan's distant far markers still partly beneath skill controls but the new fixed header cue unambiguously tells player attack type, near marks clearer against masonry. No claim of fully eliminating all obscured pixels. V26 OFF pixel exact and other regions not edited by this worker. Device FPS not measured.
+
+## ENV13 scope
+1 geometry N/A (existing fixed room), 2 erosion N/A (indoor), 3 foliage N/A (unchanged authored actor), 4 material DEFERRED for wider scenes (existing material preserved), 5 surface detail PASS scoped visual cracks only from actual frames (no new terrain change), 6 golden hour N/A (indoor), 7 GI N/A (unchanged), 8 AO unchanged old contact shadow scaled only (actual initial render PASS scoped), 9 SSS N/A (no claim), 10 Fresnel N/A, 11 volumetric N/A (no glow fog), 12 wind N/A (not outdoor; existing pose count), 13 depth/visibility PASS scoped actual boss scale + warning + adaptive tag. Parent must complete combined ENV13 acceptance in all pilot areas.
+
+Limit: source-only PNG pixels within radius; established projection snaps origin to 2-pixel grid, actual cue follows same anchor as V26. True damage circle and projectile trajectory are not modified. Physical device frame rates, full project/other-city regression, player visual preference remain open.
+

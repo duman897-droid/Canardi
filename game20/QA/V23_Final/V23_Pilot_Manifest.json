@@ -1,0 +1,41 @@
+{
+  "baseline_sha256": "81ab8098f62c78c4cdf81aafdc088eafbe1cebabfaeb4155eb8f35eb3026d7f5",
+  "unchanged_original_count": 3919,
+  "original_png_unchanged": 1276,
+  "modified_existing": {
+    "game20/Frontier.gd": "39133cfa93c052f2e8fa69b97341f6ae24a287a35ca5a7859e1a31791a0f60df",
+    "game20/InnRoom.gd": "ced15017e30840e80c5f18db0a11837efd1832e7b25f2c4d37b046bf720522a0",
+    "game20/Land.gd": "09d51639e9474b80d0c1ac5241c1e183272e71c2fd3ee1b4dd583003dce5ac1b",
+    "game20/Painter.gd": "5236c612de9c6867791b7100338e3211a48e15915de37dc27134e254e261d49a",
+    "game20/World.gd": "1eccc8c546ef7fc5d152d0b758caf79a1923c7cce87dcc2f4032c0190ab80fb6",
+    "game20/WorldCombat.gd": "dee1ee26f1a892ff218c5be05b6db8f2c31497c15af89fb274e5e684ff0c94ab",
+    "game20/WorldHUD.gd": "18c5885c5bf78a371f72f8669975bbe04598c52abb420b1e9e2d53bb7b9a791b",
+    "game20/export_presets.cfg": "a4767f1505c2e018eb2e969d040adc68c855cc5f554361c5bd12be6d25b2dcc3"
+  },
+  "new_runtime_code": {
+    "game20/ArtPilot.gd": "a6857663642a1ea81ba9625cffbcba91ac8b968e170e1b1167e9c39c7e1afa7d"
+  },
+  "new_png": {
+    "game20/art/innSignV23.png": "ddc9293c5d6916de66fc88d88d8c787950b1ad5d168fcbb4fdc458601be94b64",
+    "game20/art/landv23202.png": "2b323111c2da83e5b7c6ea828730ebfe13d7bf82bcf8d4f83eb33d994b02405f",
+    "game20/art/landv23203.png": "9a37b28a628f7c967faac7ffd6e5c6efd5e13ae3e20f5c1a5911c09bf5e578c7",
+    "game20/art/landv23204.png": "4dbf6a403f5cca51543e0eb78924c903c9de152f959611a357182f6d086f3bf2",
+    "game20/art/landv23205.png": "8033e0214eb5487782f5cf9b1d6423d47183405c2da0c0c970a1d8444aa2ba22",
+    "game20/art/landv23206.png": "f6bdd24691049b5cb055ffa1ade08c3b02f81bac4a205a24c0c797752a118dc0",
+    "game20/art/landv23226.png": "a64d057c341c4ffd5d03a2c78917869666742330b4540b152e3e9e30e31547a7",
+    "game20/art/landv23227.png": "2b55aac74d22297ce1d9bef42fcce18ffd523b0a42c9866dddcb85d59def1c0e",
+    "game20/art/landv23228.png": "686563678ea1c5f54c81d90061e3e80f2930fc701956a67f2390a353a95b793a",
+    "game20/art/landv23229.png": "4a7194ccf0365ee85cb18f79131a2e390e306989491d9b1cc87724a1da38a7ca",
+    "game20/art/landv23230.png": "d86359705a978e9dccb19f048cd4d7470e58141f2e51f76e6c0209347bd59ca1",
+    "game20/art/v23_palette_r2b/house0_204x202.png": "b4fe27adc2a106eb839b8473e88590a092384cd7f61461c89623fc1188ca5ef9",
+    "game20/art/v23_palette_r2b/house1_212x206.png": "602661d55c782287121b431942d03a163f0e42f85a83a7202fd4649531e2a079",
+    "game20/art/v23_palette_r2b/house2_220x220.png": "2940e235e57d6089fe9ca17646fc3265f22a0a8b5a3715f71064542540900b77",
+    "game20/art/v23_palette_r2b/house3_268x120.png": "7c0899abf7fc8d419871b26053654329eedc554e073e9ba917b9e3465c905243",
+    "game20/art/v23_palette_r2b/housePilot0_180x178.png": "e1bbb7eaf947e7342a28b038bac2e7efb56f13d568ed45c3d478f5c737c0bdc8",
+    "game20/art/v23_palette_r2b/housePilot2_190x190.png": "69574f036f9eb522aac382cdf6527ab269c8429dd53395ab0327a978f3d068b5",
+    "game20/art/v23_palette_r2b/innFloor_1000x540_raw.png": "2c1c9818bbae882095ebbaa3a701c87a0a1f18a0e53ef5e6b8f1d63a943f3a55",
+    "game20/art/v23_palette_r2c_hall/vaultHall1_0_1280x704_raw.png": "b8bf6ad5a9b2aba906eccb881ffca9d61bf95555bfe1a3cbe00ee9323bf8faa3",
+    "game20/art/v23_palette_r2c_hall/vaultHall1_1_1280x704_raw.png": "085eae6e8ed166926c07e5956ad75c741507eb86a8291d220e17888d14a8a77d",
+    "game20/art/v23_palette_r2c_hall/vaultHall1_2_1280x704_raw.png": "77f9bcca8c9061eff381fa9035b11756bdd5efdbe95195d1ce168fed0ddae6cc"
+  }
+}

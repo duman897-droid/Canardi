@@ -1,0 +1,38 @@
+--- a/Land.gd
++++ b/Land.gd
+@@ -79,11 +79,21 @@
+   if mixed!=null:
+    cache[k+"cover"+str(f)]=ImageTexture.create_from_image(mixed)
+   cache[k+"_"+str(f)]=ImageTexture.create_from_image(res)
+-  var faded=res.duplicate()
+-  faded.adjust_bcs(1,1,0.8)
+-  var bytes=faded.get_data()
+-  for idx in range(3,bytes.size(),4):bytes[idx]=int(bytes[idx]*0.34)
+-  cache[k+"fade"+str(f)]=ImageTexture.create_from_image(Image.create_from_data(w+24,h,false,Image.FORMAT_RGBA8,bytes))
++  # Pilot crowns use normal or partial canopy cover; full fades are only needed
++  # if a future placement (or QA fixture) takes one outside the pilot.
++  if not k.begins_with("crownPilot"):cache[k+"fade"+str(f)]=wind_fade_texture(res)
++
++func wind_fade_texture(res:Image):
++ var faded=res.duplicate()
++ faded.adjust_bcs(1,1,0.8)
++ var bytes=faded.get_data()
++ for idx in range(3,bytes.size(),4):bytes[idx]=int(bytes[idx]*0.34)
++ return ImageTexture.create_from_image(Image.create_from_data(res.get_width(),res.get_height(),false,Image.FORMAT_RGBA8,bytes))
++
++func wind_fade_key(k,gust):
++ var key=k+"fade"+str(gust)
++ if not cache.has(key):cache[key]=wind_fade_texture(tex(k+"_"+str(gust)).get_image())
++ return key
+ 
+ func landscape():
+  rng.seed=7235
+@@ -185,7 +195,7 @@
+       break
+    put(k+("cover" if hides else "_")+str(gust),p,h)
+   elif (player.y<p.y and player.y>p.y-h and abs(player.x-p.x)<h*0.37) or pilot_canopy_enemy_hidden(p,h):
+-   put(k+"fade"+str(gust),p,h)
++   put(wind_fade_key(k,gust),p,h)
+   else:put(k+"_"+str(gust),p,h)
+  else:
+   if (k.begins_with("city") or k.begins_with("oathStone")) and player.y<p.y and player.y>p.y-h and abs(player.x-p.x)<h*0.48 and not cache.has(k+"fade"):ambient_mask(k,k+"fade",0.30)

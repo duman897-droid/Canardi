@@ -1,0 +1,106 @@
+{
+  "house0_204x202": {
+    "before": {
+      "size": [
+        102,
+        101
+      ],
+      "visible": 7580,
+      "colors": 36,
+      "horizontalChangePct": 75.518,
+      "meanLum255": 96.104,
+      "meanSat": 0.3544
+    },
+    "after": {
+      "size": [
+        102,
+        101
+      ],
+      "visible": 7580,
+      "colors": 36,
+      "horizontalChangePct": 66.03,
+      "meanLum255": 93.419,
+      "meanSat": 0.3512
+    },
+    "exactAlpha": true,
+    "changedVisibleRGB": 2475
+  },
+  "house1_212x206": {
+    "before": {
+      "size": [
+        106,
+        103
+      ],
+      "visible": 7400,
+      "colors": 38,
+      "horizontalChangePct": 69.692,
+      "meanLum255": 88.349,
+      "meanSat": 0.3274
+    },
+    "after": {
+      "size": [
+        106,
+        103
+      ],
+      "visible": 7400,
+      "colors": 38,
+      "horizontalChangePct": 61.013,
+      "meanLum255": 89.21,
+      "meanSat": 0.3319
+    },
+    "exactAlpha": true,
+    "changedVisibleRGB": 2511
+  },
+  "housePilot0_180x178": {
+    "before": {
+      "size": [
+        90,
+        89
+      ],
+      "visible": 5903,
+      "colors": 41,
+      "horizontalChangePct": 79.287,
+      "meanLum255": 93.084,
+      "meanSat": 0.3472
+    },
+    "after": {
+      "size": [
+        90,
+        89
+      ],
+      "visible": 5903,
+      "colors": 41,
+      "horizontalChangePct": 68.282,
+      "meanLum255": 94.116,
+      "meanSat": 0.3338
+    },
+    "exactAlpha": true,
+    "changedVisibleRGB": 1954
+  },
+  "housePilot2_190x190": {
+    "before": {
+      "size": [
+        95,
+        95
+      ],
+      "visible": 6715,
+      "colors": 40,
+      "horizontalChangePct": 74.03,
+      "meanLum255": 101.889,
+      "meanSat": 0.3368
+    },
+    "after": {
+      "size": [
+        95,
+        95
+      ],
+      "visible": 6715,
+      "colors": 40,
+      "horizontalChangePct": 66.439,
+      "meanLum255": 95.268,
+      "meanSat": 0.3307
+    },
+    "exactAlpha": true,
+    "changedVisibleRGB": 2005
+  }
+}

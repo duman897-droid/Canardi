@@ -1,0 +1,236 @@
+[
+  {
+    "key": "heroAttack0_f0",
+    "source": "w0",
+    "hand": [
+      105,
+      53
+    ],
+    "gem": [
+      123,
+      14
+    ],
+    "sha256": "71e06511b1c9ed17605c679024a7539a4e507205fc6e44fd4588e665a7f7ce9d"
+  },
+  {
+    "key": "heroAttack0_f1",
+    "source": "w0",
+    "hand": [
+      105,
+      82
+    ],
+    "gem": [
+      100,
+      124
+    ],
+    "sha256": "653c192a4365f4c8372695e62401f7085fa4e8cdac7300adf6d6b170e3e41d4f"
+  },
+  {
+    "key": "heroAttack0_f2",
+    "source": "w0",
+    "hand": [
+      103,
+      86
+    ],
+    "gem": [
+      130,
+      111
+    ],
+    "sha256": "a6a9bd28c775a88fa8630a8fdec22f06dbfdbf5e04dc3bc4dd11e19c0631a104"
+  },
+  {
+    "key": "heroAttack0_b0",
+    "source": "w4",
+    "hand": [
+      112,
+      55
+    ],
+    "gem": [
+      135,
+      14
+    ],
+    "sha256": "6aeda389135b59c14dd0af2494e0f6dcfd1bfcf80f6c104b078f4f8285463856"
+  },
+  {
+    "key": "heroAttack0_b1",
+    "source": "w4",
+    "hand": [
+      113,
+      42
+    ],
+    "gem": [
+      116,
+      1
+    ],
+    "sha256": "20a230b1525f146e2cb5f44fa7da06d2515e7822370fb0ac649df3097f2e2de4"
+  },
+  {
+    "key": "heroAttack0_b2",
+    "source": "w4",
+    "hand": [
+      113,
+      73
+    ],
+    "gem": [
+      139,
+      41
+    ],
+    "sha256": "8ff17483d29488e320b626c1d7825ad93a1e8a25b966861b189803fd4f9f7a6d"
+  },
+  {
+    "key": "heroAttack1_f0",
+    "source": "hero0",
+    "hand": [
+      101,
+      77
+    ],
+    "gem": [
+      101,
+      99
+    ],
+    "sha256": "a47a48ad5b31a1f2dddee14c1eaa850f91bdddc1e14e60a266b6f9395cd33d04"
+  },
+  {
+    "key": "heroAttack1_f1",
+    "source": "hero0",
+    "hand": [
+      96,
+      77
+    ],
+    "gem": [
+      96,
+      104
+    ],
+    "sha256": "c27d7578d4593f5be86d9c961bbcba8e435e1957a96ea7ce3b23309cba047004"
+  },
+  {
+    "key": "heroAttack1_f2",
+    "source": "hero0",
+    "hand": [
+      102,
+      82
+    ],
+    "gem": [
+      102,
+      105
+    ],
+    "sha256": "1be21e54c51e274ce3649a5c3fe7f6b381c3300073cbdc575ef1358f0ed081ff"
+  },
+  {
+    "key": "heroAttack1_b0",
+    "source": "hero2",
+    "hand": [
+      94,
+      55
+    ],
+    "gem": [
+      94,
+      28
+    ],
+    "sha256": "89036c0b47f5b2f42e0adef1ae0e6bf95d07266fa043f1ce8d841c6c2da4105b"
+  },
+  {
+    "key": "heroAttack1_b1",
+    "source": "hero2",
+    "hand": [
+      98,
+      42
+    ],
+    "gem": [
+      98,
+      15
+    ],
+    "sha256": "4a4ead665e8501520348a3df3eab571453497c2ae1779955a58b6e193a323d3c"
+  },
+  {
+    "key": "heroAttack1_b2",
+    "source": "hero2",
+    "hand": [
+      104,
+      65
+    ],
+    "gem": [
+      104,
+      43
+    ],
+    "sha256": "e72214751f4a9d45333be36cac64da9db6c6fde4c33f776901330e1e500eee37"
+  },
+  {
+    "key": "heroAttack2_f0",
+    "source": "hero8",
+    "hand": [
+      104,
+      60
+    ],
+    "gem": [
+      108,
+      35
+    ],
+    "sha256": "a62d7fb71b48d7c2c13ada91beb28028223290039f4b27e6a917d61162e9105b"
+  },
+  {
+    "key": "heroAttack2_f1",
+    "source": "hero8",
+    "hand": [
+      99,
+      85
+    ],
+    "gem": [
+      104,
+      107
+    ],
+    "sha256": "d835d71769e563047d8a7fc79ce5ce0b7b694e02a7e83d4ebd82da0e057f699f"
+  },
+  {
+    "key": "heroAttack2_f2",
+    "source": "hero8",
+    "hand": [
+      106,
+      74
+    ],
+    "gem": [
+      115,
+      56
+    ],
+    "sha256": "8833c923495856bd7567714ce3973a5e6f8f40e7d9d8caa6cb1932852745ca05"
+  },
+  {
+    "key": "heroAttack2_b0",
+    "source": "hero10",
+    "hand": [
+      110,
+      64
+    ],
+    "gem": [
+      116,
+      25
+    ],
+    "sha256": "b5ff2c885848a7b7ff1098fae31be486e01aeef4be772fe63923e59f435413f3"
+  },
+  {
+    "key": "heroAttack2_b1",
+    "source": "hero10",
+    "hand": [
+      112,
+      47
+    ],
+    "gem": [
+      121,
+      12
+    ],
+    "sha256": "8b2b8598838b690b5b43a8d8f8dfc1f058d0a8d2d10c21147ef283605fc601d4"
+  },
+  {
+    "key": "heroAttack2_b2",
+    "source": "hero10",
+    "hand": [
+      111,
+      67
+    ],
+    "gem": [
+      126,
+      43
+    ],
+    "sha256": "5c5e52a92979903da7f4953f90262ef3a2e6bcb2fa530a3a9dbb954677c89c9c"
+  }
+]

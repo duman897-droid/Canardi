@@ -1,0 +1,13 @@
+# V13 Yetkinlik / oynadıkça gelişim – izole delta
+
+- Üç okulun ayrı sayaçları: Kılıç, Avcı, Ayaz. Her gerçek saldırı başlatma olayına geçici token verilir; ilk geçerli isabette 1 yetkinlik puanı. Bir yaylımın beş oku, çoklu hedef veya gecikmeli saldırının alt vuruşları aynı token ile en çok 1. Boş vuruş, kilitli beceri, doğrudan QA hasarı, geçersiz hedef, oyuncudan >4 seviye düşük düşman, üst sınıra ulaşmış okul puan vermez. Genel TP/seviye/ödül hiçbir şekilde artmaz.
+- Rütbeler 1–5: 0/10/35/75/130 etkin hamle. Kılıç okulunun etkili hasarına rütbe başına +1 (en çok +4); Avcı temel atış aralığı rütbe başına %2 azalır (en çok %8); Ayaz normal donması rütbe başına 0,10 s uzar (en çok 0,40 s); boss/warden 0,45 sn sınırı aynı. Mevcut formüller, düşman verileri ve XP eğrisi başka uzman kapsamındadır.
+- Yol ağacı yeni orta düğüm 2, son birleşim 3, zirve 4, melez bağlantılar ilgili her okul 2. İlk kökler ve ilk dal seçimleri pratikten önce kullanılabilir. Seviye puanı ve eski önkoşullar aynen gereklidir. Kayıtlı kazanılmış düğümler yetkinlik yok diye geri alınmaz; geçmişe sahte puan eklenmez. Puan iadesi, öğrenilen nitelik ve yetkinlikleri kaybetmez.
+- Yol detayında rütbe ve sonraki eşiğe kadar isabetli hamle; başlangıç kesik etiketi sınıf seçilmiş gibi gösterilmez. Kılıç, Avcı, Ayaz etkileri kök açıklamasında. Kısa rütbe bildirimi seviye bildirimiyle yarıştırılmaz.
+
+## Kanıt
+- Godot 4.8 headless, gerçek normal-input eğitim rotası: boş ve kilitli vuruşlar 0; kılıçla yeni av görevinde 10 yetkinlik/11 gerçek isabet, yetkinlik2; boss tamamlandığında toplam 23/24, diğer okul 0, XP220. Ustalık2 eşiğini aştı; üçüncü rütbe hâlâ kilitli. İlk doğal rota sonrası ayrı yetenek açma geçerli.
+- Mevcut sentetik 27 karma dizilim ve yol grafiği fikstürü yüksek yetkinliği açıkça hazırladı; dependency, seviye kapısı ve respec testi geçti. Bu fikstür gerçek oyuncu ilerleme kanıtı değildir.
+- Entegre R13 anlık kopyasında (ikonlar, denge, uzmanlaşma+bu delta) Avcı yeni kayıt/intro/quest/forge/boss: av 15/15; toplam 26 yetkinlik/31 gerçek isabet. Ayaz av 10/10; toplam23/23. Sadece seçilen okul sayaçları değişti. Her iki rota sıfır ölüm, 3 iksir, tam can; bu sırada yeni aggro değişikliği olsa da hâlâ kolay, denge uzmanına iletildi.
+- Entegre anlık kopyada ayrı QA-only kayıt yazımı, gerçek doğal Avcı rotası sonucunda [0,26,0] ve TP220 kaydedildi; ayrı süreçte normal `_ready()` yüklemesinde aynı sayaç, q4, paths[7], üç gerçek beceri görüldü. Test verileri izole XDG. Gerçek kullanıcı kaydına dokunulmadı.
+- Native ekran/telefon/FPS ölçümü değil; yalnız Godot headless gameplay route ve gerçek mantık. Denge uzmanın son boss değişikliğinden sonra entegre yeniden test gereklidir.

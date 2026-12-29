@@ -1,0 +1,47 @@
+off record sets 12 12
+PIXEL off bridge_day changed 0 / 933120
+PIXEL off forest_day changed 0 / 933120
+PIXEL off forest_night changed 0 / 933120
+PIXEL off forest_real_damage changed 0 / 933120
+PIXEL off inn_hurt changed 0 / 933120
+PIXEL off inn_inside changed 0 / 933120
+PIXEL off inn_portrait changed 0 / 933120
+PIXEL off square_attack_full changed 0 / 933120
+PIXEL off square_full changed 0 / 933120
+PIXEL off square_healed changed 0 / 933120
+PIXEL off square_hurt changed 0 / 933120
+PIXEL off square_wide_overlap changed 0 / 933120
+on record sets 12 12
+PIXEL on bridge_day changed 772177 / 933120
+PIXEL on forest_day changed 831719 / 933120
+PIXEL on forest_night changed 831077 / 933120
+PIXEL on forest_real_damage changed 826713 / 933120
+PIXEL on inn_hurt changed 694001 / 933120
+PIXEL on inn_inside changed 478222 / 933120
+PIXEL on inn_portrait changed 694353 / 933120
+PIXEL on square_attack_full changed 817218 / 933120
+PIXEL on square_full changed 818537 / 933120
+PIXEL on square_healed changed 818537 / 933120
+PIXEL on square_hurt changed 818185 / 933120
+PIXEL on square_wide_overlap changed 819116 / 933120
+ACTOR_METRIC baseline square_full {"n": 1392, "luma": 65.97882701149426, "sat": 0.5187053798843594, "green_exact": 0, "luma_p10": 18.344959999999997, "luma_p90": 139.75808000000012}
+ACTOR_METRIC baseline square_hurt {"n": 1392, "luma": 65.97882701149426, "sat": 0.5187053798843594, "green_exact": 0, "luma_p10": 18.344959999999997, "luma_p90": 139.75808000000012}
+ACTOR_METRIC baseline forest_day {"n": 1392, "luma": 65.97882701149426, "sat": 0.5187053798843594, "green_exact": 0, "luma_p10": 18.344959999999997, "luma_p90": 139.75808000000012}
+ACTOR_METRIC baseline forest_night {"n": 1392, "luma": 42.404802298850576, "sat": 0.5034875547180213, "green_exact": 0, "luma_p10": 16.916420000000002, "luma_p90": 82.51498000000004}
+ACTOR_METRIC baseline square_wide_overlap {"n": 1392, "luma": 66.97366609195403, "sat": 0.520379222450256, "green_exact": 8, "luma_p10": 18.344959999999997, "luma_p90": 140.37520000000004}
+NIGHT_RATIO baseline 0.6427031855456172
+ACTOR_METRIC off square_full {"n": 1392, "luma": 65.97882701149426, "sat": 0.5187053798843594, "green_exact": 0, "luma_p10": 18.344959999999997, "luma_p90": 139.75808000000012}
+ACTOR_METRIC off square_hurt {"n": 1392, "luma": 65.97882701149426, "sat": 0.5187053798843594, "green_exact": 0, "luma_p10": 18.344959999999997, "luma_p90": 139.75808000000012}
+ACTOR_METRIC off forest_day {"n": 1392, "luma": 65.97882701149426, "sat": 0.5187053798843594, "green_exact": 0, "luma_p10": 18.344959999999997, "luma_p90": 139.75808000000012}
+ACTOR_METRIC off forest_night {"n": 1392, "luma": 42.404802298850576, "sat": 0.5034875547180213, "green_exact": 0, "luma_p10": 16.916420000000002, "luma_p90": 82.51498000000004}
+ACTOR_METRIC off square_wide_overlap {"n": 1392, "luma": 66.97366609195403, "sat": 0.520379222450256, "green_exact": 8, "luma_p10": 18.344959999999997, "luma_p90": 140.37520000000004}
+NIGHT_RATIO off 0.6427031855456172
+ACTOR_METRIC on square_full {"n": 1392, "luma": 71.03460517241379, "sat": 0.3201631395947873, "green_exact": 0, "luma_p10": 29.7782, "luma_p90": 137.706}
+ACTOR_METRIC on square_hurt {"n": 1392, "luma": 71.03460517241379, "sat": 0.3201631395947873, "green_exact": 0, "luma_p10": 29.7782, "luma_p90": 137.706}
+ACTOR_METRIC on forest_day {"n": 1392, "luma": 71.03460517241379, "sat": 0.3201631395947873, "green_exact": 0, "luma_p10": 29.7782, "luma_p90": 137.706}
+ACTOR_METRIC on forest_night {"n": 1392, "luma": 55.891793678160916, "sat": 0.33041086777585527, "green_exact": 0, "luma_p10": 22.722, "luma_p90": 103.66279999999999}
+ACTOR_METRIC on square_wide_overlap {"n": 1392, "luma": 71.03460517241379, "sat": 0.3201631395947873, "green_exact": 0, "luma_p10": 29.7782, "luma_p90": 137.706}
+NIGHT_RATIO on 0.7868248657467928
+COMMON MASK forest_day common 1392 changed alpha 0 base/candidate mean luma 65.97882701149426 71.03460517241379
+COMMON MASK forest_night common 1392 changed alpha 0 base/candidate mean luma 42.404802298850576 55.891793678160916
+COMPARE_RESULT local PASS

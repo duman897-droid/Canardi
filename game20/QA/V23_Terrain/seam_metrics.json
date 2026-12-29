@@ -1,0 +1,100 @@
+{
+  "forest_landpilot_x": {
+    "pairs": 33,
+    "mean_abs_rgb_sum": 52.303030303030305,
+    "identical": 0,
+    "median": 50.0,
+    "p95": 97.79999999999998
+  },
+  "forest_landpilot_y": {
+    "pairs": 435,
+    "mean_abs_rgb_sum": 46.44367816091954,
+    "identical": 0,
+    "median": 39.0,
+    "p95": 104.0
+  },
+  "river_landpilot": {
+    "pairs": 101,
+    "nonzero": 93,
+    "mean_abs_rgb_sum": 17.702970297029704,
+    "delta_counts": [
+      [
+        [
+          -13,
+          -11,
+          -7
+        ],
+        4
+      ],
+      [
+        [
+          -9,
+          -7,
+          -3
+        ],
+        86
+      ],
+      [
+        [
+          -5,
+          -3,
+          1
+        ],
+        2
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        8
+      ],
+      [
+        [
+          4,
+          4,
+          4
+        ],
+        1
+      ]
+    ]
+  },
+  "forest_landv23_x": {
+    "pairs": 33,
+    "mean_abs_rgb_sum": 15.121212121212121,
+    "identical": 28,
+    "median": 0.0,
+    "p95": 86.0
+  },
+  "forest_landv23_y": {
+    "pairs": 435,
+    "mean_abs_rgb_sum": 23.94712643678161,
+    "identical": 316,
+    "median": 0.0,
+    "p95": 86.0
+  },
+  "river_landv23": {
+    "pairs": 101,
+    "nonzero": 2,
+    "mean_abs_rgb_sum": 2.01980198019802,
+    "delta_counts": [
+      [
+        [
+          -21,
+          -39,
+          -42
+        ],
+        2
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        99
+      ]
+    ]
+  }
+}

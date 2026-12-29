@@ -1,0 +1,49 @@
+# Copy into Painter.gd. Existing alpha is untouched; native RGB only.
+const V27_AUTUMN_RED=["512929","853328","ad4429","d85d32","ed8550"]
+const V27_AUTUMN_GOLD=["604127","92572a","c3782e","e39d3c","f0c365"]
+const V27_AZURE=["244c68","246f9b","2b9fc7","60cce0","b8eee9"]
+const V27_MOSS=["263e2d","385b3e","4f7d4c","6ca35f","a2cf73"]
+func v27_nature_key(k:String)->bool:
+ return k=="tree8" or k.begins_with("crown1_") or k.begins_with("crown1cover") or k.begins_with("crown1fade")
+
+func v27_nature_restore(k:String,source:PackedByteArray,mapped:PackedByteArray,w:int,h:int)->PackedByteArray:
+ # Palette additions are local focal material swatches; V23's global environment
+ # ramp remains unchanged. No extra sprites, textures per frame or alpha changes.
+ if source.size()!=mapped.size():return mapped
+ var autumn=k!="tree8"
+ var result=mapped
+ for y in h:
+  var fy=(float(y)+0.5)/h
+  for x in w:
+   var j=(y*w+x)*4
+   if source[j+3]==0 or result[j+3]==0:continue
+   var r=int(source[j]);var g=int(source[j+1]);var b=int(source[j+2])
+   var fx=(float(x)+0.5)/w
+   var col=""
+   if autumn:
+    # Warm leaf surfaces only; the trunk and roots retain identical V23 colors.
+    # Outer lower red leaf lobes are allowed down to .74; central warm bark
+    # below the fork is excluded. Source still drives volume and local shading.
+    if (fy<0.51 or (fy<0.74 and absf(fx-0.5)>0.16)) and r>80 and r>b+35 and r>b*1.30 and r-g>-14 and maxi(r,g)-mini(r,mini(g,b))>62:
+     var gold=(g*100>=r*58 and g>b+22)
+     var lum=0.28*r+0.55*g+0.17*b
+     var band=0 if lum<53 else (1 if lum<88 else (2 if lum<129 else (3 if lum<177 else 4)))
+     col=(V27_AUTUMN_GOLD if gold else V27_AUTUMN_RED)[band]
+   else:
+    # Source azure caps and stalks are distinguishable from stone or ordinary
+    # wet moss by color and the original group bounds. Keep bright cores small.
+    if fx>0.20 and fx<0.78 and fy>0.27 and fy<0.88 and g>r+28 and b>r+34 and g>80 and b>100:
+     var lum=0.45*g+0.55*b
+     var band=0 if lum<111 else (1 if lum<150 else (2 if lum<198 else (3 if lum<234 else 4)))
+     if band==4 and r<100:band=3
+     col=V27_AZURE[band]
+    # Existing chartreuse foliage remains living green rather than acid yellow;
+    # actual darker stem/stone and alpha are never rewritten.
+    elif g>=r*0.89 and g>b+49 and g>84 and maxi(r,g)-b>70:
+     var lum=0.22*r+0.60*g+0.18*b
+     var band=1 if lum<103 else (2 if lum<148 else (3 if lum<191 else 4))
+     col=V27_MOSS[band]
+   if col!="":
+    var c=Color(col)
+    result[j]=c.r8;result[j+1]=c.g8;result[j+2]=c.b8
+ return result

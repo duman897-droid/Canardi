@@ -1,0 +1,23 @@
+--- a/World.gd
++++ b/World.gd
+@@ -1280,9 +1280,6 @@
+    elif abs(pos.x-728)<144:select(2)
+   elif pos.distance_to(Vector2(1072,62))<44:menu=""
+   return
+- if vault<0 and abs(right.x-1050)<92 and right.y>=0 and right.y<160:
+-  menu="map"
+-  return
+  for i in BUTTONS.size():
+   if actual.distance_to(button_screen(i))<=(button_size(i)*0.5+3)*ui_scale:
+    if aimed(i):
+@@ -1292,6 +1289,10 @@
+    if i==6:sprint=not sprint
+    else:action(i)
+    return
++ # Inventory's circular touch target takes priority over the adjacent minimap.
++ if vault<0 and abs(right.x-1050)<92 and right.y>=0 and right.y<160:
++  menu="map"
++  return
+  var joy_local=ui_local(actual,joy_anchor())
+  var joy_side=joy_local.x>=858 and joy_local.x<=1152 if left_handed() else joy_local.x>=0 and joy_local.x<294
+  if joy_side and joy_local.y>365 and joy_local.y<=648:

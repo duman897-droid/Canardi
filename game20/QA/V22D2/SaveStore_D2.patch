@@ -1,0 +1,10 @@
+--- a/SaveStore.gd
++++ b/SaveStore.gd
+@@ -46,6 +46,7 @@
+   if data.has(r[0]) and not int_range(data[r[0]],r[1],r[2]):return false
+  if data.has("clock") and (not number(data.clock) or data.clock<0):return false
+  if data.has("difficulty") and not int_range(data.difficulty,0,2):return false
++ if data.has("specialization") and not int_range(data.specialization,0,2):return false
+  if data.has("onboarding") and not int_range(data.onboarding,0,4):return false
+  for name in ["intro_done","rescued","tips","reduced_fx","letter","citadel"]:
+   if data.has(name) and typeof(data[name])!=TYPE_BOOL:return false

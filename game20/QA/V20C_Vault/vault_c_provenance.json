@@ -1,0 +1,83 @@
+[
+  {
+    "file": "vaultHall1_0.png",
+    "size": [
+      640,
+      352
+    ],
+    "sha256": "67b7e69012e1e2346c1a1adc471091dc02eca5bb97aae07dcf4db81abc4b144b",
+    "original": "vault_c_art.py; no third-party asset"
+  },
+  {
+    "file": "vaultTorch1_0.png",
+    "size": [
+      16,
+      35
+    ],
+    "sha256": "a6c0b7f033ee6cab4fd391d8d5fc657aad18454ab6a971404cf1c238acf8fedc",
+    "original": "vault_c_art.py; no third-party asset"
+  },
+  {
+    "file": "vaultHall1_1.png",
+    "size": [
+      640,
+      352
+    ],
+    "sha256": "0f8ec270b8100592c67ca87b9b34932f483b94c9015946549d97953bcd6d5736",
+    "original": "vault_c_art.py; no third-party asset"
+  },
+  {
+    "file": "vaultTorch1_1.png",
+    "size": [
+      16,
+      35
+    ],
+    "sha256": "6dd91ccd2ccea297d876d9f02c08bf2048a0bfa5f292af180bf751099aca2efe",
+    "original": "vault_c_art.py; no third-party asset"
+  },
+  {
+    "file": "vaultHall1_2.png",
+    "size": [
+      640,
+      352
+    ],
+    "sha256": "659102489a57dab9fe4de5635df3495b626d31d1de2f6fe7d48f614aa6b4e9e2",
+    "original": "vault_c_art.py; no third-party asset"
+  },
+  {
+    "file": "vaultTorch1_2.png",
+    "size": [
+      16,
+      35
+    ],
+    "sha256": "94c39460e5daf654008e1933638014ff29020c2453a386d1f135782d39d1991d",
+    "original": "vault_c_art.py; no third-party asset"
+  },
+  {
+    "file": "vaultPillar1.png",
+    "size": [
+      46,
+      70
+    ],
+    "sha256": "4c6b73785a4de4150dfbb4baa6190c91fbcf647212491571e2fb8833f6aab470",
+    "original": "vault_c_art.py; no third-party asset"
+  },
+  {
+    "file": "vaultGate1_0.png",
+    "size": [
+      80,
+      62
+    ],
+    "sha256": "dab0594554e787d538184ba9878fefa9158a4e85db218fcdbd6587fe8d46099b",
+    "original": "vault_c_art.py; no third-party asset"
+  },
+  {
+    "file": "vaultGate1_1.png",
+    "size": [
+      80,
+      62
+    ],
+    "sha256": "a62eb83488aad81345aac298d6574e19e61de0f46901ac5ad84136948fa6c832",
+    "original": "vault_c_art.py; no third-party asset"
+  }
+]

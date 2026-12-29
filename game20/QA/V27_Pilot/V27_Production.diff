@@ -1,0 +1,608 @@
+--- V26/game20/Frontier.gd
++++ V27/game20/Frontier.gd
+@@ -41,6 +41,7 @@
+ var trail_time=0.0
+ var map_biome=-1
+ const PILOT_TILES=[202,203,204,205,206,226,227,228,229,230]
++const V27_TERRAIN_TILES=[202,203,204,205,206,227,228,229,230]
+ const V26_TERRAIN_TILES=[202,203,227]
+ const V25_FOREST_TERRAIN_TILES=[204,205,228,229]
+ const V24_TERRAIN_TILES=[203,204,205,206,227,228,229,230]
+@@ -107,6 +108,7 @@
+     ground_count+=1
+ 
+ func pilot_terrain_key(n):
++ if art_manual_v27 and n in V27_TERRAIN_TILES:return "landv27"+str(n)
+  if art_manual_v26 and n in V26_TERRAIN_TILES:return "landv26"+str(n)
+  if art_manual_v25 and n in V25_FOREST_TERRAIN_TILES:return "landv25"+str(n)
+  if art_pipeline_v23 and art_manual_v24 and n in V24_TERRAIN_TILES:return "landv24"+str(n)
+@@ -604,17 +606,19 @@
+ var tile_art_v24=false
+ var tile_art_v25=false
+ var tile_art_v26=false
++var tile_art_v27=false
+ func keep_tiles():
+  var c=Vector2i(((player+Vector2(12000,9600))/1200).floor())
+- if c==tile_center and tile_art_v23==art_pipeline_v23 and tile_art_v24==art_manual_v24 and tile_art_v25==art_manual_v25 and tile_art_v26==art_manual_v26:return
++ if c==tile_center and tile_art_v23==art_pipeline_v23 and tile_art_v24==art_manual_v24 and tile_art_v25==art_manual_v25 and tile_art_v26==art_manual_v26 and tile_art_v27==art_manual_v27:return
+  tile_center=c
+  tile_art_v23=art_pipeline_v23
+  tile_art_v24=art_manual_v24
+  tile_art_v25=art_manual_v25
+  tile_art_v26=art_manual_v26
++ tile_art_v27=art_manual_v27
+  for key in cache.keys():
+   if not key.begins_with("land"):continue
+-  var n=int(key.substr(7 if (key.begins_with("landv23") or key.begins_with("landv24") or key.begins_with("landv25") or key.begins_with("landv26")) else (9 if key.begins_with("landpilot") else 4)))
++  var n=int(key.substr(7 if (key.begins_with("landv23") or key.begins_with("landv24") or key.begins_with("landv25") or key.begins_with("landv26") or key.begins_with("landv27")) else (9 if key.begins_with("landpilot") else 4)))
+   if abs(n%24-c.x)>1 or abs(int(n/24)-c.y)>1 or (n in V23_TERRAIN_TILES and key!=pilot_terrain_key(n)):
+    cache.erase(key)
+    if land_keys.has(key):
+@@ -631,11 +635,12 @@
+  for i in 5:
+   var p=a+Vector2([-126,-60,0,60,126][i],60)
+   if not water(p):continue
+-  bar(p-Vector2(7,1),14,2,"2d4652")
++  bar(p-Vector2(7,1),14,2,"142e35" if art_manual_v27 else "2d4652")
+   var phase=posmod(floori(t*5.0)+i,3)
+   var radius=10+phase*4
+   var rise=2+phase*2
+   var tint="7eb7cc" if phase==0 else ("5b94ab" if phase==1 else "426d7c")
++  if art_manual_v27:tint="537c83" if phase==0 else ("3b6571" if phase==1 else "2a515d")
+   for q in [p+Vector2(-radius+2,2),p+Vector2(radius-4,2),p+Vector2(-radius*0.45,-rise),p+Vector2(radius*0.12,-rise),p+Vector2(-radius*0.40,rise+3),p+Vector2(radius*0.15,rise+3)]:
+    if water(q) and water(q+Vector2(4,0)):bar(q,4,2,tint)
+ 
+@@ -651,8 +656,9 @@
+    # New walkable material should not have inherited grass/flake props painted above it.
+    if a[1].begins_with("tuft") or a[1].begins_with("flake"):
+     if lanes(a[0])<=0 and generation_lanes(a[0])>0:continue
+-    if art_v23_at(a[0]) and not art_v23_road_clear(a[0],maxf(4.0,a[2]*0.22)):continue
++    if art_v23_at(a[0]) and not art_v23_road_clear(a[0],maxf(6.0,a[2]*0.32) if art_manual_v27 else maxf(4.0,a[2]*0.22)):continue
+    if a[1].begins_with("forest"):
++    if art_manual_v27 and art_v23_at(a[0]) and not art_v23_road_clear(a[0],maxf(6.0,a[2]*0.32)):continue
+     forest_plant_draw(a[1],a[0],a[2])
+     continue
+    var wind=sin(t*2.4-a[0].x*0.01+a[0].y*0.005)
+@@ -664,6 +670,12 @@
+    var y=fposmod(i*51.2+t*(30+i%15)-origin.y,696)+origin.y-24
+    var x=river_x(y)+sin(i*91.4)*80+cos(y/36+i)*4
+    var local_water=art_pipeline_v23 and y>400 and y<1400 and x>1510 and x<2150
++   if art_manual_v27 and local_water:
++    # 34 of the 102 original phases retained; no large pale surface scratches.
++    if i%3!=0:continue
++    if not water(Vector2(x,y)):continue
++    bar(Vector2(x,y),grid_size(3+i%4),GRID,"537c83" if i%9==0 else "3b6571")
++    continue
+    var tint=("7eb7cc" if i%4 else "5b94ab") if local_water else ("6ccdc9" if i%4 else "369da7")
+    bar(Vector2(x,y),int(5+4*sin(t*3+i))+1,1,tint)
+   for a in bridges:
+--- V26/game20/Land.gd
++++ V27/game20/Land.gd
+@@ -301,6 +301,48 @@
+   bar(p+Vector2(-rx*0.45,-43+ry),maxi(4,grid_size(rx*0.9)),2,col)
+   bar(p+Vector2(-rx*0.29,-43-ry),maxi(2,grid_size(rx*0.58)),2,"b2d8df")
+ 
++# Scoped V27 fountain artwork only. The V26 fallback and collision are exact.
++func v27_fountain_ready(p:Vector2)->bool:
++ if not art_manual_v27 or not v26_big_fountain(p):return false
++ var normal="v27_manual/tree5_144x152"
++ var faded="v27_manual/tree5fade_144x152"
++ if not ResourceLoader.exists("res://art/"+normal+".png") or not ResourceLoader.exists("res://art/"+faded+".png"):return false
++ return tex(normal).get_size()==Vector2(72,76) and tex(faded).get_size()==Vector2(72,76)
++
++func v27_fountain_contact(p:Vector2):
++ # One gentle directional toe shadow, on the existing foundation anchor.
++ # Existing world contact/cast remains unchanged; avoid an opaque ground halo.
++ var previous_alpha=control_alpha
++ control_alpha=previous_alpha*0.32
++ put("shade",p+Vector2(10,4),12,false,94)
++ control_alpha=previous_alpha
++
++func v27_fountain_flow(p:Vector2):
++ # Mouth (+1,-73), live impact (+1,-43). 2px grid, deterministic moving lanes.
++ var reduced=v26_fountain_reduced()
++ for j in (6 if reduced else 10):
++  var f=fposmod(t*2.85+float(j)*0.113,1.0)
++  var x=roundi(sin(j*19.0+0.8)*f*5.0)
++  var y=-73+f*f*30.0
++  bar(p+Vector2(x,y),2,4,"b2d8df" if j%3 else "7eb7cc")
++  if not reduced and j%4==0:bar(p+Vector2(x+2,y+1),2,2,"d7f4ec")
++ # Broken impact foam: three tone steps, not a solid white disk.
++ var peak=int(t*9.0)%3
++ bar(p+Vector2(-2,-45),4,2,"d7f4ec" if peak!=0 else "b2d8df")
++ bar(p+Vector2(-6,-43),4,2,"b2d8df")
++ bar(p+Vector2(3,-43),4,2,"7eb7cc")
++ if not reduced:bar(p+Vector2(-3,-41),6,2,"b2d8df")
++ # Expanding broken elliptical ripple segments constrained to the blue bowl.
++ for i in (1 if reduced else 2):
++  var f=fposmod(t*1.45+float(i)*0.5,1.0)
++  var rx=grid_size(4+24*f)
++  var ry=grid_size(2+3*f)
++  var tone="b2d8df" if f<0.50 else ("7eb7cc" if f<0.79 else "5b94ab")
++  bar(p+Vector2(-rx,-43),4,2,tone)
++  bar(p+Vector2(rx-2,-43),4,2,tone)
++  bar(p+Vector2(-rx*0.45,-43+ry),maxi(4,grid_size(rx*0.9)),2,tone)
++  if not reduced:bar(p+Vector2(-rx*0.29,-43-ry),maxi(2,grid_size(rx*0.58)),2,"7eb7cc" if f<0.5 else "5b94ab")
++
+ func surroundings(a):
+  var p=a.p
+  var k=a.k
+@@ -315,9 +357,14 @@
+  elif k.begins_with("forest"):forest_plant_draw(k,p,h)
+  elif k=="tree5" and v26_big_fountain(p):
+   var hidden=player.y<p.y and player.y>p.y-152 and abs(player.x-p.x)<72
+-  var path="v26_manual/tree5fade_144x152" if hidden else "v26_manual/tree5_144x152"
++  var upgraded=v27_fountain_ready(p)
++  var folder="v27_manual/" if upgraded else "v26_manual/"
++  var path=folder+("tree5fade_144x152" if hidden else "tree5_144x152")
++  if upgraded and not hidden:v27_fountain_contact(p)
+   put(tex(path),p,152,false,144)
+-  if not hidden:v26_fountain_flow(p)
++  if not hidden:
++   if upgraded:v27_fountain_flow(p)
++   else:v26_fountain_flow(p)
+  elif k.begins_with("crown"):
+   k=v25_crown_key(k,p)
+   var gust=roundi(2.6*sin(t*2.5-p.x*0.012)+1.4*sin(t*4-p.y*0.015))
+@@ -360,7 +407,9 @@
+   if k=="fort1":put("env_blue",p-Vector2(0,h/5),roundi(h*0.75))
+   if k=="fort7":put("env_sun",p+Vector2(0,-12),int(h*0.52+sin(t*3)*6))
+   if k=="fort4":put("env_sun",p+Vector2(-8,-h*0.54),int(80+19*sin(t*2)))
+-  if k=="tree4":put("env_sun",p+Vector2(10,-8),62+int(4*sin(t*6+p.x)))
++  if k=="tree4":
++   if art_manual_v27 and art_v23_at(p):v27_local_light(p+Vector2(10,-34),58+grid_size(4*sin(t*6+p.x)),false)
++   else:put("env_sun",p+Vector2(10,-8),62+int(4*sin(t*6+p.x)))
+   if k=="old3":put("env_blue",p+Vector2(0,-14),110+int(9*sin(t*3)))
+   if k=="tree5":
+    for j in 10:
+@@ -373,7 +422,8 @@
+     put("mist",chimney+Vector2(f*36+5*sin(t*2+j),-f*49),14+int(f*26))
+    if k=="house1":
+     put("pet"+str(12+int(t*9)%4),p+Vector2(38,-49),36)
+-    put("env_sun",p+Vector2(38,-32),68+int(6*sin(t*7)))
++    if art_manual_v27 and art_v23_at(p):v27_local_light(p+Vector2(38,-50),66,false)
++    else:put("env_sun",p+Vector2(38,-32),68+int(6*sin(t*7)))
+ 
+ func atmosphere():
+  # A shower approaches over the eastern bank. Phase is continuous across the bridge.
+@@ -385,6 +435,7 @@
+    var p=origin+Vector2(x,y)
+    var local=art_v23_at(p)
+    if local and not art_v23_road_clear(p+Vector2(0,4),3):continue
++   if art_manual_v27 and local and i%3!=0:continue
+    if not art_v23_particle_clear(p,2,8):continue
+    bar(p,1,4,"7eb7cc" if local else "90b8bc")
+    bar(p+Vector2(-1,4),1,3,"5b94ab" if local else "74959f")
+--- V26/game20/Painter.gd
++++ V27/game20/Painter.gd
+@@ -85,6 +85,7 @@
+ var art_manual_v24=true
+ var art_manual_v25=true
+ var art_manual_v26=true
++var art_manual_v27=true
+ var _art_pilot=preload("res://ArtPilot.gd").new()
+ 
+ # Subclass supplies the world-anchor scope. Default Painter never alters assets.
+@@ -156,11 +157,62 @@
+   if before[j]!=after[j]:return base
+  return alt
+ 
++# Copy into Painter.gd. Existing alpha is untouched; native RGB only.
++const V27_AUTUMN_RED=["512929","853328","ad4429","d85d32","ed8550"]
++const V27_AUTUMN_GOLD=["604127","92572a","c3782e","e39d3c","f0c365"]
++const V27_AZURE=["244c68","246f9b","2b9fc7","60cce0","b8eee9"]
++const V27_MOSS=["263e2d","385b3e","4f7d4c","6ca35f","a2cf73"]
++func v27_nature_key(k:String)->bool:
++ return k=="tree8" or k.begins_with("crown1_") or k.begins_with("crown1cover") or k.begins_with("crown1fade")
++
++func v27_nature_restore(k:String,source:PackedByteArray,mapped:PackedByteArray,w:int,h:int)->PackedByteArray:
++ # Palette additions are local focal material swatches; V23's global environment
++ # ramp remains unchanged. No extra sprites, textures per frame or alpha changes.
++ if source.size()!=mapped.size():return mapped
++ var autumn=k!="tree8"
++ var result=mapped
++ for y in h:
++  var fy=(float(y)+0.5)/h
++  for x in w:
++   var j=(y*w+x)*4
++   if source[j+3]==0 or result[j+3]==0:continue
++   var r=int(source[j]);var g=int(source[j+1]);var b=int(source[j+2])
++   var fx=(float(x)+0.5)/w
++   var col=""
++   if autumn:
++    # Warm leaf surfaces only; the trunk and roots retain identical V23 colors.
++    # Outer lower red leaf lobes are allowed down to .74; central warm bark
++    # below the fork is excluded. Source still drives volume and local shading.
++    if (fy<0.51 or (fy<0.74 and absf(fx-0.5)>0.16)) and r>80 and r>b+35 and r>b*1.30 and r-g>-14 and maxi(r,g)-mini(r,mini(g,b))>62:
++     var gold=(g*100>=r*58 and g>b+22)
++     var lum=0.28*r+0.55*g+0.17*b
++     var band=0 if lum<53 else (1 if lum<88 else (2 if lum<129 else (3 if lum<177 else 4)))
++     col=(V27_AUTUMN_GOLD if gold else V27_AUTUMN_RED)[band]
++   else:
++    # Source azure caps and stalks are distinguishable from stone or ordinary
++    # wet moss by color and the original group bounds. Keep bright cores small.
++    if fx>0.20 and fx<0.78 and fy>0.27 and fy<0.88 and g>r+28 and b>r+34 and g>80 and b>100:
++     var lum=0.45*g+0.55*b
++     var band=0 if lum<111 else (1 if lum<150 else (2 if lum<198 else (3 if lum<234 else 4)))
++     if band==4 and r<100:band=3
++     col=V27_AZURE[band]
++    # Existing chartreuse foliage remains living green rather than acid yellow;
++    # actual darker stem/stone and alpha are never rewritten.
++    elif g>=r*0.89 and g>b+49 and g>84 and maxi(r,g)-b>70:
++     var lum=0.22*r+0.60*g+0.18*b
++     var band=1 if lum<103 else (2 if lum<148 else (3 if lum<191 else 4))
++     col=V27_MOSS[band]
++   if col!="":
++    var c=Color(col)
++    result[j]=c.r8;result[j+1]=c.g8;result[j+2]=c.b8
++ return result
++
+ func baked(k,a,w,h,pilot=false,legacy_baked=true):
+  # The old key stays exact for OFF; candidate keys cannot contaminate old/other regions.
+  var manual_inn=pilot and art_manual_v24 and k in ["house2","house2fade"] and w==220 and h==220
+  var manual26=v26_native_id(str(k),w,h) if art_manual_v26 and pilot else ""
+- var key=str(k)+"@"+str(w)+"x"+str(h)+("@v23" if pilot else "")+("@raw" if pilot and not legacy_baked else "")+("@v24" if manual_inn else "")+("@v26" if manual26!="" else "")
++ var nature27=pilot and art_manual_v27 and legacy_baked and v27_nature_key(str(k))
++ var key=str(k)+"@"+str(w)+"x"+str(h)+("@v23" if pilot else "")+("@raw" if pilot and not legacy_baked else "")+("@v24" if manual_inn else "")+("@v26" if manual26!="" else "")+("@nature27" if nature27 else "")
+  if pixel_art.has(key):return pixel_art[key]
+  if pilot:
+   var prepared=_art_pilot.prebaked(k,a,w,h,legacy_baked)
+@@ -200,7 +252,9 @@
+    if point[j+3]>150:v=lerpf(float(v),float(point[j+channel]),0.33 if h>70 else 0.17)
+    if pilot:bytes[j+channel]=clampi(roundi(v),0,255)
+    else:bytes[j+channel]=clampi(roundi((v-100)*1.13+100)/8*8,0,255)
++ var nature_source=bytes.duplicate() if nature27 else PackedByteArray()
+  if pilot:bytes=_art_pilot.remap(bytes,w/GRID,h/GRID,k,h>70)
++ if nature27:bytes=v27_nature_restore(str(k),nature_source,bytes,w/GRID,h/GRID)
+  # Fade retains the exact V23 alpha mask. Only the native RGB artwork changes.
+  if manual_inn and k=="house2fade":
+   var base=_art_pilot.prebaked("house2",tex("house2"),220,220,true)
+@@ -260,6 +314,7 @@
+  art_manual_v24=art_pipeline_v23 and not OS.get_cmdline_user_args().has("--art-v24-off") and not OS.get_cmdline_args().has("--art-v24-off")
+  art_manual_v25=art_manual_v24 and not OS.get_cmdline_user_args().has("--art-v25-off") and not OS.get_cmdline_args().has("--art-v25-off")
+  art_manual_v26=art_manual_v25 and not OS.get_cmdline_user_args().has("--art-v26-off") and not OS.get_cmdline_args().has("--art-v26-off")
++ art_manual_v27=art_manual_v26 and not OS.get_cmdline_user_args().has("--art-v27-off") and not OS.get_cmdline_args().has("--art-v27-off")
+  camera=$Camera2D
+  var advances=[6,7,10,13,12,18,15,6,8,8,11,12,7,7,7,9,12,12,12,12,12,12,12,12,12,12,7,7,12,12,12,10,18,14,14,13,15,12,11,15,15,8,7,13,12,18,16,16,13,16,13,11,12,15,13,19,14,13,12,7,9,7,12,9,8,12,13,11,13,12,8,13,13,7,7,13,7,19,13,13,13,13,10,10,9,13,12,17,12,12,10,9,11,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,6,7,12,12,12,12,11,10,12,16,8,13,12,1,16,10,9,12,8,8,8,13,13,7,5,8,8,13,16,17,17,10,14,14,14,14,14,14,19,13,12,12,12,12,8,8,8,8,15,16,16,16,16,16,16,12,16,15,15,15,15,13,13,14,12,12,12,12,12,12,18,11,12,12,12,12,7,7,7,7,13,13,13,13,13,13,13,12,13,13,13,13,11,13,7,13,10,13,13,15,8,16,11,15,8,8,17,17,17,17,17,12,10,12,5]
+  for tone in 4:
+@@ -303,6 +358,83 @@
+  var rgba=im.get_data()
+  for j in range(3,rgba.size(),4):rgba[j]=roundi(rgba[j]*strength)
+  cache[key]=ImageTexture.create_from_image(Image.create_from_data(im.get_width(),im.get_height(),false,Image.FORMAT_RGBA8,rgba))
++
++# V27 background material tier: selected native palette colors, not a frame filter.
++const V27_MATTE={
++ "3a302a":"282729","55463a":"4d3c32","78634e":"79553a","a4896d":"aa8255","c4af90":"d0b98a",
++ "433a32":"2d2b2d","695344":"634a35","8c735a":"946a42","b59b7b":"bd955f","d9c3a1":"dac19a",
++ "343941":"262d3c","515963":"414b60","75808c":"61758a","9ba3ab":"91a1b1","c1c9cd":"bccbd0",
++ "263e2d":"1c342b","385b3e":"2e553b","4f7d4c":"4d7c43","6ca35f":"79a44d","a2cf73":"acd26e",
++ "333245":"27263c","4d5071":"41476c","6979a0":"657da5","91a2be":"95acc4","bbc8d7":"c6d4db",
++ "412b29":"3c292d","6e413b":"7f4232","a65d57":"b96343","ce7870":"d88752","e4a795":"e6ad77",
++ "594833":"4c3b2b","80694c":"836039","ae925f":"c19351","d4b477":"edba61","ede0a0":"fff0b4"
++}
++var v27_matte_lookup={}
++func v27_matte_texture(k:String,a:Texture2D):
++ var token="v27mat:"+str(a.get_instance_id())
++ if pixel_art.has(token):return pixel_art[token]
++ if v27_matte_lookup.is_empty():
++  for key in V27_MATTE:
++   var c=Color(key)
++   v27_matte_lookup[(c.r8<<16)|(c.g8<<8)|c.b8]=Color(V27_MATTE[key])
++ var im=a.get_image()
++ var rgba=im.get_data()
++ for i in range(0,rgba.size(),4):
++  if rgba[i+3]==0:continue
++  var key=(int(rgba[i])<<16)|(int(rgba[i+1])<<8)|int(rgba[i+2])
++  if v27_matte_lookup.has(key):
++   var c:Color=v27_matte_lookup[key]
++   rgba[i]=c.r8;rgba[i+1]=c.g8;rgba[i+2]=c.b8
++ var result=ImageTexture.create_from_image(Image.create_from_data(im.get_width(),im.get_height(),false,Image.FORMAT_RGBA8,rgba))
++ pixel_art[token]=result
++ return result
++
++# Three discrete pixel steps for creative local emission, no full-screen blur.
++func v27_local_light(p:Vector2,size:int,strong=false):
++ var key="v27_amber_"+str(strong)
++ if not cache.has(key):
++  var im=Image.create_empty(24,24,false,Image.FORMAT_RGBA8)
++  for y in 24:
++   for x in 24:
++    var d=Vector2((x-11.5)/11.5,(y-12.5)/10.5).length()
++    if d<0.96:
++     var col=Color("b7582208") if d>0.65 else (Color("e1903213") if d>0.24 else Color("ffd56f28"))
++     if strong:col.a=minf(0.20,col.a*1.20)
++     im.set_pixel(x,y,col)
++  cache[key]=ImageTexture.create_from_image(im)
++ put(cache[key],p+Vector2(0,size/2.0),size,false,size)
++
++# Exact five facade slots and authored village/bridge lamp posts; do not share
++# native replacements with remote buildings, even if they have the same key.
++const V27_FACADE_ANCHORS={"house0":Vector2(804,768),"house1":Vector2(1392,762),"house2":Vector2(850,1186),"housePilot0":Vector2(1352,1210),"housePilot2":Vector2(541,766)}
++func v27_focal_texture(k:String,p:Vector2,w:int,h:int,a:Texture2D):
++ var base=k.trim_suffix("fade")
++ var is_facade=V27_FACADE_ANCHORS.get(base,Vector2.INF)==p
++ var is_lamp=base=="tree4" and w==40 and h==66 and p.x in [721,963,1226,1470,1607,1972,2150] and int(p.y) in [840,979]
++ var is_market=base=="roadMarket0" and p==Vector2(1390,1010)
++ if not (is_facade or is_lamp or is_market):return a
++ var token="v27focal:"+k+":"+str(a.get_instance_id())
++ if pixel_art.has(token):return pixel_art[token]
++ var id=(k if is_market else base)+"_"+str(w)+"x"+str(h)
++ var path="res://art/v27_manual/"+id+".png"
++ if not ResourceLoader.exists(path):return a
++ var alt=load(path)
++ if alt==null or alt.get_size()!=a.get_size():return a
++ var old=a.get_image()
++ var new=alt.get_image()
++ old.convert(Image.FORMAT_RGBA8);new.convert(Image.FORMAT_RGBA8)
++ var source=old.get_data();var candidate=new.get_data()
++ # Maintain the exact old opacity, particularly the occlusion fade silhouette.
++ if not k.ends_with("fade"):
++  for j in range(3,source.size(),4):
++   if source[j]!=candidate[j]:return a
++  pixel_art[token]=alt
++ else:
++  for j in range(0,source.size(),4):
++   if source[j+3]>0 and candidate[j+3]>0:
++    source[j]=candidate[j];source[j+1]=candidate[j+1];source[j+2]=candidate[j+2]
++  pixel_art[token]=ImageTexture.create_from_image(Image.create_from_data(old.get_width(),old.get_height(),false,Image.FORMAT_RGBA8,source))
++ return pixel_art[token]
+ 
+ func put(k,p:Vector2,h:int=0,flip=false,w:int=0):
+  var a=tex(k)
+@@ -325,6 +457,9 @@
+    var legacy_baked=solid_art(k)
+    var pilot=art_pipeline_v23 and (legacy_baked or art_v23_key(k)) and art_v23_asset_at(k,p)
+    if legacy_baked or pilot:a=baked(k,a,w,h,pilot,legacy_baked)
++   if art_manual_v27 and pilot:a=v27_focal_texture(k,p,w,h,a)
++   if art_manual_v27 and pilot and not v27_nature_key(k) and (k.begins_with("crown") or k.begins_with("forest") or k.begins_with("tuft") or k.begins_with("cityBlock") or k.begins_with("cityTower") or k.begins_with("cityHall") or k.begins_with("cityRoadStarter") or k.begins_with("roadCart") or k.begins_with("roadFlag")):
++    a=v27_matte_texture(k,a)
+  if offline:
+   var uid=str(a.get_instance_id())+"_"+str(w)+"_"+str(h)+str(flip)+("_a"+str(roundi(control_alpha*100)) if control_alpha<1.0 else "")
+   if not cpu.has(uid):
+--- V26/game20/World.gd
++++ V27/game20/World.gd
+@@ -757,7 +757,13 @@
+ 
+ func root_warning(e):
+  if not e.fire:
+-  put("rootWarning"+str(int(e.radius==83)),e.aim+Vector2(0,e.radius),e.radius*2,false,e.radius*2)
++  var key="rootWarning"+str(int(e.radius==83))
++  if art_manual_v27:
++   # Existing .84s windup, visual-only phase. Never interpolate actual radius.
++   var phase=clampi(2-floori(e.warn/0.28),0,2)
++   var candidate="v27RootWarning%d_%d"%[int(e.radius==83),phase]
++   if ResourceLoader.exists("res://art/"+candidate+".png"):key=candidate
++  put(key,e.aim+Vector2(0,e.radius),e.radius*2,false,e.radius*2)
+   return
+  # Distinct directional thorn lanes, locked exactly to the actual release angle.
+  # Keeper uses existing champion projectile speed/lifetime (240 * 2.4 in this room).
+@@ -770,9 +776,21 @@
+   var v=heading.rotated(root_fan_angle(k,count))
+   var distance=root_warning_range(e,v)
+   var step=30
+-  while step<floori(distance)-4:
++  while step<floori(distance)-(7 if art_manual_v27 else 4):
+    var p=e.p+v*step
+    var near=step<176
++   if art_manual_v27:
++    # Bright directional lane core plus dark contact edge, clipped to actual ray.
++    # Preserve the old near/far spacing and reduce-FX behavior.
++    var diameter=8 if near else 6
++    if not reduced_fx or near:bar(p-Vector2(diameter/2,diameter/2),diameter,diameter,"341f29")
++    var core=4 if near else 2
++    bar(p-Vector2(core/2,core/2),core,core,"ffe1a1" if hot else ("ff8f64" if near else "f06d53"))
++    if near and not reduced_fx and step>=66:
++     var cross=v.orthogonal()
++     for side in [-1,1]:bar(p-v*5+cross*side*4-Vector2(1,1),2,2,"ffbb76" if hot else "e27255")
++    step+=18 if near else (38 if reduced_fx else 28)
++    continue
+    if not reduced_fx or near:
+     bar(p-Vector2(2,2),6 if near else 4,6 if near else 4,"502b32")
+    bar(p-Vector2(1,1),4 if near else 2,4 if near else 2,"ffb56e" if hot or near else "cb7556")
+@@ -839,7 +857,7 @@
+   "enemy":
+    # The original root keeper is authored at 56×41 native; labels and shadows
+    # must follow its actual 82px image, not the 65px boss placeholder field.
+-   if root_keeper(a):return 82
++   if root_keeper(a):return 102 if art_manual_v27 else 82
+    return int(a.h) if a.h>=65 else grid_size(float(a.h)*1.23)
+  return int(a.h)
+ 
+@@ -896,7 +914,7 @@
+  var pilot=art_v23_at(p)
+  var night_tier=art_v23_night_tier(p)
+  var local_cloth=art_manual_v26 and pilot and hero_cloth
+- var token="v21_actor_"+key+"_"+str(width)+"_"+str(height)+"_"+str(flip)+("_v23n"+str(night_tier) if pilot else "")+("_v26cloth"+str(role) if local_cloth else "")
++ var token="v21_actor_"+key+"_"+str(width)+"_"+str(height)+"_"+str(flip)+("_v23n"+str(night_tier) if pilot else "")+("_v26cloth"+str(role) if local_cloth else "")+("_v27archer" if art_manual_v27 and pilot and hero_cloth and role==1 else "")
+  if not pixel_art.has(token):
+   var sprite=baked(key,source,width,height,pilot).get_image()
+   var original=sprite.get_data()
+@@ -943,6 +961,7 @@
+       break
+   if pilot:out=_art_pilot.remap(out,padded.x,padded.y,key,false)
+   if local_cloth:out=v26_hero_cloth(out,padded.x,padded.y,flip)
++  if art_manual_v27 and pilot and hero_cloth and role==1:out=v27_archer_trim(out,padded.x,padded.y,flip)
+   pixel_art[token]=ImageTexture.create_from_image(Image.create_from_data(padded.x,padded.y,false,Image.FORMAT_RGBA8,out))
+  put(pixel_art[token],p,height+GRID,flip,width+GRID*2)
+ 
+@@ -976,6 +995,21 @@
+    if not (low_dark and side_same or side_dark and low_same or above_bright and side_same or (role==1 and (low_dark or side_dark or above_bright))):continue
+    var next:Color=palette[slope+1]
+    data[j]=next.r8;data[j+1]=next.g8;data[j+2]=next.b8
++ return data
++
++# Warm leather trim on the existing green shoulder boundary, retaining green identity.
++func v27_archer_trim(data:PackedByteArray,w:int,h:int,flip:bool)->PackedByteArray:
++ var old=data.duplicate()
++ for y in range(maxi(1,roundi(h*0.36)),mini(h-1,roundi(h*0.62))):
++  for x in range(1,w-1):
++   var i=(y*w+x)*4
++   if old[i+3]!=255 or old[i+1]<old[i]+14 or old[i+1]<old[i+2]+16:continue
++   var side=i+(4 if flip else -4)
++   var above=i-w*4
++   if old[above+3]==0 or old[side+3]==0:continue
++   if old[above+1]>=old[above]+12 and old[side+1]>=old[side]+12:continue
++   var c=Color("e0b36b") if old[i+1]>=115 else Color("a27d49")
++   data[i]=c.r8;data[i+1]=c.g8;data[i+2]=c.b8
+  return data
+ 
+ func v211_gait_key()->String:
+@@ -1061,7 +1095,17 @@
+    put("shaft"+str(posmod(roundi(facing.angle()*16/TAU),16)),hand+Vector2(0,19)-facing*draw*5,38)
+   elif channel==2:
+    # Keep the authored vertical staff gem readable, not a full-body glow.
+-   if directional_attack and role==2:
++   if art_manual_v27 and art_v23_at(player):
++    var phase=roundi(t*12)%3
++    var r=5+phase*2
++    for j in 8:
++     var offset=Vector2.from_angle(j*TAU/8)*r
++     bar(hand+offset-Vector2(1,1),2,2,"2b83b8" if j%2 else "79d8ea")
++    for j in (2 if reduced_fx else 4):
++     bar(hand+Vector2.from_angle(t*8+j*TAU/4)*(r+4),2,2,"c6f3ef")
++    bar(hand-Vector2(2,2),4,4,"6bdaf2")
++    bar(hand-Vector2(1,1),2,2,"eefdf2")
++   elif directional_attack and role==2:
+     put("blue",hand+Vector2(0,11),22)
+     for j in 4:
+      bar(hand+Vector2.from_angle(t*9+j*TAU/4)*7,2,2,"90e7ff")
+@@ -1091,7 +1135,7 @@
+ 
+ # One source-pose selector used by living actor, hit flash and collapse effect.
+ func enemy_visual(a):
+- var h=82 if root_keeper(a) else c_actor_height(a)
++ var h=c_actor_height(a)
+  var bat=a.id==10
+  var boss=a.id==12
+  var key="a"+str(a.id+(int(a.warn>0) if boss else int(t*(9 if bat else 4))%2))
+@@ -1108,8 +1152,25 @@
+   key=skin+str(a.id-(29 if a.id>=29 else 20)+(2 if a.warn>0 else stride))
+   flip=not a.get("left",player.x<a.p.x)
+  var source=tex(key)
+- var width=112 if root_keeper(a) else grid_size(roundi(h*source.get_width()/float(source.get_height())))
++ var width=(140 if art_manual_v27 else 112) if root_keeper(a) else grid_size(roundi(h*source.get_width()/float(source.get_height())))
+  return {"key":key,"h":grid_size(h),"w":width,"flip":flip}
++
++# Local boss labels only: when the larger sprite approaches the top HUD,
++# move its title/HP together to the adjacent safe lane, not over the horns.
++func v27_keeper_tag(pos:Vector2,h:int,w:int,title:String)->Vector2:
++ var normal=pos-Vector2(0,h+30)
++ var safe_top=frame_origin.y+ui_screen(Vector2(0,96),"center").y
++ if normal.y>=safe_top:return normal
++ var title_width=0.0
++ for ch in title:title_width+=widths.get(ch,6)
++ var half_width=title_width*0.5+6
++ var mid=frame_origin.x+frame_size.x*0.5
++ var dx=(float(w)*0.5+half_width+14.0)*(1.0 if pos.x<=mid else -1.0)
++ var x=clampf(pos.x+dx,frame_origin.x+safe_rect.position.x+half_width+10,frame_origin.x+safe_rect.end.x-half_width-10)
++ var y=maxf(safe_top+18.0,pos.y-h+20.0)
++ var left_panel_right=frame_origin.x+ui_screen(Vector2(310,0),"left").x
++ if x-half_width<left_panel_right:y=maxf(y,frame_origin.y+ui_screen(Vector2(0,164),"left").y)
++ return Vector2(x,y)
+ 
+ func v23_enemy_orb():
+  if not cache.has("v23EnemyOrb"):
+@@ -1258,11 +1319,17 @@
+    _combat.flash_enemy(a,visual,body)
+    if a.get("stun",0)>0:put("bolt"+str(role),body-Vector2(0,visual_h-5),29)
+    if a.has("warden"):label_at(["Kırağı Dişi","Yosun Sırt","Köz Kuyruk"][int((a.id-20)/3)],pos-Vector2(0,visual_h+29))
++   var bar_anchor=pos-Vector2(0,visual_h+13)
+    if a.get("elite",false):
+     var title=VAULT_KEEPERS[vault] if a.has("vault") else "Lider"
+-    label_at(title+"  •  Sv. "+str(a.lv),pos-Vector2(0,visual_h+30))
++    title+="  •  Sv. "+str(a.lv)
++    var tag=pos-Vector2(0,visual_h+30)
++    if art_manual_v27 and root_keeper(a):
++     tag=v27_keeper_tag(pos,visual_h,int(visual.w),title)
++     bar_anchor=tag+Vector2(0,17)
++    label_at(title,tag)
+    var health_w=grid_size(clampf(visual_h*0.91,36,72))
+-   var xy=pos-Vector2(health_w*0.5,visual_h+13)
++   var xy=bar_anchor-Vector2(health_w*0.5,0)
+    bar(xy,health_w,8,"21182a")
+    var filled=clampi(roundi((health_w-4)*clampf(float(a.hp)/a.max,0,1)/2.0)*2,0,health_w-4)
+    if filled>0:bar(xy+Vector2(2,2),filled,4,"ea524b")
+@@ -2722,7 +2789,14 @@
+    put("env_blue",p-Vector2(0,8),85)
+   if glow:
+    var size=roundi(glow*(0.48+0.50*light)+sin(t*4.6+p.x)*3)
+-   put("env_sun",p+Vector2(0,size*0.48),size)
++   if art_manual_v27 and art_v23_at(a.p):
++    v27_local_light(p,grid_size(size*0.84),true)
++    if a.k=="tree4" and a.h==66:
++     # Re-light the actual native amber glass after the dusk tint, not the lamp pole.
++     var core=a.p+Vector2(12,-38)
++     bar(core-Vector2(2,2),4,4,"cc8843")
++     bar(core,2,2,"ffe4a2")
++   else:put("env_sun",p+Vector2(0,size*0.48),size)
+  if night>0.25 and biome(player) in [0,1,3,4]:
+   for i in 33:
+    var a=i*8.743
+@@ -3398,7 +3472,9 @@
+    if abs(player.x-p.x)<78 and player.y<p.y and player.y>p.y-113:market_key+="fade"
+    if art_manual_v26 and n==0 and p==BAZAAR and market_key in ["roadMarket0","roadMarket0fade"]:
+     var normal=baked(market_key,tex(market_key),150,98,true,false)
+-    put(v26_native_texture(market_key+"_150x98",normal),p,98,false,150)
++    var native=v26_native_texture(market_key+"_150x98",normal)
++    if art_manual_v27:native=v27_focal_texture(market_key,p,150,98,native)
++    put(native,p,98,false,150)
+    else:put(market_key,p,98)
+    if player.distance_to(p)<184:
+     v23_npc_label("Kervan  •  "+stop_name(n),p-Vector2(0,113),p,184.0)
+--- V26/game20/WorldCombat.gd
++++ V27/game20/WorldCombat.gd
+@@ -78,7 +78,7 @@
+   if heading==Vector2.ZERO:heading=world.facing
+   e.hit_heading=heading
+   e.hit_guard=guarded
+-  var visual_h=82 if world.root_keeper(e) else world.c_actor_height(e)
++  var visual_h=world.c_actor_height(e)
+   record_number(e.p,("BLOK " if guarded else "")+str(d),0.62 if lethal else 0.55,visual_h,heading,"guard" if guarded else ("lethal" if lethal else ("heavy" if heavy else "hit")))
+   world.impact_feedback(e,school,heavy,lethal,direction,guarded)
+  world.hitstop=maxf(world.hitstop,0.060 if heavy or lethal else 0.045)
+@@ -422,6 +422,7 @@
+  var heading=direction.normalized() if direction.length_squared()>0.001 else world.player.direction_to(e.p)
+  if heading==Vector2.ZERO:heading=world.facing
+  var center=e.p-Vector2(0,maxi(12,mini(38,roundi(e.h*0.44))))
++ if world.art_manual_v27 and world.root_keeper(e):center=e.p-Vector2(0,roundi(world.c_actor_height(e)*0.44))
+  world.fx("hit",center,56 if heavy or lethal else 44,0.23,actual)
+  world.particles.back().append([actual,posmod(roundi(heading.angle()*8/TAU),8),heavy,lethal,guarded])
+ 
+@@ -649,7 +650,7 @@
+   var width=number_width(entry[0])
+   blocked.append(Rect2(entry[1]-Vector2(width*0.5+6,18),Vector2(width+12,36)))
+  for e in world.foes+world.wild:
+-  var h=82 if world.root_keeper(e) else world.c_actor_height(e)
++  var h=world.c_actor_height(e)
+   blocked.append(Rect2(e.p-Vector2(41,h+18+(16 if e.id==10 else 0)),Vector2(102,24)))
+  for a in world.effects:
+   if a.size()<4:continue
+--- V26/game20/WorldHUD.gd
++++ V27/game20/WorldHUD.gd
+@@ -202,6 +202,13 @@
+  if world.vault>=0:
+   world.box(605,42,360,52,3)
+   var caption="Muhafız düştü • Çıkış ↑" if world.room_wave==3 else ("Geçit açıldı • Yürü ↑" if world.room_wave>world.room_stage else "%d / 3  •  %s  •  %d"%[world.room_stage+1,world.ROOM_NAMES[world.room_stage],world.wild.size()])
++  # Keep input targets and header geometry exact. This temporary cue remains
++  # legible even when a distant thorn lane runs under the touch controls.
++  if world.art_manual_v27 and world.vault==1 and world.room_stage==2:
++   for e in world.wild:
++    if world.root_keeper(e) and e.warn>0.0:
++     caption="3 / 3 • Diken yayı: yana kaç" if e.fire else "3 / 3 • Kök çemberi: uzaklaş"
++     break
+   world.ink(caption,605,42,1,345)
+  else:
+   world.set_ui_anchor("right")
+--- V26/game20/export_presets.cfg
++++ V27/game20/export_presets.cfg
+@@ -16,8 +16,8 @@
+ architectures/arm64-v8a=true
+ architectures/x86=false
+ architectures/x86_64=false
+-version/code=32
+-version/name="0.26.0-pilot"
++version/code=33
++version/name="0.27.0-pilot"
+ package/unique_name="com.muhammed.canardi"
+ package/name="Canardı"
+ package/signed=true

@@ -1,0 +1,102 @@
+--- a/World.gd
++++ b/World.gd
+@@ -275,6 +275,7 @@
+   pause_return_menu=menu
+   menu="pause"
+   pause_error=""
++ elif menu=="specialization":close_specialization()
+  elif menu=="oath":menu="" if oath_local else "journal"
+  else:menu=""
+ 
+@@ -1289,6 +1290,9 @@
+  if shop_available(menu) and abs(pos.x-576)<180 and abs(pos.y-450)<26:
+   open_economy(menu)
+   return
++ if menu=="specialization":
++  specialization_tap(pos)
++  return
+  if menu=="oath":
+   oath_tap(pos)
+   return
+@@ -1427,11 +1431,18 @@
+  if menu=="" and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_ESCAPE and aim_id<0:
+   handle_back()
+   return
++ if menu=="specialization" and e is InputEventKey:
++  if e.pressed and not e.echo:
++   if e.keycode==KEY_ESCAPE:close_specialization()
++   elif e.keycode==KEY_ENTER:specialization_tap(Vector2(576,514))
++   elif e.keycode in [KEY_1,KEY_2]:specialization_tap(Vector2(387 if e.keycode==KEY_1 else 765,340))
++  return
+  if menu=="oath" and e is InputEventKey:
+   if e.pressed and not e.echo:
+    if e.keycode==KEY_ESCAPE:menu="" if oath_local else "journal"
+    elif e.keycode==KEY_ENTER:oath_tap(Vector2(576,514))
+    elif e.keycode in [KEY_1,KEY_2]:oath_tap(Vector2(387 if e.keycode==KEY_1 else 765,380))
++   elif e.keycode==KEY_U and specialization_eligible():open_specialization()
+   return
+  if menu=="origin" and e is InputEventKey:
+   if e.pressed and not e.echo:
+@@ -3679,6 +3690,7 @@
+ var oath_local=false
+ var oath_city=false
+ var oath_token=-1
++var specialization_pending=0
+ var arrow_cycle=0
+ const COURT=Vector2(1100,1118)
+ const MASTERS=["Kılıç ustası Turgan","İzci Suna","Ayaz bilgesi İlya"]
+@@ -3742,7 +3754,54 @@
+ func can_bind():
+  return oath_local and oath_city and s.trials[role]>=REQUIRED[role]
+ 
++# Late, permanent character choice. Older records keep none until confirmed.
++const SPECIALIZATION_NAMES=["Atılım","Direnç"]
++const SPECIALIZATION_TEXT=[["Atılma hızı ve mesafesi +%6.","Bekleme ve dokunulmazlık değişmez."],["Alınan son hasar en çok %8 azalır.","Küçük hasarlarda yuvarlama uygulanır."]]
++
++func specialization_eligible()->bool:
++ return level()>=10 and s.trials[role]>=REQUIRED[role]
++
++func active_specialization()->int:
++ var choice=int(s.get("specialization",0))
++ return choice if choice>0 and specialization_eligible() else 0
++
++func can_choose_specialization()->bool:
++ return specialization_eligible() and s.get("specialization",0)==0 and oath_local and oath_city and vault<0 and player.distance_to(master_position(true))<86 and at_rest() and cast<=0 and not save_unavailable and not save_warning
++
++func open_specialization():
++ if not specialization_eligible():return
++ specialization_pending=0
++ menu="specialization"
++
++func close_specialization():
++ specialization_pending=0
++ menu="oath"
++
++func specialization_tap(pos):
++ if pos.distance_to(Vector2(990,98))<39 or (abs(pos.x-576)<210 and abs(pos.y-565)<25):
++  close_specialization()
++  return
++ if not can_choose_specialization():return
++ if abs(pos.y-340)<74:
++  for j in 2:
++   if abs(pos.x-387-j*378)<175:specialization_pending=j+1
++  return
++ if specialization_pending==0 or abs(pos.x-576)>210 or abs(pos.y-514)>27:return
++ var had=s.has("specialization")
++ s.specialization=specialization_pending
++ if not save():
++  if had:s.specialization=0
++  else:s.erase("specialization")
++  return
++ specialization_pending=0
++ menu=""
++ sound(795)
++ say(SPECIALIZATION_NAMES[s.specialization-1]+"   •   Kalıcı uzmanlık")
++
+ func oath_tap(pos):
++ if specialization_eligible() and abs(pos.x-576)<210 and abs(pos.y-562)<24:
++  open_specialization()
++  return
+  if pos.distance_to(Vector2(990,98))<39:
+   menu="" if oath_local else "journal"
+   return

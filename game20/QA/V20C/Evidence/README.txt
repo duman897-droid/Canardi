@@ -1,0 +1,1 @@
+Tüm görseller gerçek Godot 4.8 yazılımsal oyun çiziminden alınmıştır. B önce, C birleşik kaynak sonra. Eşleşen konum, zaman ve kamera. Çerçeve ve başlık dışında oyun görüntüsü işlenmedi. Fiziksel Android/gerçek GPU kanıtı değildir.

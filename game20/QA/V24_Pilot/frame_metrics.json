@@ -1,0 +1,363 @@
+{
+  "no": {
+    "bridge_day": {
+      "changed": 5718,
+      "before": {
+        "rgb_colors": 29979,
+        "horiz_change_native": 50.917,
+        "grid_2x2_pct": 84.6,
+        "luma": 104.404,
+        "saturation": 0.4203
+      },
+      "after": {
+        "rgb_colors": 30018,
+        "horiz_change_native": 51.662,
+        "grid_2x2_pct": 84.6,
+        "luma": 104.574,
+        "saturation": 0.4202
+      }
+    },
+    "bridge_night": {
+      "changed": 5728
+    },
+    "forest2_day": {
+      "changed": 6306
+    },
+    "forest_combat": {
+      "changed": 5494
+    },
+    "forest_day": {
+      "changed": 5530,
+      "before": {
+        "rgb_colors": 19330,
+        "horiz_change_native": 46.167,
+        "grid_2x2_pct": 86.802,
+        "luma": 96.662,
+        "saturation": 0.3948
+      },
+      "after": {
+        "rgb_colors": 19365,
+        "horiz_change_native": 46.732,
+        "grid_2x2_pct": 86.801,
+        "luma": 96.636,
+        "saturation": 0.3948
+      }
+    },
+    "forest_night": {
+      "changed": 5526,
+      "before": {
+        "rgb_colors": 17195,
+        "horiz_change_native": 44.702,
+        "grid_2x2_pct": 86.867,
+        "luma": 63.955,
+        "saturation": 0.3708
+      },
+      "after": {
+        "rgb_colors": 17214,
+        "horiz_change_native": 45.279,
+        "grid_2x2_pct": 86.867,
+        "luma": 63.941,
+        "saturation": 0.3709
+      }
+    },
+    "inn_day": {
+      "changed": 12828,
+      "before": {
+        "rgb_colors": 26072,
+        "horiz_change_native": 50.783,
+        "grid_2x2_pct": 86.816,
+        "luma": 109.102,
+        "saturation": 0.4189
+      },
+      "after": {
+        "rgb_colors": 26072,
+        "horiz_change_native": 50.578,
+        "grid_2x2_pct": 86.816,
+        "luma": 108.934,
+        "saturation": 0.4185
+      }
+    },
+    "root_room_0": {
+      "changed": 0,
+      "before": {
+        "rgb_colors": 12228,
+        "horiz_change_native": 22.655,
+        "grid_2x2_pct": 89.518,
+        "luma": 66.373,
+        "saturation": 0.2776
+      },
+      "after": {
+        "rgb_colors": 12228,
+        "horiz_change_native": 22.655,
+        "grid_2x2_pct": 89.518,
+        "luma": 66.373,
+        "saturation": 0.2776
+      }
+    },
+    "root_room_1": {
+      "changed": 0
+    },
+    "root_room_2": {
+      "changed": 0
+    },
+    "scope_city_0": {
+      "changed": 0
+    },
+    "scope_city_1": {
+      "changed": 0
+    },
+    "scope_city_2": {
+      "changed": 0
+    },
+    "scope_city_3": {
+      "changed": 0
+    },
+    "scope_city_4": {
+      "changed": 0
+    },
+    "scope_city_5": {
+      "changed": 0
+    },
+    "scope_city_6": {
+      "changed": 0
+    },
+    "square_day": {
+      "changed": 12970
+    },
+    "square_night": {
+      "changed": 12968
+    },
+    "remote": {
+      "city_4_day": 0,
+      "vault_6_room2": 0,
+      "vault_0_room1": 0,
+      "city_6_night": 0,
+      "city_3_day": 0,
+      "vault_5_room2": 0,
+      "vault_6_room0": 0,
+      "city_2_day": 0,
+      "vault_0_room2": 0,
+      "city_0_night": 0,
+      "vault_5_room0": 0,
+      "city_1_day": 0,
+      "city_5_night": 0,
+      "vault_3_room0": 0,
+      "city_1_hurt": 0,
+      "city_5_hurt": 0,
+      "city_6_day": 0,
+      "vault_2_room1": 0,
+      "city_4_night": 0,
+      "vault_0_room0": 0,
+      "city_4_hurt": 0,
+      "vault_6_room1": 0,
+      "city_2_hurt": 0,
+      "city_2_night": 0,
+      "vault_4_room2": 0,
+      "vault_4_room0": 0,
+      "city_0_day": 0,
+      "city_0_hurt": 0,
+      "city_1_night": 0,
+      "city_6_hurt": 0,
+      "vault_2_room0": 0,
+      "vault_5_room1": 0,
+      "vault_4_room1": 0,
+      "vault_2_room2": 0,
+      "vault_3_room2": 0,
+      "vault_3_room1": 0,
+      "city_3_night": 0,
+      "city_3_hurt": 0,
+      "city_5_day": 0
+    }
+  },
+  "yes": {
+    "bridge_day": {
+      "changed": 7116,
+      "before": {
+        "rgb_colors": 31827,
+        "horiz_change_native": 49.747,
+        "grid_2x2_pct": 87.675,
+        "luma": 106.917,
+        "saturation": 0.4062
+      },
+      "after": {
+        "rgb_colors": 31874,
+        "horiz_change_native": 50.461,
+        "grid_2x2_pct": 87.675,
+        "luma": 107.056,
+        "saturation": 0.4061
+      }
+    },
+    "bridge_night": {
+      "changed": 7127
+    },
+    "forest2_day": {
+      "changed": 7238
+    },
+    "forest_combat": {
+      "changed": 6674
+    },
+    "forest_day": {
+      "changed": 6710,
+      "before": {
+        "rgb_colors": 18953,
+        "horiz_change_native": 46.975,
+        "grid_2x2_pct": 89.437,
+        "luma": 97.473,
+        "saturation": 0.3914
+      },
+      "after": {
+        "rgb_colors": 18982,
+        "horiz_change_native": 47.5,
+        "grid_2x2_pct": 89.437,
+        "luma": 97.449,
+        "saturation": 0.3913
+      }
+    },
+    "forest_night": {
+      "changed": 6710,
+      "before": {
+        "rgb_colors": 16458,
+        "horiz_change_native": 45.583,
+        "grid_2x2_pct": 89.499,
+        "luma": 63.405,
+        "saturation": 0.3665
+      },
+      "after": {
+        "rgb_colors": 16474,
+        "horiz_change_native": 46.108,
+        "grid_2x2_pct": 89.499,
+        "luma": 63.392,
+        "saturation": 0.3666
+      }
+    },
+    "inn_day": {
+      "changed": 12832,
+      "before": {
+        "rgb_colors": 27848,
+        "horiz_change_native": 49.839,
+        "grid_2x2_pct": 89.445,
+        "luma": 110.533,
+        "saturation": 0.4175
+      },
+      "after": {
+        "rgb_colors": 27848,
+        "horiz_change_native": 49.675,
+        "grid_2x2_pct": 89.445,
+        "luma": 110.4,
+        "saturation": 0.4172
+      }
+    },
+    "root_room_0": {
+      "changed": 0,
+      "before": {
+        "rgb_colors": 12117,
+        "horiz_change_native": 19.339,
+        "grid_2x2_pct": 91.625,
+        "luma": 59.487,
+        "saturation": 0.2783
+      },
+      "after": {
+        "rgb_colors": 12117,
+        "horiz_change_native": 19.339,
+        "grid_2x2_pct": 91.625,
+        "luma": 59.487,
+        "saturation": 0.2783
+      }
+    },
+    "root_room_1": {
+      "changed": 0
+    },
+    "root_room_2": {
+      "changed": 0
+    },
+    "scope_city_0": {
+      "changed": 0
+    },
+    "scope_city_1": {
+      "changed": 0
+    },
+    "scope_city_2": {
+      "changed": 0
+    },
+    "scope_city_3": {
+      "changed": 0
+    },
+    "scope_city_4": {
+      "changed": 0
+    },
+    "scope_city_5": {
+      "changed": 0
+    },
+    "scope_city_6": {
+      "changed": 0
+    },
+    "square_day": {
+      "changed": 14201
+    },
+    "square_night": {
+      "changed": 14217
+    },
+    "remote": {
+      "city_4_day": 0,
+      "vault_6_room2": 0,
+      "vault_0_room1": 0,
+      "city_6_night": 0,
+      "city_3_day": 0,
+      "vault_5_room2": 0,
+      "vault_6_room0": 0,
+      "city_2_day": 0,
+      "vault_0_room2": 0,
+      "city_0_night": 0,
+      "vault_5_room0": 0,
+      "city_1_day": 0,
+      "city_5_night": 0,
+      "vault_3_room0": 0,
+      "city_1_hurt": 0,
+      "city_5_hurt": 0,
+      "city_6_day": 0,
+      "vault_2_room1": 0,
+      "city_4_night": 0,
+      "vault_0_room0": 0,
+      "city_4_hurt": 0,
+      "vault_6_room1": 0,
+      "city_2_hurt": 0,
+      "city_2_night": 0,
+      "vault_4_room2": 0,
+      "vault_4_room0": 0,
+      "city_0_day": 0,
+      "city_0_hurt": 0,
+      "city_1_night": 0,
+      "city_6_hurt": 0,
+      "vault_2_room0": 0,
+      "vault_5_room1": 0,
+      "vault_4_room1": 0,
+      "vault_2_room2": 0,
+      "vault_3_room2": 0,
+      "vault_3_room1": 0,
+      "city_3_night": 0,
+      "city_3_hurt": 0,
+      "city_5_day": 0
+    }
+  },
+  "rollback_exact": {
+    "scope_city_6": 0,
+    "scope_city_0": 0,
+    "forest_day": 0,
+    "root_room_0": 0,
+    "forest2_day": 0,
+    "forest_night": 0,
+    "scope_city_4": 0,
+    "root_room_1": 0,
+    "scope_city_5": 0,
+    "square_day": 0,
+    "root_room_2": 0,
+    "inn_day": 0,
+    "square_night": 0,
+    "bridge_day": 0,
+    "scope_city_2": 0,
+    "forest_combat": 0,
+    "bridge_night": 0,
+    "scope_city_3": 0,
+    "scope_city_1": 0
+  }
+}

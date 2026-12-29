@@ -1,0 +1,8 @@
+# V25-Pilot — texture and depth
+V24 source SHA c37d258767a47a041e3bc4646472a263519489f7592b8ca4833b2421fb2f5765 exact 4075 archive entries. New V25 scope: existing Gölgeli Koru, pilot meşe and Kök Labirenti only; village unchanged except genuinely pilot-scoped meşe (if accepted). No other city/vault art, no layout, paths, mechanics, rewards, recording, or APK. V24 stays rollback. V25 flag off should reproduce exact V24. 
+Specialists: v24_tree_art rewrites oak conserving mass/alpha/cover/wind; v24_ground_art separately creates stronger organic forest material while preserving transition metrics; v25_dungeon_art separately local depth/stone/roots including boss art critique. All isolated, source-only work; single integrator runs actual Godot software frame captures and regressions. Reject visual degradation at normal camera.
+FreeGameAssets/itch sources prior investigation inadequate for exact matching original terrain; no cross-game imported texture art, no proprietary reference copy. Original re-author with existing palette and open-source raster tools. 
+
+## Aday kabulü
+Önceki V24b düzleşme reddi tekrar edilmedi. R1 küçük retouch yetersiz; R2 bölgesel 3458/4284 kaynak RGB pikseliyle meşe ışığı, kök olukları ve gölge kümeleri iyileştirildi. Alfa/kapatma maskesi aynı; actual 19 kare OFF ve V24 aynı, R2 actual tree-only görseller incelendi.
+Forest R1 excessive flat mask rejected; R2 65906 exact native RGB textile edits in forest exemplar. Room R1 and R2 rejected, R3 retains warm bronze seal and makes grout subdued. Combined actual normal camera 27/27. Independent visual review accepts 3 scoped changes, caveat existing forest cyan stems, occasional broad camouflage tones and small boss, no reference parity. 

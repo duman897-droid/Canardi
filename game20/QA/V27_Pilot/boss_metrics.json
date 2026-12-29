@@ -1,0 +1,100 @@
+{
+  "no": {
+    "boss": {
+      "rage_middle.png": 23549,
+      "normal_late.png": 23359,
+      "rage_late.png": 24231,
+      "rage_release.png": 14680,
+      "rage_reduced.png": 24251,
+      "normal_middle.png": 23003,
+      "normal_early.png": 22763,
+      "normal_reduced.png": 23359,
+      "normal_release.png": 14516,
+      "rage_early.png": 23275,
+      "initial_idle.png": 15132
+    },
+    "keeper": {
+      "04_fan_warning.png": 21973,
+      "02_slam_warning.png": 22298,
+      "06_fan_flight.png": 14108,
+      "05_fan_release.png": 14379,
+      "01_idle.png": 14884,
+      "03_slam_release.png": 13939
+    },
+    "fan": {
+      "rage_release.png": 13762,
+      "rage_reduced.png": 19962,
+      "normal_reduced.png": 19217,
+      "normal_warning.png": 19981,
+      "normal_release.png": 13762,
+      "rage_warning.png": 21146
+    },
+    "radial_gameplay_contract_exact": true,
+    "keeper_off_vs_v26": {
+      "04_fan_warning.png": 0,
+      "02_slam_warning.png": 0,
+      "06_fan_flight.png": 0,
+      "05_fan_release.png": 0,
+      "01_idle.png": 0,
+      "03_slam_release.png": 0
+    },
+    "fan_off_vs_v26": {
+      "rage_release.png": 0,
+      "rage_reduced.png": 0,
+      "normal_reduced.png": 0,
+      "normal_warning.png": 0,
+      "normal_release.png": 0,
+      "rage_warning.png": 0
+    },
+    "fan_gameplay_contract_exact": true
+  },
+  "yes": {
+    "boss": {
+      "rage_middle.png": 23549,
+      "normal_late.png": 23359,
+      "rage_late.png": 24231,
+      "rage_release.png": 14680,
+      "rage_reduced.png": 24251,
+      "normal_middle.png": 23003,
+      "normal_early.png": 22763,
+      "normal_reduced.png": 23359,
+      "normal_release.png": 14516,
+      "rage_early.png": 23275,
+      "initial_idle.png": 15132
+    },
+    "keeper": {
+      "04_fan_warning.png": 21986,
+      "02_slam_warning.png": 22298,
+      "06_fan_flight.png": 14108,
+      "05_fan_release.png": 14379,
+      "01_idle.png": 14884,
+      "03_slam_release.png": 13939
+    },
+    "fan": {
+      "rage_release.png": 13775,
+      "rage_reduced.png": 19958,
+      "normal_reduced.png": 19226,
+      "normal_warning.png": 19990,
+      "normal_release.png": 13775,
+      "rage_warning.png": 21110
+    },
+    "radial_gameplay_contract_exact": true,
+    "keeper_off_vs_v26": {
+      "04_fan_warning.png": 0,
+      "02_slam_warning.png": 0,
+      "06_fan_flight.png": 0,
+      "05_fan_release.png": 0,
+      "01_idle.png": 0,
+      "03_slam_release.png": 0
+    },
+    "fan_off_vs_v26": {
+      "rage_release.png": 0,
+      "rage_reduced.png": 0,
+      "normal_reduced.png": 0,
+      "normal_warning.png": 0,
+      "normal_release.png": 0,
+      "rage_warning.png": 0
+    },
+    "fan_gameplay_contract_exact": true
+  }
+}

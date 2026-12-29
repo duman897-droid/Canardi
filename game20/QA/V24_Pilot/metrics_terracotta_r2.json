@@ -1,0 +1,30 @@
+{
+  "baseline": {
+    "opaque_alpha_pixel_count": 9007,
+    "solid_bounds": [
+      0,
+      0,
+      109,
+      109
+    ],
+    "rgb_unique": 33,
+    "horizontal_change_percent": 67.26022765693678,
+    "mean_luminance_0_255": 95.66974599755746,
+    "mean_saturation": 0.3733053117782455
+  },
+  "candidate": {
+    "opaque_alpha_pixel_count": 9007,
+    "solid_bounds": [
+      0,
+      0,
+      109,
+      109
+    ],
+    "rgb_unique": 31,
+    "horizontal_change_percent": 62.85360081145047,
+    "mean_luminance_0_255": 92.11564007993783,
+    "mean_saturation": 0.3648984575934746
+  },
+  "alpha_identical": true,
+  "changed_nontransparent_rgb": 3229
+}

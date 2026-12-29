@@ -1,0 +1,2162 @@
+{
+  "heroRun0_s0": {
+    "source_upper": "a3.png",
+    "source_boot": "a3.png",
+    "source_thigh": "a3.png",
+    "original_authored_lower_pose": 0,
+    "role": 0,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "c13f7743a9b51ee6988b8fe00ab6277de82dde5d0c25e39f73bf3b7d25b5e51e",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_s1": {
+    "source_upper": "a1.png",
+    "source_boot": "a3.png",
+    "source_thigh": "a3.png",
+    "original_authored_lower_pose": 1,
+    "role": 0,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "734b0ed322ea14c545735af600719955e61667d49558370e4121a5e6dc6156fc",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_s2": {
+    "source_upper": "a2.png",
+    "source_boot": "a3.png",
+    "source_thigh": "a3.png",
+    "original_authored_lower_pose": 2,
+    "role": 0,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "725008ecae9b8e143da627154a60e6488f980aca2bc9ea35ef580257daefa07a",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_s3": {
+    "source_upper": "a2.png",
+    "source_boot": "a3.png",
+    "source_thigh": "a3.png",
+    "original_authored_lower_pose": 3,
+    "role": 0,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "940aae65995d699df577d1263363310ff6dedfdb304cadbc311d33b32a400705",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_s4": {
+    "source_upper": "a3.png",
+    "source_boot": "a3.png",
+    "source_thigh": "a3.png",
+    "original_authored_lower_pose": 4,
+    "role": 0,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "e8b6b9e405f6d71a78f6ec5213c571f2b9f338dc45c443f1d5aee13ee0c34bde",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_s5": {
+    "source_upper": "a1.png",
+    "source_boot": "a3.png",
+    "source_thigh": "a3.png",
+    "original_authored_lower_pose": 5,
+    "role": 0,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "b5569cd57246c9abc3250f1521e7d4cc8eb09e86849743e1ac095316fcae0d26",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_s6": {
+    "source_upper": "a2.png",
+    "source_boot": "a3.png",
+    "source_thigh": "a3.png",
+    "original_authored_lower_pose": 6,
+    "role": 0,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "789074dc79fa57d54fb2008aea373f94842ae679a52f2a85cc829ec9dae97e06",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_s7": {
+    "source_upper": "a2.png",
+    "source_boot": "a3.png",
+    "source_thigh": "a3.png",
+    "original_authored_lower_pose": 7,
+    "role": 0,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "560c98157fa9d197b15497ee1f89e47b0a1c9d0b04bd1b7751e1e0e1368f7868",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_s0": {
+    "source_upper": "a0.png",
+    "source_boot": "a3.png",
+    "source_thigh": "a3.png",
+    "original_authored_lower_pose": 0,
+    "role": 0,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "e7285a6bcf0cb5e61cefc71f34e0d4ef95e52396f52265978c2c3cb14a360a56",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_s1": {
+    "source_upper": "a0.png",
+    "source_boot": "a3.png",
+    "source_thigh": "a3.png",
+    "original_authored_lower_pose": 1,
+    "role": 0,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "9f6f1c60c2ae10319abce831547a7a3363df6eb7b7a24e2db3b6ecfa9e67a972",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_s2": {
+    "source_upper": "a0.png",
+    "source_boot": "a3.png",
+    "source_thigh": "a3.png",
+    "original_authored_lower_pose": 2,
+    "role": 0,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "36877b80f0fa473809345dc0b65d4f03707fd5edadf1e1aaff9383a002712808",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_s3": {
+    "source_upper": "a0.png",
+    "source_boot": "a3.png",
+    "source_thigh": "a3.png",
+    "original_authored_lower_pose": 3,
+    "role": 0,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "41e20aa163224d821da9ad0e20c16f8e210c7828bd8dc4f68b57cdcdb65909d7",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_s4": {
+    "source_upper": "a0.png",
+    "source_boot": "a3.png",
+    "source_thigh": "a3.png",
+    "original_authored_lower_pose": 4,
+    "role": 0,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "0a488ca6693a22c2360bb62347b27dfd73eaae842c04ff6b5aac1f38d4859530",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_s5": {
+    "source_upper": "a0.png",
+    "source_boot": "a3.png",
+    "source_thigh": "a3.png",
+    "original_authored_lower_pose": 5,
+    "role": 0,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "76c8a099d165bb59baf98f667aa31f52968ef5525b74076f7a46ad47a44b569e",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_s6": {
+    "source_upper": "a0.png",
+    "source_boot": "a3.png",
+    "source_thigh": "a3.png",
+    "original_authored_lower_pose": 6,
+    "role": 0,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "34899df4ebb75e7092bab558f49e209c973adc596d7ca606d3650dff6c636a9f",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_s7": {
+    "source_upper": "a0.png",
+    "source_boot": "a3.png",
+    "source_thigh": "a3.png",
+    "original_authored_lower_pose": 7,
+    "role": 0,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "421bda029d4a08502cb61a63142be069ce8aba12b9da38e42317f420d3bcf646",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_f0": {
+    "source_upper": "w1.png",
+    "source_boot": "w0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 0,
+    "role": 0,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "b930dd2a5629068b63e9906f03da86cfffe8d08a87f3ad585b660e511e5426d3",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_f1": {
+    "source_upper": "w1.png",
+    "source_boot": "w0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 1,
+    "role": 0,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "e2848a1d14ce8df9dcc61b6a5be25e45807ae4fed01abfff8a74e7dc48c281f7",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_f2": {
+    "source_upper": "w2.png",
+    "source_boot": "w0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 2,
+    "role": 0,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "d0b7379e8d4ccbd5dbd8cc702d8750eb9a7e03bdc6880eb4b3b78ea015c5aca8",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_f3": {
+    "source_upper": "w2.png",
+    "source_boot": "w0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 3,
+    "role": 0,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "ad1a0cd0f611d246e1b5d87cdfe4925b3e89668bc261e3a2b027e2819314691e",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_f4": {
+    "source_upper": "w3.png",
+    "source_boot": "w0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 4,
+    "role": 0,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "21774994f7c132b84ca46fc5dc715079b364da736a81cc024b6df66560db1dbc",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_f5": {
+    "source_upper": "w3.png",
+    "source_boot": "w0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 5,
+    "role": 0,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "a97d19bdfdfcd0c27bc558216cc1a4ab01e8d3b62f3448c4aa581e7c12b027f2",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_f6": {
+    "source_upper": "w2.png",
+    "source_boot": "w0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 6,
+    "role": 0,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "c0f4eb966bae783031e99edcdb62bd8d91a1a24b32a7672c3414ed50428d804d",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_f7": {
+    "source_upper": "w2.png",
+    "source_boot": "w0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 7,
+    "role": 0,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "4943f82db46c8d2e03ee3d5a342113ff46432a7e3659766846b4a22abff9c9bf",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_f0": {
+    "source_upper": "w1.png",
+    "source_boot": "w0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 0,
+    "role": 0,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "ee1b7da943790d3c3d151b08d4d31ebac7887a10cc00577bd3a3c6b2121ba4ce",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_f1": {
+    "source_upper": "w1.png",
+    "source_boot": "w0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 1,
+    "role": 0,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "04c3deb67051894891cf503dbf77db250d1fd6f0e71c4ca94897fab8393f933e",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_f2": {
+    "source_upper": "w2.png",
+    "source_boot": "w0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 2,
+    "role": 0,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "c1057e5d8d4200459dcb7f0ecc52f9059cf77932b6fc4deea273370e2803f2a3",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_f3": {
+    "source_upper": "w2.png",
+    "source_boot": "w0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 3,
+    "role": 0,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "5435f318d3f4377b0f683543ee0f2885d438754fac2fde27ff113b0cb69ba7de",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_f4": {
+    "source_upper": "w3.png",
+    "source_boot": "w0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 4,
+    "role": 0,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "1c3f2971e9ba30b25023a6b9d47a3ce2d230eafbc0a33d06d71b06e9487c3cb2",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_f5": {
+    "source_upper": "w3.png",
+    "source_boot": "w0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 5,
+    "role": 0,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "f12ba663e8e849137ece98cae082f624a12627265764854408adc097a6723ed8",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_f6": {
+    "source_upper": "w2.png",
+    "source_boot": "w0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 6,
+    "role": 0,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "ce92f08f1db8e10d9393ffbfe46236fd3c5e24827028c927957e6b6655e34657",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_f7": {
+    "source_upper": "w2.png",
+    "source_boot": "w0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 7,
+    "role": 0,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "061a1827d1c1e96339ba8abec1248e30ffac245f76c522b4619037272f451824",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_b0": {
+    "source_upper": "w5.png",
+    "source_boot": "w4.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 0,
+    "role": 0,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "bb6979b2029464c215b1c046e5b5584fc409ff43249a5248c9ad8d505e59d5b9",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_b1": {
+    "source_upper": "w5.png",
+    "source_boot": "w4.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 1,
+    "role": 0,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "08a6babc91821ee8e4fb7490c380a695eb766d739fe9a054f96f1507f5aa6674",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_b2": {
+    "source_upper": "w6.png",
+    "source_boot": "w4.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 2,
+    "role": 0,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "242091757a113d3693bc696287967e868cb6a714a00d6ae611695c5827c10f7f",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_b3": {
+    "source_upper": "w6.png",
+    "source_boot": "w4.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 3,
+    "role": 0,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "3f1a7906d52591c500a629536abd85d94da4ccf537850fcf7f6f3547591e4280",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_b4": {
+    "source_upper": "w7.png",
+    "source_boot": "w4.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 4,
+    "role": 0,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "b9e3bcbcfceda6ba67896642155638f5e566e02711cdddd625a1049d989d3cd3",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_b5": {
+    "source_upper": "w7.png",
+    "source_boot": "w4.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 5,
+    "role": 0,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "7bb30c854be55a506b3512a2cd5958c61ab96dcc150e7effd77b0727032cba00",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_b6": {
+    "source_upper": "w6.png",
+    "source_boot": "w4.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 6,
+    "role": 0,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "6b907a7690ff5e1e2b1c73c8707f32b4dc7b610a349c5f47c1c3cfcef82740d1",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun0_b7": {
+    "source_upper": "w6.png",
+    "source_boot": "w4.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 7,
+    "role": 0,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "fcd9dde3b949d8c76068ae72b2b063ae29c73a4c77387584089aaf0b4a675d76",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_b0": {
+    "source_upper": "w5.png",
+    "source_boot": "w4.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 0,
+    "role": 0,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "e441a1dd84a5a3dd67633b988e74ca6794f0855fd8006e3a6998f3ba7521289e",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_b1": {
+    "source_upper": "w5.png",
+    "source_boot": "w4.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 1,
+    "role": 0,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "8e06ab9b6b52f01d11f0960fb68e5cab3918079e93661233584ce28de75e95ad",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_b2": {
+    "source_upper": "w6.png",
+    "source_boot": "w4.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 2,
+    "role": 0,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "c4bb2a2fc434f0eb3c0586c4c9e2d88e1722cd190e3c66a99a4ac7360cc8d2f7",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_b3": {
+    "source_upper": "w6.png",
+    "source_boot": "w4.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 3,
+    "role": 0,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "df0a5f254967b73394d088f038a6fa5ae51fb47d506f779c41d31b6a4385e152",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_b4": {
+    "source_upper": "w7.png",
+    "source_boot": "w4.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 4,
+    "role": 0,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "bf3be9671dfc3fa44aa0d70e1ffe036c2beb2c77a7cfd55f2ce4b1e33bd8dbb7",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_b5": {
+    "source_upper": "w7.png",
+    "source_boot": "w4.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 5,
+    "role": 0,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "062d1ff910ddf41e899fb72e7512ec2a040cffaeb7e9ea536586c72963876466",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_b6": {
+    "source_upper": "w6.png",
+    "source_boot": "w4.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 6,
+    "role": 0,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "36a0188eb31518e3ddb65214651e44279917ebaa6378882bc71f72971ebf45d7",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk0_b7": {
+    "source_upper": "w6.png",
+    "source_boot": "w4.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 7,
+    "role": 0,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "1f9b0423daf0010365b2afd27cd1f37e65184adf815b009435a69f3c70cd03b9",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_s0": {
+    "source_upper": "hero5.png",
+    "source_boot": "hero4.png",
+    "source_thigh": "hero4.png",
+    "original_authored_lower_pose": 0,
+    "role": 1,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "2364333a58a85f3c258d5f23222e2cd6ce0a995d1cdcfe023bc8f8cb7e3429d3",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_s1": {
+    "source_upper": "hero5.png",
+    "source_boot": "hero4.png",
+    "source_thigh": "hero4.png",
+    "original_authored_lower_pose": 1,
+    "role": 1,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "7330ea96e3e8fa006f79e6032bd715b5bac2bbf6f206d094c55ca4e06bf05fbb",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_s2": {
+    "source_upper": "hero4.png",
+    "source_boot": "hero4.png",
+    "source_thigh": "hero4.png",
+    "original_authored_lower_pose": 2,
+    "role": 1,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "fdd13dcc94c7b93c7c64d4c8ac8c4868fea7fa4ee3d900bab6723cc868efa0fc",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_s3": {
+    "source_upper": "hero4.png",
+    "source_boot": "hero4.png",
+    "source_thigh": "hero4.png",
+    "original_authored_lower_pose": 3,
+    "role": 1,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "f4e37b6290f4df2a18a1509c686deae85691da2fd810d9d1058f4a31c61bc6fc",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_s4": {
+    "source_upper": "hero5.png",
+    "source_boot": "hero4.png",
+    "source_thigh": "hero4.png",
+    "original_authored_lower_pose": 4,
+    "role": 1,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "41c924d307f8ea250c95cbb4134f77501d3b7acfa65af6de1a2a1038db27f417",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_s5": {
+    "source_upper": "hero5.png",
+    "source_boot": "hero4.png",
+    "source_thigh": "hero4.png",
+    "original_authored_lower_pose": 5,
+    "role": 1,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "9f5f497cdfdcfe50aee8e4c8855a074ee8cb93b7b1442ad97f5b63c39d21a9be",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_s6": {
+    "source_upper": "hero4.png",
+    "source_boot": "hero4.png",
+    "source_thigh": "hero4.png",
+    "original_authored_lower_pose": 6,
+    "role": 1,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "24b467c9e83d052d7e3623cb5a3c5adbc46979e52beece0a2f6ba5e982fc3a2b",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_s7": {
+    "source_upper": "hero4.png",
+    "source_boot": "hero4.png",
+    "source_thigh": "hero4.png",
+    "original_authored_lower_pose": 7,
+    "role": 1,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "3a90be0cc1890df3789bde6915509d9ec17029babbe27820b3f8b35b63f600b0",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_s0": {
+    "source_upper": "hero5.png",
+    "source_boot": "hero4.png",
+    "source_thigh": "hero4.png",
+    "original_authored_lower_pose": 0,
+    "role": 1,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "1903d8ba5e59d189e697afcf7496f489ef88d33a3d54f5aa583111cbf7881a1c",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_s1": {
+    "source_upper": "hero5.png",
+    "source_boot": "hero4.png",
+    "source_thigh": "hero4.png",
+    "original_authored_lower_pose": 1,
+    "role": 1,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "9a15ffd02f06349d81c18c4823c834049e00592aa8818673aa3113dfca2257f9",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_s2": {
+    "source_upper": "hero4.png",
+    "source_boot": "hero4.png",
+    "source_thigh": "hero4.png",
+    "original_authored_lower_pose": 2,
+    "role": 1,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "471db9d7566c898ff208bf43829ee7dc0d01d37da45fd01ac2bfda7b810a3763",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_s3": {
+    "source_upper": "hero4.png",
+    "source_boot": "hero4.png",
+    "source_thigh": "hero4.png",
+    "original_authored_lower_pose": 3,
+    "role": 1,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "1fb1cef3cd04c8b289aa66d97bd101f6114ec7e4acf93f1b3e33bab222a5f59c",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_s4": {
+    "source_upper": "hero5.png",
+    "source_boot": "hero4.png",
+    "source_thigh": "hero4.png",
+    "original_authored_lower_pose": 4,
+    "role": 1,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "c2d3a645cc5b2da335c6fbc7f013e9edb7e118e97bafa08edbeafa8eb25981b6",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_s5": {
+    "source_upper": "hero5.png",
+    "source_boot": "hero4.png",
+    "source_thigh": "hero4.png",
+    "original_authored_lower_pose": 5,
+    "role": 1,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "229b7608335ca38770b37b85fe045362100cb6fe0a1d5cd7f8f0c0b3ed67ba73",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_s6": {
+    "source_upper": "hero4.png",
+    "source_boot": "hero4.png",
+    "source_thigh": "hero4.png",
+    "original_authored_lower_pose": 6,
+    "role": 1,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "69e169b205274550acadd66c511f5a1098311709b9c6eeaa69d1a4b533538ba1",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_s7": {
+    "source_upper": "hero4.png",
+    "source_boot": "hero4.png",
+    "source_thigh": "hero4.png",
+    "original_authored_lower_pose": 7,
+    "role": 1,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "f138b9c38092e7a6af21f2e5407a8c9175cb53f45764a30f77701fad12392087",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_f0": {
+    "source_upper": "hero1.png",
+    "source_boot": "hero0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 0,
+    "role": 1,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "98118bf93518f36746f1eeacc24ea382972892b7f189b228ccff766fea4b10ab",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_f1": {
+    "source_upper": "hero1.png",
+    "source_boot": "hero0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 1,
+    "role": 1,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "956927b140b3e1f9d94ae85cb1c3addc089a59216d567938fb65126930d96980",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_f2": {
+    "source_upper": "hero0.png",
+    "source_boot": "hero0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 2,
+    "role": 1,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "bd81b6e8b4d70e811ef8883532f5778c0bad816abcf4b9cab6668da69de8d5da",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_f3": {
+    "source_upper": "hero0.png",
+    "source_boot": "hero0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 3,
+    "role": 1,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "5c42d57dec8f0e8ec722208280e004b07019f9385061bbf25d25c24d44f4c0f8",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_f4": {
+    "source_upper": "hero1.png",
+    "source_boot": "hero0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 4,
+    "role": 1,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "5ad7d10d4c27ad5afdf8ec4fb501b9fb5ed5b674b0e26624f325e2da403498fd",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_f5": {
+    "source_upper": "hero1.png",
+    "source_boot": "hero0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 5,
+    "role": 1,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "670743cade2596fc70061f2e333a5d171962788d454e116aacc5e23a4ee570cd",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_f6": {
+    "source_upper": "hero0.png",
+    "source_boot": "hero0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 6,
+    "role": 1,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "0e3a9b629f87216e992f2b6478d93ac83e63ed1796047c3a1992f9f5593c550f",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_f7": {
+    "source_upper": "hero0.png",
+    "source_boot": "hero0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 7,
+    "role": 1,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "59260ffd9529f667a4e57dde91b262f3c3eb6fc4ac4047a54abf2d4e965cbc68",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_f0": {
+    "source_upper": "hero1.png",
+    "source_boot": "hero0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 0,
+    "role": 1,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "a0482b6bda574f2cf470a9c19a75b922d49f64e099f5285a1b58c99735ee2741",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_f1": {
+    "source_upper": "hero1.png",
+    "source_boot": "hero0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 1,
+    "role": 1,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "95d445df542b073a43af705219cee50366845373adf4244edb4f1aa345e625ae",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_f2": {
+    "source_upper": "hero0.png",
+    "source_boot": "hero0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 2,
+    "role": 1,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "de1857d85cf2ff3867df66a3b33f9d39274cd9f78c6577961dabc088d00c9a1d",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_f3": {
+    "source_upper": "hero0.png",
+    "source_boot": "hero0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 3,
+    "role": 1,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "2ac5368dbc002172811b4e73ad3785b881f5a94dd8b0c54c1eb54d06807f02be",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_f4": {
+    "source_upper": "hero1.png",
+    "source_boot": "hero0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 4,
+    "role": 1,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "07f641a3c99910c646b5f1e262b2b78338efe1380848ccb780a6403967c3c013",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_f5": {
+    "source_upper": "hero1.png",
+    "source_boot": "hero0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 5,
+    "role": 1,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "a735e8d149426ab1a74a8288ac3297e58862dd5bcf8d418df0b1e27be830e29a",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_f6": {
+    "source_upper": "hero0.png",
+    "source_boot": "hero0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 6,
+    "role": 1,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "075e1cbf2551031a964177d57793fab8252124b8e6f2f6b3aa0e9d6b1ad17978",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_f7": {
+    "source_upper": "hero0.png",
+    "source_boot": "hero0.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 7,
+    "role": 1,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "6587c4877e994d87737abcdfd27944ce154c5daead80c4d3253a36bfcf24424f",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_b0": {
+    "source_upper": "hero3.png",
+    "source_boot": "hero2.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 0,
+    "role": 1,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "9d57224fe3a8a63cc469b428468ce6a16aa6b79ec4c21608ba15c90863e962d7",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_b1": {
+    "source_upper": "hero3.png",
+    "source_boot": "hero2.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 1,
+    "role": 1,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "08bd3edc580a2a4824239612b0d2173bfb0352e7b3b5f4a0c5c69875f98c94a7",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_b2": {
+    "source_upper": "hero2.png",
+    "source_boot": "hero2.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 2,
+    "role": 1,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "8e9348234d59dc83cc1d095434b5e44fb43381af08708266f37c9dfe0afee3c9",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_b3": {
+    "source_upper": "hero2.png",
+    "source_boot": "hero2.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 3,
+    "role": 1,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "9ab3924be9478c02e1bd404e0e16d82d9e84d42af15e1475b43e2e6f96378b30",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_b4": {
+    "source_upper": "hero3.png",
+    "source_boot": "hero2.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 4,
+    "role": 1,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "044200d4eb76c926b54b5b39baee9cabd7bed87413a7479a3189dac61d7cd554",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_b5": {
+    "source_upper": "hero3.png",
+    "source_boot": "hero2.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 5,
+    "role": 1,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "85f692cdf81ec320f7161c378176b954d385db8fb2851f6ecd8c60c024127890",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_b6": {
+    "source_upper": "hero2.png",
+    "source_boot": "hero2.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 6,
+    "role": 1,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "e273b99cd05d015f91bdb6b07685c4234ac6c4cd137e0bdb4824cd5498a8281a",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun1_b7": {
+    "source_upper": "hero2.png",
+    "source_boot": "hero2.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 7,
+    "role": 1,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "b9a89fb63e9a2f2ba40f8065a03e4fa51c866d81089ce647baf4b6283198dae1",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_b0": {
+    "source_upper": "hero3.png",
+    "source_boot": "hero2.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 0,
+    "role": 1,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "a59ef83a1ff37fa5a693cc6100293baabf9115f1a50316a615ac58acc3752ec8",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_b1": {
+    "source_upper": "hero3.png",
+    "source_boot": "hero2.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 1,
+    "role": 1,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "59ebc8c0da316622b53e310fb85584518fc73440cf3a3e2ef271743954bd563a",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_b2": {
+    "source_upper": "hero2.png",
+    "source_boot": "hero2.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 2,
+    "role": 1,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "dc35a427ccd5677fd68bb6f013d3d270ca0c9f38ef19975c2671ed3ee280e93d",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_b3": {
+    "source_upper": "hero2.png",
+    "source_boot": "hero2.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 3,
+    "role": 1,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "dd8593363e914cf2b78e37feb32a1d765a3508066eb1313158ab2eeb38765205",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_b4": {
+    "source_upper": "hero3.png",
+    "source_boot": "hero2.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 4,
+    "role": 1,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "ba3911f80046205257eb7987ca0054b851dff87d47c99a8722ba5cbbb3edc9b3",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_b5": {
+    "source_upper": "hero3.png",
+    "source_boot": "hero2.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 5,
+    "role": 1,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "d6a0dfbb83b854148993b5f9506983fcaddca72470f52071a394ba56d661321c",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_b6": {
+    "source_upper": "hero2.png",
+    "source_boot": "hero2.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 6,
+    "role": 1,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "6ce890964352614b910b0fdd514354323357dc8a3f6d5c10c4bc2ddf50e4f0e9",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk1_b7": {
+    "source_upper": "hero2.png",
+    "source_boot": "hero2.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 7,
+    "role": 1,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "34830669f1a3fd319f9f5b27181873f9709fec6ad659936074ca9b3d5e5567ff",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_s0": {
+    "source_upper": "hero13.png",
+    "source_boot": "hero12.png",
+    "source_thigh": "hero12.png",
+    "original_authored_lower_pose": 0,
+    "role": 2,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "c3e9f34a967feff53ab4d19b09d079b4628dd53f12e0db1379c98c1e647d416d",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_s1": {
+    "source_upper": "hero13.png",
+    "source_boot": "hero12.png",
+    "source_thigh": "hero12.png",
+    "original_authored_lower_pose": 1,
+    "role": 2,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "028fffbd1c3aaef7c2fe29826d5b42a7d1ec12f50a2f3ea42dba9c27c41c99ca",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_s2": {
+    "source_upper": "hero12.png",
+    "source_boot": "hero12.png",
+    "source_thigh": "hero12.png",
+    "original_authored_lower_pose": 2,
+    "role": 2,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "832a00e39e1ee8f41440fc6540e969c608e07ea62c57530609468af69ad51d6a",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_s3": {
+    "source_upper": "hero12.png",
+    "source_boot": "hero12.png",
+    "source_thigh": "hero12.png",
+    "original_authored_lower_pose": 3,
+    "role": 2,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "5e0b783024d019674748b489620bf625b1a8b11de6d6f1e8d923b3b863fb306b",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_s4": {
+    "source_upper": "hero13.png",
+    "source_boot": "hero12.png",
+    "source_thigh": "hero12.png",
+    "original_authored_lower_pose": 4,
+    "role": 2,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "1e30df2dbe5e8e78b40e552075135b7de1f74f73887d89cc99829b5ea60d5bb3",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_s5": {
+    "source_upper": "hero13.png",
+    "source_boot": "hero12.png",
+    "source_thigh": "hero12.png",
+    "original_authored_lower_pose": 5,
+    "role": 2,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "e363cf558d51dabc9a6208c0438b8e333aa51036199916bc81122816ca4bccae",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_s6": {
+    "source_upper": "hero12.png",
+    "source_boot": "hero12.png",
+    "source_thigh": "hero12.png",
+    "original_authored_lower_pose": 6,
+    "role": 2,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "c2b69a7e4a9cc7c575ed591a3489bae36cd562f7707a062e17c3917c901a57e9",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_s7": {
+    "source_upper": "hero12.png",
+    "source_boot": "hero12.png",
+    "source_thigh": "hero12.png",
+    "original_authored_lower_pose": 7,
+    "role": 2,
+    "direction": "s",
+    "kind": "Run",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "3aa859d2cd548ba789a17e97c3794e2639cccec7795081d8dac73179afc25c82",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_s0": {
+    "source_upper": "hero13.png",
+    "source_boot": "hero12.png",
+    "source_thigh": "hero12.png",
+    "original_authored_lower_pose": 0,
+    "role": 2,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "16b7169755d168d489847fc2c0a8b1041db8572566e757280e8b506d8977f6a7",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_s1": {
+    "source_upper": "hero13.png",
+    "source_boot": "hero12.png",
+    "source_thigh": "hero12.png",
+    "original_authored_lower_pose": 1,
+    "role": 2,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "636c6ec69d5ab98e6aa4db678f0c0d5f177335dd359f5278797c94df7eee8e4d",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_s2": {
+    "source_upper": "hero12.png",
+    "source_boot": "hero12.png",
+    "source_thigh": "hero12.png",
+    "original_authored_lower_pose": 2,
+    "role": 2,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "20d9c2cf8d399fb92322a4fabe94933aa83b30b3ad93be6a657a454ed9eae06d",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_s3": {
+    "source_upper": "hero12.png",
+    "source_boot": "hero12.png",
+    "source_thigh": "hero12.png",
+    "original_authored_lower_pose": 3,
+    "role": 2,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "5925a3d17b808d42cc8f5f943a262efc8aa9a81d19a79ce5bc76fef295086579",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_s4": {
+    "source_upper": "hero13.png",
+    "source_boot": "hero12.png",
+    "source_thigh": "hero12.png",
+    "original_authored_lower_pose": 4,
+    "role": 2,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "33b6c2078f66d2ff7f62ef8057d09cc3ea0f97e70d701ec1938857c6fff40f7d",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_s5": {
+    "source_upper": "hero13.png",
+    "source_boot": "hero12.png",
+    "source_thigh": "hero12.png",
+    "original_authored_lower_pose": 5,
+    "role": 2,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "fe25155ad72b31dbcb24df5699cafe52310f64d02803d965be3e96234adb283d",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_s6": {
+    "source_upper": "hero12.png",
+    "source_boot": "hero12.png",
+    "source_thigh": "hero12.png",
+    "original_authored_lower_pose": 6,
+    "role": 2,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "e511cfb9211786cf40b6d7bdfb032118d74603941deb8b5d0651a8db04c44c38",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_s7": {
+    "source_upper": "hero12.png",
+    "source_boot": "hero12.png",
+    "source_thigh": "hero12.png",
+    "original_authored_lower_pose": 7,
+    "role": 2,
+    "direction": "s",
+    "kind": "Walk",
+    "size": [
+      144,
+      128
+    ],
+    "sha256": "7b8efb889e7c9aac8b9e3f6dfbff8e983599a730c9ba550e3bffc796fd5d5c10",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_f0": {
+    "source_upper": "hero9.png",
+    "source_boot": "hero8.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 0,
+    "role": 2,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "5f085c61bcb8485af18936275fe582a93e15c1410b65ceaa13d10118e6d011f0",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_f1": {
+    "source_upper": "hero9.png",
+    "source_boot": "hero8.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 1,
+    "role": 2,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "266f9b5b47a48d071ff8f3bfb945e8a31b4a13d7a7724df27d38f62d9cf7e882",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_f2": {
+    "source_upper": "hero8.png",
+    "source_boot": "hero8.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 2,
+    "role": 2,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "8229174154537200ca2a3363976e041a1e28585b2ab54fb090b06e0a9d8a9ba5",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_f3": {
+    "source_upper": "hero8.png",
+    "source_boot": "hero8.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 3,
+    "role": 2,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "ee4d590e03b50b671fc9cc3dd1d8993f16b396d5bb29ea26bdff6de53d1de920",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_f4": {
+    "source_upper": "hero9.png",
+    "source_boot": "hero8.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 4,
+    "role": 2,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "1b7b69fc99978fbcf6b3f146af1fae46d95cddd9cfb455bfd6ce091dbd6042fe",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_f5": {
+    "source_upper": "hero9.png",
+    "source_boot": "hero8.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 5,
+    "role": 2,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "53454e53d188768cd1053e22c23d1c3da1bc02e50695133b656ef7e12e35d4e2",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_f6": {
+    "source_upper": "hero8.png",
+    "source_boot": "hero8.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 6,
+    "role": 2,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "2c0aacf2295f54d478cc6b67c4a9a78e2ccb06341139e7bba0ca9adc7571678d",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_f7": {
+    "source_upper": "hero8.png",
+    "source_boot": "hero8.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 7,
+    "role": 2,
+    "direction": "f",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "26dc839e8d2e3cd872ee864aa9ad617d0d81fdde38867230723d4aa46c793786",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_f0": {
+    "source_upper": "hero9.png",
+    "source_boot": "hero8.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 0,
+    "role": 2,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "6ed45aec6cdd7bd71c1d2d50ecc8741b14f7165ca2383b136796c7ce35d7b395",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_f1": {
+    "source_upper": "hero9.png",
+    "source_boot": "hero8.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 1,
+    "role": 2,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "ca186141ae6cab83435238beaaa613539460f2050ea26cb0955049e0ae2bb1f9",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_f2": {
+    "source_upper": "hero8.png",
+    "source_boot": "hero8.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 2,
+    "role": 2,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "52043ad36d31cf2439bff46f73369e91b7885a2c0812b8f11cad1b3b2ae803d2",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_f3": {
+    "source_upper": "hero8.png",
+    "source_boot": "hero8.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 3,
+    "role": 2,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "50e930bcb627552eb1fd7396a3bec2874146b28135749c45fd3a433af0befae5",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_f4": {
+    "source_upper": "hero9.png",
+    "source_boot": "hero8.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 4,
+    "role": 2,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "75e75a7d789dd7c108c3a7384a2076193b672210f337bc61e6a51519d1aa8ed9",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_f5": {
+    "source_upper": "hero9.png",
+    "source_boot": "hero8.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 5,
+    "role": 2,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "f74976050d76608341e717eceea6364ad7a95f36abf40acac13f420834a4665d",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_f6": {
+    "source_upper": "hero8.png",
+    "source_boot": "hero8.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 6,
+    "role": 2,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "35efed643771b90208dab93de991568b221c892282d1590f5328a66a9d941b34",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_f7": {
+    "source_upper": "hero8.png",
+    "source_boot": "hero8.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 7,
+    "role": 2,
+    "direction": "f",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "2daf5361eedefa252bfec5243ff3ec913f27eeecc0aaa0507387b4985f22f66e",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_b0": {
+    "source_upper": "hero11.png",
+    "source_boot": "hero10.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 0,
+    "role": 2,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "40f5f2b4a0a5087a8457e43ed2ebae990dfde2f150b0045301cd9ad2a8f2e1c0",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_b1": {
+    "source_upper": "hero11.png",
+    "source_boot": "hero10.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 1,
+    "role": 2,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "17b8a66abd24b989c8004034579c773bbbebb5c044e3ad594673820601f959a1",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_b2": {
+    "source_upper": "hero10.png",
+    "source_boot": "hero10.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 2,
+    "role": 2,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "9904c434eae03ad68dd4ef7dcc89db87a7022903ae2b83cd0fe780c97baa8be1",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_b3": {
+    "source_upper": "hero10.png",
+    "source_boot": "hero10.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 3,
+    "role": 2,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "04dc349321a1a849757ba421c3739782376242daf110ef396fe2018c3d5074f0",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_b4": {
+    "source_upper": "hero11.png",
+    "source_boot": "hero10.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 4,
+    "role": 2,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "0aaee50746b4631ba9ef773a4bd42920c9b19dbbe42305dd6ee98cffdca8cbe6",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_b5": {
+    "source_upper": "hero11.png",
+    "source_boot": "hero10.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 5,
+    "role": 2,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "23f57f268fe7ce6c68cd2c114a7d9a7eb72aaff85085e56d2a2d1c6a2491e34f",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_b6": {
+    "source_upper": "hero10.png",
+    "source_boot": "hero10.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 6,
+    "role": 2,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "af83d9140ddd8f9f2abb6267946f9665bf54bcbde4a97f696b342425f18b0fd1",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroRun2_b7": {
+    "source_upper": "hero10.png",
+    "source_boot": "hero10.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 7,
+    "role": 2,
+    "direction": "b",
+    "kind": "Run",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "726542fc0dce51f7a473661e8ffc473463f17d281522de06172d74bc0800d08f",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_b0": {
+    "source_upper": "hero11.png",
+    "source_boot": "hero10.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 0,
+    "role": 2,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "829741bb6be01642a4cc15b9cb325d0edccf5fac4b0f631b2fc26d07160e0ba4",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_b1": {
+    "source_upper": "hero11.png",
+    "source_boot": "hero10.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 1,
+    "role": 2,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "ac00aa08b137a7f405079aa0597e31c9595170388775727336d9af4b36b527ec",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_b2": {
+    "source_upper": "hero10.png",
+    "source_boot": "hero10.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 2,
+    "role": 2,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "3c4547978120007de98b878e8938b950109548683838bda0423b153ea2e8c9a5",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_b3": {
+    "source_upper": "hero10.png",
+    "source_boot": "hero10.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 3,
+    "role": 2,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "26b8fa8c0dec3ec004998d24e0a434f5564cfd1dfe853dbe48329a04e7f7f624",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_b4": {
+    "source_upper": "hero11.png",
+    "source_boot": "hero10.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 4,
+    "role": 2,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "a357afe169e76c480c1d395422a69a774996a7d0755d213dba158987d70a1416",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_b5": {
+    "source_upper": "hero11.png",
+    "source_boot": "hero10.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 5,
+    "role": 2,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "f26dc73614b3a5030ba6699aa8ceea88d80c62a75ce2bd1966986f261f9985b2",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_b6": {
+    "source_upper": "hero10.png",
+    "source_boot": "hero10.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 6,
+    "role": 2,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "c6bdf4862e83eb84a102785d2435c7696cbb6b701909511dbebb55ad31525422",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  },
+  "heroWalk2_b7": {
+    "source_upper": "hero10.png",
+    "source_boot": "hero10.png",
+    "source_thigh": "authored polygons",
+    "original_authored_lower_pose": 7,
+    "role": 2,
+    "direction": "b",
+    "kind": "Walk",
+    "size": [
+      112,
+      128
+    ],
+    "sha256": "d705ff42ba5d1918273310be68f119cd66abae7b331b4f376fab7f804f4ee4f9",
+    "license": "Derived exclusively from existing Canardi project-owned approved sprites; new limb drawings and phase paths by project, no external source."
+  }
+}

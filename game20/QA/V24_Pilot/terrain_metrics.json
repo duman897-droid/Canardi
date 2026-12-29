@@ -1,0 +1,93 @@
+{
+  "changed_pixels": 12847,
+  "outside_scope": 0,
+  "outside_strict_interior": 0,
+  "max_changed_pixel_saturation": 0.4678362573099415,
+  "source_alpha": "RGB source & output, unchanged format/bounds",
+  "tiles": {
+    "203": 1999,
+    "204": 3077,
+    "205": 2851,
+    "206": 7,
+    "227": 578,
+    "228": 2131,
+    "229": 2196,
+    "230": 8
+  },
+  "samples": {
+    "water": {
+      "before": {
+        "colors": 5,
+        "horizontal_change_pct": 8.5,
+        "mean_saturation": 0.4531,
+        "mean_luma": 123.046
+      },
+      "after": {
+        "colors": 5,
+        "horizontal_change_pct": 13.07,
+        "mean_saturation": 0.4528,
+        "mean_luma": 124.236
+      }
+    },
+    "road": {
+      "before": {
+        "colors": 5,
+        "horizontal_change_pct": 10.35,
+        "mean_saturation": 0.343,
+        "mean_luma": 132.372
+      },
+      "after": {
+        "colors": 7,
+        "horizontal_change_pct": 13.31,
+        "mean_saturation": 0.3424,
+        "mean_luma": 132.613
+      }
+    },
+    "foliage": {
+      "before": {
+        "colors": 5,
+        "horizontal_change_pct": 20.02,
+        "mean_saturation": 0.3896,
+        "mean_luma": 94.927
+      },
+      "after": {
+        "colors": 5,
+        "horizontal_change_pct": 21.09,
+        "mean_saturation": 0.3896,
+        "mean_luma": 94.785
+      }
+    }
+  },
+  "river_seam_before": {
+    "n": 101,
+    "mean_abs_RGB_sum": 2.01980198019802,
+    "nonzero": 2
+  },
+  "river_seam_after": {
+    "n": 101,
+    "mean_abs_RGB_sum": 2.01980198019802,
+    "nonzero": 2
+  },
+  "forest_frozen_pairs_before_x": {
+    "pairs": 33,
+    "mean_abs_rgb_sum": 15.121212121212121,
+    "identical": 28
+  },
+  "forest_frozen_pairs_before_y": {
+    "pairs": 435,
+    "mean_abs_rgb_sum": 23.94712643678161,
+    "identical": 316
+  },
+  "forest_frozen_pairs_after_x": {
+    "pairs": 33,
+    "mean_abs_rgb_sum": 15.121212121212121,
+    "identical": 28
+  },
+  "forest_frozen_pairs_after_y": {
+    "pairs": 435,
+    "mean_abs_rgb_sum": 23.94712643678161,
+    "identical": 316
+  },
+  "R1_new_dark_water_pixels": 411,
+  "R2_new_dark_water_pixels": 99
+}

@@ -1,0 +1,206 @@
+--- a/Frontier.gd
++++ b/Frontier.gd
+@@ -17,6 +17,14 @@
+ const MAXIMUM=Vector2(16200,9210)
+ var cells={}
+ var center=Vector2i(999,999)
++# One speculative bordering row/column. Never participate in active simulation.
++var pending_cells={}
++var pending_step={}
++var pending_direction=Vector2i.ZERO
++var last_stream_pos=Vector2.INF
++const PREWARM_DISTANCE=184.0
++const PREWARM_BUDGET_USEC=950
++const GENERATION_CHUNK=8
+ var bridges=[]
+ var sites=[]
+ var wild=[]
+@@ -67,12 +75,12 @@
+  return 80-generation_guide.get_pixel(clampi(floori((p.x+12000)/16),0,1799),clampi(floori((p.y+9600)/16),0,1199)).g8
+ 
+ func setup_world():
+- guide=tex("guide").get_image()
+- generation_guide=tex("generationGuide").get_image()
++ guide=load("res://art/guide.png").get_image()
++ generation_guide=load("res://art/generationGuide.png").get_image()
+  for y in CROSSINGS:bridges.append(Vector2(river_x(float(y)),y))
+ 
+  for k in ResourceLoader.list_directory("res://art/"):
+-  if not k.begins_with("land") and k.ends_with(".png"):tex(k.trim_suffix(".png"))
++  if not k.begins_with("land") and k.ends_with(".png") and k not in ["guide.png","generationGuide.png"]:tex(k.trim_suffix(".png"))
+  for j in 9:wind_frames("crown"+str(j))
+  for k in ["crownPilot0","crownPilot2","crownPilot4","crownPilot8"]:wind_frames(k)
+  for i in 9:
+@@ -119,7 +127,7 @@
+    if den_home_open(q,footprints,bounded):return q
+  return Vector2.INF
+ 
+-func sector(c:Vector2i):
++func sector_begin(c:Vector2i):
+  var g=RandomNumberGenerator.new()
+  g.seed=28477+(c.x+40)*1003+(c.y+40)*271697
+  var items=[]
+@@ -131,7 +139,29 @@
+  for r in RAIDS:
+   if r.distance_to(start+Vector2(300,300))<965:nearby.append(r)
+  var amount=g.randi_range(12,38)
+- for i in 214:
++ # A conservative bounding box eliminates distant planned sites from the
++ # 214 placement checks without changing any exact distance predicate.
++ var near_cities=[]
++ var near_landmarks=[]
++ for i in 7:
++  var d=(CITIES[i]-(start+Vector2(300,300))).abs()
++  if d.x<=970 and d.y<=830:near_cities.append(CITIES[i])
++  for a in LANDMARKS[i]:
++   d=(a-(start+Vector2(300,300))).abs()
++   if d.x<=595 and d.y<=595:near_landmarks.append(a)
++ return {"near_cities":near_cities,"near_landmarks":near_landmarks,"c":c,"g":g,"items":items,"blocks":blocks,"floor_items":floor_items,"drops":drops,"start":start,"nearby":nearby,"amount":amount,"next":0}
++
++func sector_items(state,limit):
++ var g=state.g
++ var items=state.items
++ var blocks=state.blocks
++ var floor_items=state.floor_items
++ var drops=state.drops
++ var start=state.start
++ var nearby=state.nearby
++ var amount=state.amount
++ var stop=mini(214,state.next+limit)
++ for i in range(state.next,stop):
+   var p=start+Vector2(g.randi_range(0,599),g.randi_range(0,599))
+   var village=p.x>285 and p.x<2850 and p.y>465 and p.y<1300
+   if water(p):continue
+@@ -141,7 +171,18 @@
+     dock=true
+     break
+   if dock:continue
+-  if planned_site(p):continue
++  var planned=false
++  for city in state.near_cities:
++   var d=(p-city).abs()
++   if d.x<670 and d.y<530:
++    planned=true
++    break
++  if not planned:
++   for site in state.near_landmarks:
++    if p.distance_squared_to(site)<295*295:
++     planned=true
++     break
++  if planned:continue
+   var b=biome(p)
+   var lane=generation_lanes(p)
+ 
+@@ -185,6 +226,17 @@
+    if b==4 and i%2:kind=7
+    if b==3 and i%4:kind=6
+    floor_items.append([p,"tuft"+str(kind),[9,12,15,18][i%4]])
++ state.next=stop
++
++func sector_finish(state):
++ var c=state.c
++ var g=state.g
++ var items=state.items
++ var blocks=state.blocks
++ var floor_items=state.floor_items
++ var drops=state.drops
++ var start=state.start
++ var nearby=state.nearby
+  # Each wilderness cell gets at most two small groups. No camps in town, water or beside a shrine.
+  for j in range(2 if g.randf()<0.46 else 1):
+   for trial in 9:
+@@ -250,9 +302,76 @@
+    floor_items.append([p+Vector2(-14,8),"tuftPilot1",21])
+  return [items,blocks,floor_items,drops]
+ 
++func sector(c:Vector2i):
++ var state=sector_begin(c)
++ sector_items(state,214)
++ return sector_finish(state)
++
++func clear_pending():
++ pending_cells.clear()
++ pending_step.clear()
++ pending_direction=Vector2i.ZERO
++
++func prewarm_boundary(travel:Vector2):
++ if travel.length_squared()<0.0001:return
++ var offset=player-Vector2(center)*TILE
++ var distance_x=offset.x if travel.x<0 else TILE-offset.x
++ var distance_y=offset.y if travel.y<0 else TILE-offset.y
++ var direction=Vector2i.ZERO
++ # The movement vector selects the most imminent crossing; a diagonal tie uses X.
++ var time_x=distance_x/absf(travel.x) if absf(travel.x)>0.01 and distance_x<PREWARM_DISTANCE else INF
++ var time_y=distance_y/absf(travel.y) if absf(travel.y)>0.01 and distance_y<PREWARM_DISTANCE else INF
++ if time_x<INF and time_x<=time_y:direction.x=1 if travel.x>0 else -1
++ elif time_y<INF:direction.y=1 if travel.y>0 else -1
++ if direction==Vector2i.ZERO:return
++ if pending_direction!=direction:
++  clear_pending()
++  pending_direction=direction
++ var timer=Time.get_ticks_usec()
++ while Time.get_ticks_usec()-timer<PREWARM_BUDGET_USEC:
++  if pending_step.is_empty():
++   var found=false
++   if direction.x!=0:
++    for y in range(center.y-1,center.y+2):
++     var key=Vector2i(center.x+3*direction.x,y)
++     if not pending_cells.has(key):
++      pending_step=sector_begin(key)
++      found=true
++      break
++   else:
++    for x in range(center.x-2,center.x+3):
++     var key=Vector2i(x,center.y+2*direction.y)
++     if not pending_cells.has(key):
++      pending_step=sector_begin(key)
++      found=true
++      break
++   if not found:return
++  if pending_step.next<214:
++   sector_items(pending_step,GENERATION_CHUNK)
++  else:
++   pending_cells[pending_step.c]=sector_finish(pending_step)
++   pending_step={}
++
++func activate_sector(key):
++ if pending_cells.has(key):
++  var data=pending_cells[key]
++  pending_cells.erase(key)
++  return data
++ if not pending_step.is_empty() and pending_step.c==key:
++  var state=pending_step
++  pending_step={}
++  sector_items(state,214)
++  return sector_finish(state)
++ # Initial load, teleport, dash or a diagonal border may need the original sync path.
++ return sector(key)
++
+ func update_cells():
+  var here=Vector2i((player/TILE).floor())
+- if here==center:return
++ var travel=Vector2.ZERO if last_stream_pos==Vector2.INF else player-last_stream_pos
++ last_stream_pos=player
++ if here==center:
++  prewarm_boundary(travel)
++  return
+  var timer=Time.get_ticks_usec()
+  center=here
+  for key in cells.keys():
+@@ -276,7 +395,7 @@
+   for x in range(here.x-2,here.x+3):
+    var key=Vector2i(x,y)
+    if not cells.has(key):
+-    cells[key]=sector(key)
++    cells[key]=activate_sector(key)
+     visits+=1
+    var a=cells[key]
+    props.append_array(a[0])
+@@ -299,6 +418,7 @@
+    active[i].p=home
+  for spot in hydro:
+   if abs(spot.x-player.x)<1300 and abs(spot.y-player.y)<1100:active.append({"k":"fish","p":spot,"h":26,"uid":"f"+str(int(spot.x))})
++ clear_pending()
+  worst=maxi(worst,Time.get_ticks_usec()-timer)
+ 
+ var vault=-1

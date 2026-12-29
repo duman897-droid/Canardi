@@ -1,0 +1,150 @@
+--- V24/game20/Frontier.gd
++++ V25/game20/Frontier.gd
+@@ -41,6 +41,7 @@
+ var trail_time=0.0
+ var map_biome=-1
+ const PILOT_TILES=[202,203,204,205,206,226,227,228,229,230]
++const V25_FOREST_TERRAIN_TILES=[204,205,228,229]
+ const V24_TERRAIN_TILES=[203,204,205,206,227,228,229,230]
+ const V23_TERRAIN_TILES=[202,203,204,205,206,226,227,228,229,230]
+ const PILOT_VILLAGE=Rect2(285,465,1405,835)
+@@ -105,6 +106,7 @@
+     ground_count+=1
+ 
+ func pilot_terrain_key(n):
++ if art_manual_v25 and n in V25_FOREST_TERRAIN_TILES:return "landv25"+str(n)
+  if art_pipeline_v23 and art_manual_v24 and n in V24_TERRAIN_TILES:return "landv24"+str(n)
+  if art_pipeline_v23 and n in V23_TERRAIN_TILES:return "landv23"+str(n)
+  return "landpilot"+str(n) if n in PILOT_TILES else "land"+str(n)
+@@ -598,15 +600,17 @@
+ var tile_center=Vector2i(-100,-100)
+ var tile_art_v23=false
+ var tile_art_v24=false
++var tile_art_v25=false
+ func keep_tiles():
+  var c=Vector2i(((player+Vector2(12000,9600))/1200).floor())
+- if c==tile_center and tile_art_v23==art_pipeline_v23 and tile_art_v24==art_manual_v24:return
++ if c==tile_center and tile_art_v23==art_pipeline_v23 and tile_art_v24==art_manual_v24 and tile_art_v25==art_manual_v25:return
+  tile_center=c
+  tile_art_v23=art_pipeline_v23
+  tile_art_v24=art_manual_v24
++ tile_art_v25=art_manual_v25
+  for key in cache.keys():
+   if not key.begins_with("land"):continue
+-  var n=int(key.substr(7 if (key.begins_with("landv23") or key.begins_with("landv24")) else (9 if key.begins_with("landpilot") else 4)))
++  var n=int(key.substr(7 if (key.begins_with("landv23") or key.begins_with("landv24") or key.begins_with("landv25")) else (9 if key.begins_with("landpilot") else 4)))
+   if abs(n%24-c.x)>1 or abs(int(n/24)-c.y)>1 or (n in V23_TERRAIN_TILES and key!=pilot_terrain_key(n)):
+    cache.erase(key)
+    if land_keys.has(key):
+--- V24/game20/Land.gd
++++ V25/game20/Land.gd
+@@ -109,7 +109,7 @@
+  im.convert(Image.FORMAT_RGBA8)
+  var w=im.get_width()
+  var h=im.get_height()
+- var cover=pilot_canopy_mask(k,im) if k in ["crown0","crown1","crown2","crownPilot0","crownPilot2","crownPilot4","crownPilot8"] else null
++ var cover=pilot_canopy_mask(k,im) if k in ["crown0","crown1","crown2","crownPilot0","crownPilot2","crownPilot4","crownPilot8","crown0_v25r2","crownPilot0_v25r2"] else null
+  if cover!=null:pilot_cover_masks[k]=cover
+  for f in range(-4,5):
+   var res=Image.create_empty(w+24,h,false,Image.FORMAT_RGBA8)
+@@ -123,7 +123,7 @@
+   cache[k+"_"+str(f)]=ImageTexture.create_from_image(res)
+   # Pilot crowns use normal or partial canopy cover; full fades are only needed
+   # if a future placement (or QA fixture) takes one outside the pilot.
+-  if not k.begins_with("crownPilot"):cache[k+"fade"+str(f)]=wind_fade_texture(res)
++  if not k.begins_with("crownPilot") and not k.ends_with("_v25r2"):cache[k+"fade"+str(f)]=wind_fade_texture(res)
+ 
+ func wind_fade_texture(res:Image):
+  var faded=res.duplicate()
+@@ -250,6 +250,26 @@
+    bar(p+Vector2(2,0),maxi(6,span-4),2,"263e2d48")
+  put(k+str(forest_plant_pose(k,p)),p,h)
+ 
++# V25 uses the original position, wind strips and opacity predicate. No outside-scope allocation.
++func v25_crown_key(k:String,p:Vector2)->String:
++ if not art_manual_v25 or not k in ["crown0","crownPilot0"] or not art_v23_asset_at(k,p):return k
++ var candidate=k+"_v25r2"
++ if cache.has(candidate+"_0"):return candidate
++ if not ResourceLoader.exists("res://art/"+candidate+".png"):return k
++ var original=tex(k).get_image().duplicate()
++ var alt=tex(candidate).get_image().duplicate()
++ original.convert(Image.FORMAT_RGBA8);alt.convert(Image.FORMAT_RGBA8)
++ if original.get_size()!=alt.get_size():return k
++ var a=original.get_data()
++ var b=alt.get_data()
++ var original_cover=pilot_canopy_mask(k,original).get_data()
++ var alt_cover=pilot_canopy_mask(k,alt).get_data()
++ for i in range(3,a.size(),4):
++  if a[i]!=b[i] or original_cover[i]!=alt_cover[i]:return k
++ v23_cover_originals[candidate]=alt
++ wind_frames(candidate)
++ return candidate
++
+ func surroundings(a):
+  var p=a.p
+  var k=a.k
+@@ -263,6 +283,7 @@
+   put("pet"+str((4 if cat else 0)+int(t*8+a.i)%4),p,22 if cat else [16,15,13,16][int(t*8+a.i)%4],a.side)
+  elif k.begins_with("forest"):forest_plant_draw(k,p,h)
+  elif k.begins_with("crown"):
++  k=v25_crown_key(k,p)
+   var gust=roundi(2.6*sin(t*2.5-p.x*0.012)+1.4*sin(t*4-p.y*0.015))
+   if art_v23_asset_at(k,p):
+    # Coarse candidate check before lazily allocating a missing mask.
+--- V24/game20/Painter.gd
++++ V25/game20/Painter.gd
+@@ -83,6 +83,7 @@
+ var pixel_art={}
+ var art_pipeline_v23=true
+ var art_manual_v24=true
++var art_manual_v25=true
+ var _art_pilot=preload("res://ArtPilot.gd").new()
+ 
+ # Subclass supplies the world-anchor scope. Default Painter never alters assets.
+@@ -224,6 +225,7 @@
+ func prepare():
+  art_pipeline_v23=not OS.get_cmdline_user_args().has("--art-v23-off") and not OS.get_cmdline_args().has("--art-v23-off")
+  art_manual_v24=art_pipeline_v23 and not OS.get_cmdline_user_args().has("--art-v24-off") and not OS.get_cmdline_args().has("--art-v24-off")
++ art_manual_v25=art_manual_v24 and not OS.get_cmdline_user_args().has("--art-v25-off") and not OS.get_cmdline_args().has("--art-v25-off")
+  camera=$Camera2D
+  var advances=[6,7,10,13,12,18,15,6,8,8,11,12,7,7,7,9,12,12,12,12,12,12,12,12,12,12,7,7,12,12,12,10,18,14,14,13,15,12,11,15,15,8,7,13,12,18,16,16,13,16,13,11,12,15,13,19,14,13,12,7,9,7,12,9,8,12,13,11,13,12,8,13,13,7,7,13,7,19,13,13,13,13,10,10,9,13,12,17,12,12,10,9,11,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,6,7,12,12,12,12,11,10,12,16,8,13,12,1,16,10,9,12,8,8,8,13,13,7,5,8,8,13,16,17,17,10,14,14,14,14,14,14,19,13,12,12,12,12,8,8,8,8,15,16,16,16,16,16,16,12,16,15,15,15,15,13,13,14,12,12,12,12,12,12,18,11,12,12,12,12,7,7,7,7,13,13,13,13,13,13,13,12,13,13,13,13,11,13,7,13,10,13,13,15,8,16,11,15,8,8,17,17,17,17,17,12,10,12,5]
+  for tone in 4:
+--- V24/game20/World.gd
++++ V25/game20/World.gd
+@@ -3699,7 +3699,13 @@
+ 
+ func room_floor():
+  if frame_size.x>1280 or frame_size.y>704:full_bar(0,frame_size.y,"110d14")
+- put("vaultHall%d_%d"%[vault,room_stage],room_center+Vector2(0,352),704,false,1280)
++ var hall_key="vaultHall%d_%d"%[vault,room_stage]
++ if art_manual_v25 and vault==1 and room_stage in [0,1,2]:
++  var candidate="v25VaultHall1_%d"%room_stage
++  if ResourceLoader.exists("res://art/"+candidate+".png"):
++   var hall=tex(candidate)
++   if hall!=null and hall.get_size()==Vector2(640,352):hall_key=candidate
++ put(hall_key,room_center+Vector2(0,352),704,false,1280)
+  var opened=room_wave>room_stage
+  put("vaultGate%d_%d"%[vault,int(opened)],room_center+Vector2(0,-154),124)
+  put("vaultGate%d_1"%vault,room_center+Vector2(0,260),124)
+--- V24/game20/export_presets.cfg
++++ V25/game20/export_presets.cfg
+@@ -6,7 +6,7 @@
+ export_filter="all_resources"
+ include_filter=""
+ exclude_filter="QA/*,README.md"
+-export_path="../Canardi_V24_Pilot_Android.apk"
++export_path="../Canardi_V25_Pilot_Android.apk"
+ 
+ [preset.0.options]
+ custom_template/debug=""
+@@ -16,8 +16,8 @@
+ architectures/arm64-v8a=true
+ architectures/x86=false
+ architectures/x86_64=false
+-version/code=30
+-version/name="0.24.0-pilot"
++version/code=31
++version/name="0.25.0-pilot"
+ package/unique_name="com.muhammed.canardi"
+ package/name="Canardı"
+ package/signed=true

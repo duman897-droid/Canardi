@@ -1,0 +1,3 @@
+ROOT_DEBT_RESULT mode=a_uncleared checks=72 ticks=3858 stage=9 coin=293 xp=12169
+RELOAD 9 coin=293 xp=12169
+ROOT_DEBT_RESULT mode=reload checks=12 ticks=607 stage=9 coin=293 xp=12169
